@@ -14,7 +14,8 @@ import tokoh as TK
 class Film:
     def __init__(self, projdir, ss=2, ukuran=None):
         self.dir = projdir
-        self.proj = json.load(open(os.path.join(projdir, "proyek.json"), encoding="utf-8"))
+        with open(os.path.join(projdir, "proyek.json"), encoding="utf-8") as source:
+            self.proj = json.load(source)
         W, H = ukuran or self.proj.get("ukuran", [1920, 1080])
         self.W, self.H = int(W), int(H)
         self.fps = int(self.proj.get("fps", 30))
