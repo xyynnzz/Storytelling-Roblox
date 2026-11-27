@@ -1,0 +1,2 @@
+# Agent instructions
+Read PROJECT_MEMORY.md and CONTEXT_ROUTER.md first. Read only relevant modules and their callers. Preserve all existing character designs and maps unless explicitly requested. For upgrades use a dev branch, run compileall and relevant render tests, inspect previews, document limitations, and request approval before merge. Do not claim untested features work. SKILL.md governs production; repository maintenance may edit source on a dev branch.
