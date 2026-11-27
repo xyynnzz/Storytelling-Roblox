@@ -19,6 +19,8 @@
 }
 ```
 
+Untuk navigasi, tempat duduk, dan benda yang dikelola otomatis, baca [skema Interaction Director V10.1](interaksi-v101.md).
+
 ## Adegan biasa
 
 | field | isi |

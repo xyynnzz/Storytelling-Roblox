@@ -14,3 +14,11 @@ python scripts/test_animation_v10.py
 python scripts/test_motion_v8.py
 python scripts/test_sideview_all.py
 ```
+
+## V10.1 Interaction
+
+Aktifkan `"interaksi": "v10.1"` untuk memakai tujuan adegan, pijakan otomatis, navigasi, duduk, dan kepemilikan benda antarpotongan. Baca [panduan Interaction Director](references/interaksi-v101.md) atau lihat [showcase V10.1](templates/showcase-v10.1/README.md).
+
+```sh
+python scripts/test_interactions_v101.py
+```

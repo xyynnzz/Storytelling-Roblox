@@ -4,6 +4,7 @@ from math import atan2, cos, pi, sin
 from zlib import crc32
 
 from stik import clamp, e_io, lerp
+from navigation import path_position
 from tokoh import pose_state
 
 
@@ -22,6 +23,7 @@ def mix_pose(a, b, q):
         lean=lerp(a["lean"], b["lean"], q),
         tilt=lerp(a["tilt"], b["tilt"], q),
         width=lerp(a["width"], b["width"], q),
+        drop=lerp(a["drop"], b["drop"], q),
     )
 
 
@@ -65,6 +67,9 @@ def pose(name, start):
     def evaluate(t):
         value = pose_state(name, t - start)
         value["width"] = float(value["legs"] == "wide")
+        value["drop"] = 0.
+        if name == "meraih_bawah":
+            value["sit"], value["drop"] = .90, 92.
         return value
 
     return evaluate
@@ -87,7 +92,7 @@ def gait_stride(style):
 
 
 def contact_times(move, scale):
-    distance = abs(move["x1"] - move["x0"])
+    distance = move["lengths"][-1] if "lengths" in move else abs(move["x1"] - move["x0"])
     step = gait_stride(move["gaya"]) * scale / 2
     if step <= 0:
         return
@@ -155,7 +160,8 @@ class Animation:
         st["v10"] = True
         st["feet"] = [(0, 0), (0, 0)]
         st["hop"], st["jump_pose"], st["amp"] = 0, 0, 0
-        st["body_drop"] = 1.8 * sin(t * 2.25 + self.seed % 17)
+        st["body_drop"] = st.pop("drop") + 1.8 * sin(t * 2.25 + self.seed % 17)
+        st["foot_lift"] = [0., 0.]
         st["look"] = self.look.sample(t)
         st["head_shift"], tilt = self.head.sample(t)
         st["tilt"] += tilt
@@ -171,7 +177,9 @@ class Animation:
             weight = e_io(min(elapsed, remaining) / min(.26, (move["t1"] - move["t0"]) / 2))
             dx = move["x1"] - move["x0"]
             scale = max(.001, actor_scale)
-            distance = abs(st["x"] - move["x0"]) / scale
+            route = move.get("route")
+            offset = travel(p) * move["lengths"][-1] if route else abs(st["x"] - move["x0"])
+            distance = offset / scale
             stride = gait_stride(move["gaya"])
             direction = 1 if dx * st["flip"] >= 0 else -1
             phase = 2 * pi * distance / stride
@@ -179,7 +187,13 @@ class Animation:
             for i, side in enumerate("LR"):
                 foot_x, foot_y, _ = foot_step(distance, stride, i, 44 if run else 25)
                 slope = (move["y1"] - move["y0"]) / abs(dx) if dx else 0
-                st["feet"][i] = (weight * direction * foot_x, weight * (foot_y + slope * foot_x))
+                st["foot_lift"][i] = weight * foot_y
+                if route:
+                    fx, fy = path_position(route, move["lengths"], offset + foot_x * scale)
+                    st["feet"][i] = (weight * (fx - st["x"]) * st["flip"] / scale,
+                                     weight * (foot_y + (fy - st["y"]) / scale))
+                else:
+                    st["feet"][i] = (weight * direction * foot_x, weight * (foot_y + slope * foot_x))
                 # Legs keep their gait while a gesturing arm overrides its own swing.
                 arm = st["arms"][side]
                 swing = -cos(phase + i * pi) * (38 if run else 23) * direction
@@ -229,6 +243,25 @@ def mix_arm_layer(a, b, q):
     if not b[3]:
         return (*a[:3], a[3] * (1 - q))
     return (*mix_arm(a[:3], b[:3], q), lerp(a[3], b[3], q))
+
+
+def facing_track(keys, initial):
+    track = Track(mix_views, fixed({initial: 1.}))
+    previous = initial
+    for k in keys:
+        facing = k.get("hadap", previous)
+        if facing != previous:
+            track.add(k["t"], .34, fixed({facing: 1.}))
+            previous = facing
+    return track
+
+
+def mix_views(a, b, q):
+    if ((a.get("kiri") == 1 and b.get("kanan") == 1)
+            or (a.get("kanan") == 1 and b.get("kiri") == 1)):
+        front = {"depan": 1.}
+        return mix_face(a, front, e_io(2*q)) if q < .5 else mix_face(front, b, e_io(2*q-1))
+    return mix_face(a, b, q)
 
 
 def mix_face(a, b, q):

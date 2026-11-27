@@ -10,7 +10,9 @@ import math, re
 from PIL import Image, ImageDraw, ImageFilter, ImageChops
 from stik import *
 import tokoh as TK
-from animation import Animation, contact_times, travel
+from animation import Animation, contact_times, facing_track, travel
+from interactions import InteractionDirector
+from navigation import path_lengths, path_position
 import benda as BD
 import wildlife
 import dunia as DN
@@ -58,6 +60,9 @@ class ScreenCanvas(Canvas):
 class Aktor:
     def __init__(self, sc, spec, cast):
         self.sc = sc
+        director = getattr(sc, "director", None)
+        self.navigation = director.navigation if director else None
+        self.grounded = spec.get("pijak", True)
         self.id = spec.get("id") or spec.get("dasar") or "dreams"
         dasar = spec.get("dasar", self.id)
         base = cast.get(self.id, cast.get(dasar, dasar))
@@ -128,7 +133,11 @@ class Aktor:
                 ty = a.get("ke_y", py)
                 dur = float(a.get("durasi", max(0.4, abs(tx - px) / 300.0)))
                 gaya = a.get("gaya", "jalan" if abs(tx - px) > 20 else "geser")
-                self.moves.append(dict(t0=t, t1=t + dur, x0=px, y0=py, x1=tx, y1=ty, gaya=gaya))
+                move = dict(t0=t, t1=t + dur, x0=px, y0=py, x1=tx, y1=ty, gaya=gaya)
+                if "_rute" in a:
+                    move["route"] = a["_rute"]
+                    move["lengths"] = path_lengths(move["route"])
+                self.moves.append(move)
                 if abs(tx - px) > 30 and "hadap" not in a and gaya in ("jalan", "lari", "geser", "lompat"):
                     self.keys.append(dict(t=t, hadap="kanan" if tx > px else "kiri"))
                     if a.get("hadap_akhir"):
@@ -141,6 +150,7 @@ class Aktor:
                           for i, m in enumerate(self.moves)):
             raise ValueError(f"{self.id}: gerakan V10 harus berdurasi positif dan tidak bertumpuk")
         self.animation = Animation(base_state, self.keys, self.moves, self.id) if use_v10 else None
+        self.views = facing_track(self.keys, base_state.get("hadap", "depan")) if director else None
         # bicara: daftar jendela waktu
         self.talk_win = []
         bc = spec.get("bicara")
@@ -184,7 +194,10 @@ class Aktor:
                 e = e_io(p)
                 if m["gaya"] in ("jalan", "lari"):
                     e = travel(p) if self.animation else 0.65 * p + 0.35 * e
-                x, y = lerp(m["x0"], m["x1"], e), lerp(m["y0"], m["y1"], e)
+                if "route" in m:
+                    x, y = path_position(m["route"], m["lengths"], e * m["lengths"][-1])
+                else:
+                    x, y = lerp(m["x0"], m["x1"], e), lerp(m["y0"], m["y1"], e)
                 gaya, mv = m["gaya"], m
                 break
             else:
@@ -310,17 +323,49 @@ class Aktor:
                 st["hop"] = -4 * 160 * z * (1 - z)
 
     # --- gambar
-    def draw(self, c, t, level):
+    def draw(self, c, t, level, grips=None):
         if not self.visible(t):
             return None
         st = self.state(t, level)
-        hands = self.tk.draw(c, st)
+        hands = self.draw_rig(c, t, st) if self.views else self.tk.draw(c, st)
+        if grips is not None:
+            grips[self.id] = hands
         if self.nametag:
             self._nametag(c, st)
         bawa = st.get("bawa")
         if bawa:
             self._bawa(c, st, hands, bawa, t)
         return st
+
+    def draw_rig(self, c, t, st):
+        weights = [(facing, weight) for facing, weight in self.views.sample(t).items() if weight > 1e-4]
+        if len(weights) == 1:
+            return self.tk.draw(c, self.view_state(st, weights[0][0]))
+        background = c.im.copy()
+        rendered, grip, total = None, {}, 0.
+        for facing, weight in weights:
+            c.im = background.copy()
+            c.d = ImageDraw.Draw(c.im, "RGBA")
+            hands = self.tk.draw(c, self.view_state(st, facing))
+            for side, hand in hands.items():
+                pos = grip.get(side, (0., 0.))
+                grip[side] = tuple(a + b * weight for a, b in zip(pos, hand["pos"]))
+            rendered = c.im if rendered is None else Image.blend(rendered, c.im, weight / (total + weight))
+            total += weight
+        c.im, c.d = rendered, ImageDraw.Draw(rendered, "RGBA")
+        return {side: {"pos": tuple(v / total for v in pos)} for side, pos in grip.items()}
+
+    def view_state(self, st, facing):
+        flip = -1 if facing == "kiri" else 1
+        feet = [(x * st["flip"] * flip, y) for x, y in st["feet"]]
+        if self.grounded and self.navigation.stairs and not st["hop"] and not st["sit"]:
+            scale = st["s"] * self.tk.p["skala"]
+            for i, (fx, fy) in enumerate(feet):
+                foot_x = st["x"] + (fx + ((2*i - 1) * 33 if facing == "depan" else 10)) * flip * scale
+                ground = self.navigation.surface(foot_x, st["y"])
+                if ground is not None and abs(ground - st["y"]) <= 84:
+                    feet[i] = (fx, (ground - st["y"]) / scale + st["foot_lift"][i])
+        return dict(st, hadap=facing, flip=flip, feet=feet)
 
     def _nametag(self, c, st):
         """Label nama gaya game di atas kepala (kapsul gelap transparan, teks putih)."""
@@ -399,15 +444,22 @@ class Adegan:
         self.words = film.words_rel(idx)
         self.warn = []
         self.setb, self.setf = DN.set_of(spec.get("latar", DN.DEFAULT_SET))
-        self.actors = [Aktor(self, a, film.cast) for a in spec.get("tokoh", [])]
+        self.world_name = DN.ALIAS.get(spec.get("latar", DN.DEFAULT_SET), spec.get("latar", DN.DEFAULT_SET))
+        self.living = self.world_name in LW.MAPS and self.opts.get("living_world", True)
+        self.director = None
+        enabled = spec.get("interaksi") is not None or getattr(film, "proj", {}).get("interaksi") == "v10.1"
+        if enabled and spec.get("sutradara") is not False:
+            self.director = InteractionDirector(self, spec, getattr(film, "interactive_items", {}))
+        cast = self.director.actors.values() if self.director else spec.get("tokoh", [])
+        self.actors = [Aktor(self, a, film.cast) for a in cast]
         self.by_id = {a.id: a for a in self.actors}
-        self.props = spec.get("benda", [])
-        self.balon = spec.get("balon", [])
+        self.props = [p for p in spec.get("benda", []) if not (self.director and p.get("kelola"))]
+        if self.director:
+            self.director.validate(self.by_id)
+        self.balon = spec.get("balon", []) + (self.director.dialogues if self.director else [])
         self.teks = spec.get("teks", [])
         self.efek = spec.get("efek", [])
         self.media = self._muat_media(spec.get("media", []))
-        self.world_name = DN.ALIAS.get(spec.get("latar", DN.DEFAULT_SET), spec.get("latar", DN.DEFAULT_SET))
-        self.living = self.world_name in LW.MAPS and self.opts.get("living_world", True)
         kam = spec.get("kamera", {})
         self.auto_follow = self.living and kam.get("auto_follow", not bool(kam.get("gerak")))
         self.follow_id = kam.get("follow_id", self.actors[0].id if self.actors else None)
@@ -791,17 +843,22 @@ class Adegan:
             crowd.draw(c, self.world_name, tt, o, [a.pos(tt)[:2] for a in self.actors])
         # benda belakang
         self._props(c, tt, "belakang")
+        if self.director:
+            self.director.props_to_draw(c, tt, {}, "belakang")
         if cam.blur > 0.4:
             c.im = c.im.filter(ImageFilter.GaussianBlur(cam.blur * self.ss * 0.9))
             c.d = ImageDraw.Draw(c.im, "RGBA")
         lv = self.film.level(self.start + tt)
         order = sorted(self.actors, key=lambda a: (a.layer, a.pos(tt)[1]))
         states = {}
+        grips = {} if self.director else None
         for a in order:
-            st = a.draw(c, tt, lv)
+            st = a.draw(c, tt, lv, grips)
             if st:
                 states[a.id] = st
         self._props(c, tt, "depan")
+        if self.director:
+            self.director.props_to_draw(c, tt, grips, "depan")
         self._icons(c, tt, states)
         self.setf(c, tt, o)
         img = c.finish()

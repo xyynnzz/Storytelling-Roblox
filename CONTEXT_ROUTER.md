@@ -2,6 +2,9 @@
 Read only the task row, then relevant callers and tests; expand when dependencies require it.
 | Task | Files |
 |---|---|
+| V10.1 navigation, support and collisions | scripts/navigation.py, interactions.py (move and validate), adegan.py (Aktor.pos and view_state), test_interactions_v101.py |
+| V10.1 seat alignment and prop continuity | scripts/interactions.py, film.py (scene compilation), adegan.py (draw_rig and props), test_interactions_v101.py |
+| V10.1 Interaction Director and showcase | SKILL.md (Interaction Director), references/interaksi-v101.md, templates/showcase-v10.1/ |
 | V10 animation timing and layers | scripts/animation.py, adegan.py (Aktor and events), test_animation_v10.py |
 | Character rig and compatibility | scripts/tokoh.py, sideview.py, test_motion_v8.py, test_sideview_all.py |
 | Animation Director or showcase | SKILL.md (V10 section), references/format-adegan.md (layer animasi V10), templates/showcase-v10/ |

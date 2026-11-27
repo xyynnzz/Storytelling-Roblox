@@ -121,8 +121,23 @@ Urutkan kepemilikan gerak per bagian tubuh. Kaki dan posisi mengikuti perpindaha
 
 Tinjau frame sebelum dan sesudah perpindahan pose, kontak kaki, kontak benda, dan giliran dialog. Pilih sudut depan untuk membaca ekspresi dan sudut samping untuk memeriksa pijakan atau jangkauan. Gunakan potongan kamera saat mengganti orientasi badan dari depan ke profil. Koreksi posisi kaki, tangan, dan furnitur jika komposisi adegan bertabrakan.
 
+## V10.1 — Interaction Director
+
+Aktifkan `"interaksi": "v10.1"` pada proyek baru yang memerlukan gerak otomatis. Terjemahkan tujuan adegan menjadi cue berurutan dan beri ID pada benda yang terlibat. Untuk proyek lama dengan cue manual, pertahankan versi renderer yang sudah dipilih. Gunakan [skema V10.1](references/interaksi-v101.md) dan [contoh showcase](templates/showcase-v10.1/README.md).
+
+| Tujuan dalam naskah | Cue yang dipilih |
+|---|---|
+| Karakter berjalan melewati rintangan | Tetapkan `mulai_di` dan tujuan bernama. Gunakan `hindari` atau `jalan`. Tambahkan `halang` untuk objek dengan ukuran tabrakan kustom. |
+| Karakter menaiki tangga | Gunakan map `obby` dengan `naik` menuju `tangga_1`–`tangga_7`. Pisahkan lompatan untuk celah platform. |
+| Karakter duduk lalu berdiri | Gunakan `duduk` dengan ID sofa atau kursi. Gunakan `berdiri` sebelum memberi tujuan berikutnya. |
+| Karakter mengambil, menyerahkan, atau meletakkan benda | Daftarkan benda dengan `kelola: true`. Urutkan `ambil`, `serahkan`, dan `taruh`. Sisakan waktu bagi pendekatan, genggaman, serta pelepasan. |
+| Karakter berjalan sambil berbicara | Tumpangkan `bicara` pada cue `jalan`. Tautkan rekaman dialog bila tersedia atau tulis `teks` untuk balon. |
+| Karakter atau benda berlanjut setelah potongan adegan | Pertahankan ID benda dan tokoh. Gunakan `mulai_di: lanjut` jika posisi aktor juga perlu tetap di map yang sama. |
+
+Biarkan director memilih posisi dan jalur terlebih dahulu. Gunakan cuplikan render untuk memeriksa momen kontak, kaki di tepi anak tangga, posisi duduk, dan keterbacaan dialog. Jika validasi menemukan jalur tertutup atau titik kontak terlalu jauh, ubah urutan cue, titik awal, atau tempatkan override kecil pada cue terkait. Periksa cue yang berbagi aktor, tangan, atau benda sebelum menambahkan pengulangan atau gerakan serentak.
+
 ## Batasan yang perlu diketahui
-- Rig 2D punya tampak depan dan profil kiri/kanan. Serah-terima V10 memakai target yang ditentukan dalam naskah. Kontak tubuh kompleks seperti pelukan atau jabat tangan membutuhkan pengaturan bidikan dan pose manual.
+- Rig 2D punya tampak depan dan profil kiri/kanan. V10.1 membaurkan tampak saat berbelok dan menghitung titik genggam dari posisi benda dan aktor. Kontak tubuh kompleks seperti pelukan membutuhkan pengaturan pose dan kamera.
 - Latar adalah 2D berlapis (parallax), bukan 3D: kamera tidak bisa mengitari tokoh; `ayun` meniru kedalaman.
 - Lipsync berdasar energi suara (buka-tutup), bukan bentuk huruf.
 - Durasi wajar ≤ 5 menit; lebih panjang → pecah beberapa video.
