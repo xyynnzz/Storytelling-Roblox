@@ -61,6 +61,33 @@ Dialog dengan dua suara: beri `bicara` pada **pembicara saja**; narator murni = 
 
 `bawa`: `"hp"` | `"buku"` | `"stik"` | `"pensil"` | `"bola"` | `"kertas"` | `"gelas"` | `"payung"` | `"kado"` | `"bunga"` | `"uang"` | `"laptop"` — atau `{"jenis":"hp","tangan":"kiri","layar":[r,g,b],"play":true}`.
 
+### Layer animasi V10
+
+Setel `"animasi": "v10"` di akar proyek atau di aktor tertentu. Aktor bisa memilih `"animasi": "v9.8"` untuk kembali ke rig lama dalam proyek V10.
+
+| Field | Isi |
+|---|---|
+| `pose` | Pose dasar, termasuk `diam`, `duduk`, `duduk_santai`, dan `berdiri`. |
+| `baur` | Detik transisi untuk kanal yang berubah pada cue, bawaan 0,28. Gunakan 0 untuk perubahan instan yang disengaja. |
+| `kepala` | `[geser_x, miring_derajat]` relatif terhadap rig dan arahnya. `null` mengembalikan ke tengah. |
+| `lihat` | Arah mata `[x, y]` antara −1 dan 1. |
+| `tangan` | `{"kiri": "tunjuk_kiri", "kanan": "lambai"}`. Hanya tangan yang disebut berubah. Beri `null` untuk kembali ke pose dasar atau ayunan. |
+| `jangkau` | `{"kanan": [x, y]}` dalam koordinat dunia. Gunakan tangan yang sama dengan `bawa.tangan`. `null` melepas target. |
+| `bicara` | Gunakan jendela waktu dialog. Mulut mengikuti energi VO saat tersedia. Render bisu menggunakan level simulasi. |
+
+```json
+{"id": "dreams", "x": -300, "hadap": "kanan", "bicara": [[0.4, 2.0]],
+ "aksi": [
+   {"t": 0.2, "ke_x": 80, "durasi": 2.3, "gaya": "jalan"},
+   {"t": 0.7, "kepala": [6, -8], "tangan": {"kanan": "lambai"}, "ekspresi": "semangat"},
+   {"t": 1.6, "kepala": null, "tangan": {"kanan": null}, "baur": 0.35}
+ ]}
+```
+
+Untuk mengambil benda, mulai menjangkau sebelum frame kontak. Pada frame kontak, sembunyikan benda yang terletak di dunia dengan `sampai` dan `"akhir_eksklusif": true` pada entri benda, lalu aktifkan `bawa` pada aktor di detik yang sama. `bawa` V10 menerima `dy` dalam koordinat dunia dan pengali `skala` untuk menyamakan posisi serta ukuran benda. Pada serah-terima, atur kedua tangan ke titik kontak yang sama, kemudian beri `"bawa": null` pada pemberi dan aktifkan `bawa` pada penerima. Lepaskan `jangkau` setelah kontak. Target di luar jangkauan dibatasi panjang lengan.
+
+Gerak posisi satu aktor harus berurutan, berdurasi positif, dan bebas tumpang tindih. Untuk `jalan` / `lari`, `y` awal dan `ke_y` mendefinisikan bidang pijak datar atau lereng linier. Untuk tangga atau celah, buat gerakan `lompat` terpisah dengan tujuan pada tinggi permukaan pendaratan. Pertahankan skala dan orientasi saat satu gerak berlangsung. Gunakan `ke_x` sama dengan posisi awal jika melompat di tempat. Renderer tidak mendeteksi permukaan, kursi, atau tabrakan secara otomatis.
+
 ### Benda & ikon bebas (`benda[]`)
 `{ "jenis": "bohlam", "x": 100, "y": -500, "skala": 1, "t": 2, "sampai": 4, "ikut": "dreams", "dx": 80, "dy": -40, "melayang": 40, "lapis": "belakang|depan" }`
 `ikut` menempelkan ke kepala tokoh. Jenis: benda (daftar `bawa` + `weker`/`jam` dengan `"jam":"07:00"`) dan ikon `tanda_seru tanya hati bintang kilau zzz bohlam not keringat centang silang koin debu gerak awan_pikir awan`.

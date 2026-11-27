@@ -104,8 +104,25 @@ User adalah kreator, bukan programmer. Semua yang terlihat user: Bahasa Indonesi
   ```
 - **Jujur:** jangan klaim sudah mendengar audionya atau sinkron presisi. Sinkron kata adalah perkiraan dari jeda + panjang kata (kecuali ada `input/words.json`).
 
+## V10 — Animation Director
+
+Saat memakai renderer V10, aktifkan `"animasi": "v10"` di proyek. Tentukan beat dari naskah dan tulis cue dalam `aksi` dengan `kata` atau `t`. Gunakan [format adegan](references/format-adegan.md#layer-animasi-v10) untuk parameter dan [showcase](templates/showcase-v10/README.md) untuk contoh.
+
+| Konteks naskah | Pilihan animasi |
+|---|---|
+| Mendengar, menunggu, atau ragu | Mulai dengan `diam`. Arahkan `lihat` ke lawan bicara. Gunakan `kepala` kecil dan `mikir` saat ragu. Sisakan jeda sebelum respons. |
+| Berjalan sambil menjelaskan | Buat satu gerak `gaya: jalan` dan jendela `bicara` untuk pembicara. Gunakan `tangan.kanan: tunjuk` untuk penekanan. Lepas gesture dengan `null` agar ayunan kembali. |
+| Berlari atau melompati rintangan | Gunakan `lari` untuk jarak dan `lompat` untuk jurang. Cocokkan `ke_y` dengan tinggi permukaan tujuan. Sisakan sekitar 0,28 dtk agar kompresi pendaratan terbaca. |
+| Duduk, bangkit, atau menyapa | Gunakan `duduk` / `duduk_santai`, lalu `berdiri` dengan `baur` 0,4–0,65 dtk. Rencanakan posisi relatif terhadap furnitur dan periksa dari samping. |
+| Mengambil atau menyerahkan benda | Atur `jangkau` ke satu titik yang bisa dijangkau. Saat kontak, ubah `bawa` atau pindahkan kepemilikan ke penerima dalam cue yang sama. |
+| Reaksi singkat atau perubahan emosi | Gunakan `ekspresi` untuk perubahan emosi. Sinkronkan lirikan atau anggukan tipis dengan pemicu naskah. Cek pembicara dan pendengar di frame yang sama. |
+
+Urutkan kepemilikan gerak per bagian tubuh. Kaki dan posisi mengikuti perpindahan. `pose` menentukan bentuk tubuh dasar, `tangan` mengganti satu lengan, dan `jangkau` mengambil prioritas untuk tangan tersebut selama kontak. `kepala`, `lihat`, `ekspresi`, dan `bicara` bisa berjalan bersamaan. Batasi cue yang bertumpuk untuk kanal yang sama. Bebaskan tangan setelah kontak supaya lengan kembali ke pose atau ayunan yang sedang berjalan.
+
+Tinjau frame sebelum dan sesudah perpindahan pose, kontak kaki, kontak benda, dan giliran dialog. Pilih sudut depan untuk membaca ekspresi dan sudut samping untuk memeriksa pijakan atau jangkauan. Gunakan potongan kamera saat mengganti orientasi badan dari depan ke profil. Koreksi posisi kaki, tangan, dan furnitur jika komposisi adegan bertabrakan.
+
 ## Batasan yang perlu diketahui
-- Tokoh blocky menghadap depan (tiga perempat lewat pergeseran wajah), tanpa putar badan penuh dan tanpa tampak belakang; interaksi fisik rumit (berpelukan, bersalaman) tidak didukung — gunakan kedekatan + ikon + kamera.
+- Rig 2D punya tampak depan dan profil kiri/kanan. Serah-terima V10 memakai target yang ditentukan dalam naskah. Kontak tubuh kompleks seperti pelukan atau jabat tangan membutuhkan pengaturan bidikan dan pose manual.
 - Latar adalah 2D berlapis (parallax), bukan 3D: kamera tidak bisa mengitari tokoh; `ayun` meniru kedalaman.
 - Lipsync berdasar energi suara (buka-tutup), bukan bentuk huruf.
 - Durasi wajar ≤ 5 menit; lebih panjang → pecah beberapa video.

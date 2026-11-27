@@ -10,6 +10,7 @@ import math, re
 from PIL import Image, ImageDraw, ImageFilter, ImageChops
 from stik import *
 import tokoh as TK
+from animation import Animation, contact_times, travel
 import benda as BD
 import wildlife
 import dunia as DN
@@ -74,7 +75,11 @@ class Aktor:
         self.x0, self.y0 = float(spec.get("x", 0)), float(spec.get("y", 0))
         self.seed = (hash(self.id) % 97) / 10.0
         self.layer = spec.get("lapis", 0)
-        base_state = {k: spec[k] for k in ("pose", "ekspresi", "hadap", "bawa", "ransel", "bicara", "lihat", "tali_ransel") if k in spec}
+        state_keys = ("pose", "ekspresi", "hadap", "bawa", "ransel", "bicara", "lihat", "skala", "tali_ransel")
+        use_v10 = spec.get("animasi", getattr(getattr(sc, "film", None), "proj", {}).get("animasi")) == "v10"
+        if use_v10:
+            state_keys += ("kepala", "tangan", "jangkau", "baur")
+        base_state = {k: spec[k] for k in state_keys if k in spec and k != "skala"}
         base_state.setdefault("pose", "diam")
         base_state.setdefault("ekspresi", "senang")
         base_state["t"] = 0.0
@@ -112,7 +117,7 @@ class Aktor:
         acts.sort(key=lambda z: z[0])
         cur = pos
         for t, a in acts:
-            st = {k: a[k] for k in ("pose", "ekspresi", "hadap", "bawa", "ransel", "bicara", "lihat", "skala", "tali_ransel") if k in a}
+            st = {k: a[k] for k in state_keys if k in a}
             if st:
                 st["t"] = t
                 self.keys.append(st)
@@ -130,10 +135,12 @@ class Aktor:
                         self.keys.append(dict(t=t + dur, hadap=a["hadap_akhir"]))
             if "efek" in a:
                 self.icons.append(dict(t0=t, t1=t + float(a.get("efek_dur", 1.4)), jenis=a["efek"], dx=a.get("efek_x", None), dy=a.get("efek_y", None)))
-        for m in self.moves:
-            pass
         self.moves.sort(key=lambda m: m["t0"])
         self.keys.sort(key=lambda k: k["t"])
+        if use_v10 and any(m["t1"] <= m["t0"] or (i and m["t0"] < self.moves[i - 1]["t1"] - 1e-9)
+                          for i, m in enumerate(self.moves)):
+            raise ValueError(f"{self.id}: gerakan V10 harus berdurasi positif dan tidak bertumpuk")
+        self.animation = Animation(base_state, self.keys, self.moves, self.id) if use_v10 else None
         # bicara: daftar jendela waktu
         self.talk_win = []
         bc = spec.get("bicara")
@@ -174,7 +181,9 @@ class Aktor:
                 x, y = m["x1"], m["y1"]
             elif t > m["t0"]:
                 p = (t - m["t0"]) / (m["t1"] - m["t0"])
-                e = 0.65 * p + 0.35 * e_io(p) if m["gaya"] in ("jalan", "lari") else e_io(p)
+                e = e_io(p)
+                if m["gaya"] in ("jalan", "lari"):
+                    e = travel(p) if self.animation else 0.65 * p + 0.35 * e
                 x, y = lerp(m["x0"], m["x1"], e), lerp(m["y0"], m["y1"], e)
                 gaya, mv = m["gaya"], m
                 break
@@ -201,6 +210,16 @@ class Aktor:
     def state(self, t, level=None):
         d = self.disc(t)
         x, y, gaya, p, mv = self.pos(t)
+        if self.animation:
+            hadap = d.get("hadap", "depan")
+            scale = self.s * d.get("skala", 1.0)
+            talk = clamp(level) if level is not None and self.talk_level(t) else None
+            st = dict(x=x, y=y, s=scale, hadap=hadap, flip=-1 if hadap == "kiri" else 1,
+                      talk=talk, squash=(1.0, 1.0), ransel=d.get("ransel"),
+                      tali_ransel=d.get("tali_ransel", d.get("ransel")), bawa=d.get("bawa"))
+            self.animation.sample(st, t, mv, p, scale * self.tk.p["skala"])
+            self._entrance(st, t)
+            return st
         pose_name = d.get("pose", "diam")
         base = TK.pose_state(pose_name, t - d["_pose_t"])
         pt = d["_pose_t"]
@@ -251,23 +270,6 @@ class Aktor:
         life = math.sin(t * 2.1 + self.seed) * 2.6
         if not walking:
             hop += life * 0.4
-        # masuk: pop / jatuh
-        if self.t_in is not None and self.in_style:
-            gya, dr, dur = self.in_style
-            q = t - self.t_in
-            if gya == "pop" and 0 <= q < 0.6:
-                k = e_back(q / 0.45, 2.4)
-                squash = (k, k)
-            elif gya == "jatuh" and 0 <= q < dur + 0.35:
-                h0 = 900
-                if q < dur:
-                    hop = -h0 * (1 - e_in(q / dur))
-                else:
-                    z = (q - dur) / 0.35
-                    squash = (1 + 0.28 * math.sin(math.pi * z) * (1 - z), 1 - 0.28 * math.sin(math.pi * z) * (1 - z))
-            elif gya == "lompat" and 0 <= q < dur:
-                z = q / dur
-                hop = -4 * 160 * z * (1 - z)
         blink = TK.blink_at(t, self.seed)
         talk = None
         if level is not None and (self.talk_level(t)):
@@ -283,7 +285,29 @@ class Aktor:
         if st["expr"] in ("tidur",) or pose_name == "tidur":
             st["blink"] = 0
         st["bob"] = bob
+        self._entrance(st, t)
         return st
+
+    def _entrance(self, st, t):
+        # masuk: pop / jatuh
+        if self.t_in is not None and self.in_style:
+            gya, dr, dur = self.in_style
+            q = t - self.t_in
+            if gya == "pop" and 0 <= q < 0.6:
+                k = e_back(q / 0.45, 2.4)
+                if self.animation:
+                    k = max(k, 1e-5)
+                st["squash"] = (k, k)
+            elif gya == "jatuh" and 0 <= q < dur + 0.35:
+                h0 = 900
+                if q < dur:
+                    st["hop"] = -h0 * (1 - e_in(q / dur))
+                else:
+                    z = (q - dur) / 0.35
+                    st["squash"] = (1 + 0.28 * math.sin(math.pi * z) * (1 - z), 1 - 0.28 * math.sin(math.pi * z) * (1 - z))
+            elif gya == "lompat" and 0 <= q < dur:
+                z = q / dur
+                st["hop"] = -4 * 160 * z * (1 - z)
 
     # --- gambar
     def draw(self, c, t, level):
@@ -293,8 +317,7 @@ class Aktor:
         hands = self.tk.draw(c, st)
         if self.nametag:
             self._nametag(c, st)
-        d = self.disc(t)
-        bawa = d.get("bawa")
+        bawa = st.get("bawa")
         if bawa:
             self._bawa(c, st, hands, bawa, t)
         return st
@@ -323,24 +346,29 @@ class Aktor:
         hx, hy = h["pos"]
         px, py = hx, hy
         rot = bawa.get("rot", 0)
-        if jenis in ("hp", "buku", "kertas", "laptop", "stik"):
+        if st.get("v10"):
+            s *= bawa.get("skala", 1)
+        offset = {"hp": -8, "stik": -6, "pensil": 0}.get(jenis, -16) * s
+        if st.get("v10"):
+            offset = bawa.get("dy", offset)
+        if not st.get("reach", {}).get(pose_hand) and jenis in ("hp", "buku", "kertas", "laptop", "stik"):
             if jenis == "hp" and st["arms"]["R"][0] > 20 and st["arms"]["R"][1] < -100:
                 # dua tangan memegang: taruh di tengah kedua tangan
                 lx, ly = hands["L"]["pos"]
-                px, py = (hx + lx) / 2, (hy + ly) / 2 - 14 * s * c.cam.z * 0
-        k = c.k
-        wx, wy = (px - c.ox) / k, (py - c.oy) / k   # balik ke koordinat dunia
+                px, py = (hx + lx) / 2, (hy + ly) / 2
+        if st.get("v10"):
+            wx, wy = px, py  # Both rigs return hand positions in world coordinates.
+        else:
+            wx, wy = (px - c.ox) / c.k, (py - c.oy) / c.k
         if jenis == "hp":
             rot = rot or (-8 if pose_hand == "R" else 8)
-            BD.gambar(c, "hp", wx, wy - 8 * s, s * .95, rot, t, layar=tuple(bawa.get("layar", (120, 182, 255))), play=bawa.get("play"))
+            BD.gambar(c, "hp", wx, wy + offset, s * .95, rot, t, layar=tuple(bawa.get("layar", (120, 182, 255))), play=bawa.get("play"))
         elif jenis == "stik":
-            BD.gambar(c, "stik", wx, wy - 6 * s, s * 1.05, rot, t)
+            BD.gambar(c, "stik", wx, wy + offset, s * 1.05, rot, t)
         elif jenis == "pensil":
-            BD.gambar(c, "pensil", wx, wy, s * .8, rot or 36, t)
+            BD.gambar(c, "pensil", wx, wy + offset, s * .8, rot or 36, t)
         else:
-            BD.gambar(c, jenis, wx, wy - 16 * s, s * (0.9 if jenis in ("buku", "kertas", "laptop") else 1.0), rot, t, **{k2: v for k2, v in bawa.items() if k2 in ("buka", "warna", "isi", "layar", "jam", "aset")})
-        # tangan di atas benda: gambar ulang tangan (agar benda terlihat digenggam)
-        c.ell(px, py, 17.5 * s * c.k / c.k if False else 17.5 * s, 17.5 * s, None) if False else None
+            BD.gambar(c, jenis, wx, wy + offset, s * (0.9 if jenis in ("buku", "kertas", "laptop") else 1.0), rot, t, **{k2: v for k2, v in bawa.items() if k2 in ("buka", "warna", "isi", "layar", "jam", "aset")})
         c.set_depth(1.0)
 
     def head_world(self, t):
@@ -348,7 +376,8 @@ class Aktor:
         s = st["s"] * self.tk.p["skala"]
         dy = TK.SIT_DROP * st.get("sit", 0)
         hop = st.get("hop", 0)
-        return st["x"], st["y"] + (TK.HEAD_Y - 120 + dy) * s + hop
+        return (st["x"] + st.get("head_shift", 0) * s * st["flip"],
+                st["y"] + (TK.HEAD_Y - 120 + dy + st.get("body_drop", 0)) * s + hop)
 
 
 # =================================================================== ADEGAN
@@ -796,7 +825,7 @@ class Adegan:
                 continue
             t0 = self.when(p)
             t1 = self.when_end(p, "sampai", 1e9)
-            if not (t0 <= t <= t1):
+            if t < t0 or t > t1 or (t == t1 and p.get("akhir_eksklusif")):
                 continue
             x, y = p.get("x", 0), p.get("y", 0)
             anch = p.get("ikut")
@@ -1017,7 +1046,10 @@ class Adegan:
                 g = a.in_style[0]
                 ev.append((self.start + a.t_in, "pop" if g == "pop" else ("boing" if g in ("jatuh", "lompat") else "step_a"), 0.8))
             for m in a.moves:
-                if m["gaya"] in ("jalan", "lari"):
+                if a.animation and m["gaya"] in ("jalan", "lari"):
+                    scale = a.s * a.tk.p["skala"] * a.disc(m["t0"]).get("skala", 1)
+                    ev.extend((self.start + tt, "langkah", 0.5) for tt in contact_times(m, scale))
+                elif m["gaya"] in ("jalan", "lari"):
                     dist = abs(m["x1"] - m["x0"])
                     n = int(dist / 78.0 * (1.0 if m["gaya"] == "jalan" else 1.15))
                     for i in range(1, n + 1):
@@ -1029,6 +1061,8 @@ class Adegan:
                             ev.append((self.start + tt, "langkah", 0.5))
                 if m["gaya"] == "lompat":
                     ev.append((self.start + m["t0"], "boing", 0.8))
+                    if a.animation:
+                        ev.append((self.start + m["t1"], "thud", 0.48))
             for ic in a.icons:
                 kind = {"tanda_seru": "ding", "seru": "ding", "tanya": "tanya", "hati": "sparkle", "bohlam": "sparkle", "kilau": "sparkle", "bintang": "sparkle", "zzz": "zzz", "keringat": "pop"}.get(ic["jenis"], "pop")
                 ev.append((self.start + ic["t0"], kind, 0.8))

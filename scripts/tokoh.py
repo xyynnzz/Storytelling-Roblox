@@ -176,6 +176,19 @@ def eks(name):
     return EKSPRESI.get(name, EKSPRESI["senang"])
 
 
+def expression(st):
+    ex = eks(st.get("expr", "senang"))
+    weights = st.get("face")
+    if not weights or len(weights) == 1:
+        return ex
+    ex = dict(ex)
+    for key, default in (("blush", 0), ("open", .5), ("hl", 1), ("small", 1)):
+        ex[key] = sum(eks(name).get(key, default) * weight for name, weight in weights.items())
+    ex["brow"] = tuple(sum(eks(name).get("brow", (0, 0, 0))[i] * weight
+                           for name, weight in weights.items()) for i in range(3))
+    return ex
+
+
 # ------------------------------------------------------------------ pose
 # lengan: (a, e, tangan) a=bahu (0 turun,90 samping,180 atas) e=siku (+ terus keluar/atas, - melipat). tangan: m p t f
 def _P(L, R, **k):
@@ -343,7 +356,7 @@ class Tokoh:
         sx, sy = st.get("squash", (1.0, 1.0))
         lean = math.radians(st.get("lean", 0))
         sit = st.get("sit", 0.0)
-        dy = SIT_DROP * sit
+        dy = SIT_DROP * sit + st.get("body_drop", 0)
         X0, Y0 = st["x"], st["y"] + st.get("hop", 0)
         cl, sl = math.cos(lean), math.sin(lean)
 
@@ -356,6 +369,15 @@ class Tokoh:
 
         def TT(pts):
             return [T(*q) for q in pts]
+
+        def inverse(x, y):
+            rx = (x - X0) / (s * sx)
+            ry = (y - Y0) / (s * sy)
+            return ((rx * cl + ry * sl) * fl, -rx * sl + ry * cl - dy)
+
+        def hair_points(pts):
+            sway = st.get("hair_sway", 0)
+            return [T(x + sway * clamp((y + 390) / 250)**2, y) for x, y in pts]
 
         ow = 4.2 * s
         kemeja = warna(p.get("kemeja"), PUTIH)
@@ -379,7 +401,7 @@ class Tokoh:
             c.poly(TT(_cham([(-78, -282), (78, -282), (78, -166), (-78, -166)], 12)), rc, ow, OUT)
             c.poly(TT(_cham([(-60, -214), (60, -214), (60, -176), (-60, -176)], 8)), terang(rc, .12), ow * .7, OUT)
         if p.get("tas_botol"):             # botol minyak bayi pink (polos): miring, ujung atas mengintip di bahu
-            th = math.radians(24)
+            th = math.radians(24 + st.get("bag_sway", 0))
             ct, st_ = math.cos(th), math.sin(th)
             def _bt(pts_, cx_=70, cy_=-236):
                 return [(cx_ + x_ * ct - y_ * st_, cy_ + x_ * st_ + y_ * ct) for (x_, y_) in pts_]
@@ -390,26 +412,26 @@ class Tokoh:
             c.poly(TT(_cham(_bt([(-9, -132), (9, -132), (11, -118), (-11, -118)]), 4)), (252, 252, 254), ow * .8, OUT)
         if p.get("rambut") == "nuy":       # lurus panjang di belakang badan
             hc = warna(p.get("rambut_warna"), HITAM)
-            c.poly(TT(_cham([(-108, -430), (108, -430), (112, -300), (104, -150), (-104, -150), (-112, -300)], 16)), hc, ow, OUT)
+            c.poly(hair_points(_cham([(-108, -430), (108, -430), (112, -300), (104, -150), (-104, -150), (-112, -300)], 16)), hc, ow, OUT)
             for gx in (-70, -35, 0, 35, 70):
-                c.line(TT([(gx, -300), (gx * 1.04, -160)]), gelap(hc, .12), 3.4 * s, False)
+                c.line(hair_points([(gx, -300), (gx * 1.04, -160)]), gelap(hc, .12), 3.4 * s, False)
         if p.get("rambut") == "key":       # dua kuncir panjang jatuh di sisi badan
             hc = warna(p.get("rambut_warna"), HITAM)
             for sg in (-1, 1):
-                c.poly(TT(_cham([(sg * 92, -420), (sg * 150, -400), (sg * 160, -300), (sg * 152, -170), (sg * 132, -96), (sg * 100, -150), (sg * 96, -290)], 14)), hc, ow, OUT)
-                c.line(TT([(sg * 128, -380), (sg * 140, -250), (sg * 132, -140)]), (70, 68, 78), 3.0 * s, False)
+                c.poly(hair_points(_cham([(sg * 92, -420), (sg * 150, -400), (sg * 160, -300), (sg * 152, -170), (sg * 132, -96), (sg * 100, -150), (sg * 96, -290)], 14)), hc, ow, OUT)
+                c.line(hair_points([(sg * 128, -380), (sg * 140, -250), (sg * 132, -140)]), (70, 68, 78), 3.0 * s, False)
         if p.get("rambut") in ("vivy", "mak"):      # panjang bergelombang di belakang badan
             hc = warna(p.get("rambut_warna"), HITAM)
             Lk = [(-98 - 10 * math.sin(k * 1.1 + 1) * (k / 10.0), -392 + k * 26) for k in range(11)]
             Rk = [(98 + 10 * math.sin(k * 1.1) * (k / 10.0), -392 + k * 26) for k in range(11)]
-            c.poly(TT(Lk + [(-72, -132), (-34, -158), (8, -128), (46, -156), (90, -134)] + Rk[::-1]), hc, ow, OUT)
+            c.poly(hair_points(Lk + [(-72, -132), (-34, -158), (8, -128), (46, -156), (90, -134)] + Rk[::-1]), hc, ow, OUT)
             for gx in (-80, -44, 40, 76):
-                c.curve(TT([(gx, -300), (gx * 1.06 + 6, -250), (gx * 1.02 - 6, -205), (gx * 1.08, -165)]), gelap(hc, .0) if False else (70, 68, 78), 3.2 * s)
+                c.curve(hair_points([(gx, -300), (gx * 1.06 + 6, -250), (gx * 1.02 - 6, -205), (gx * 1.08, -165)]), gelap(hc, .0) if False else (70, 68, 78), 3.2 * s)
         if p.get("rambut") == "vanesa":
             hc = warna(p.get("rambut_warna"), HITAM)
-            c.poly(TT(_cham([(-104, -430), (104, -430), (108, -300), (96, -180), (-96, -180), (-108, -300)], 16)), hc, ow, OUT)
+            c.poly(hair_points(_cham([(-104, -430), (104, -430), (108, -300), (96, -180), (-96, -180), (-108, -300)], 16)), hc, ow, OUT)
             for gx in (-70, -35, 0, 35, 70):
-                c.line(TT([(gx, -300), (gx * 1.05, -190)]), gelap(hc, .12), 3.4 * s, False)
+                c.line(hair_points([(gx, -300), (gx * 1.05, -190)]), gelap(hc, .12), 3.4 * s, False)
 
         # ---- kaki
         feet, knees, hip = self._legs(st, T, sit)
@@ -549,17 +571,24 @@ class Tokoh:
             c.poly(TT([(-50, SHOULDER_Y), (-34, SHOULDER_Y), (-26, HIP_Y - 8), (-42, HIP_Y - 8)]), (200, 202, 210), 2 * s, OUT)
             c.poly(TT(_cham([(-52, -238), (-32, -238), (-32, -214), (-52, -214)], 3)), (214, 216, 222), 2 * s, OUT)
             c.line(TT([(-46, -231), (-38, -231)]), (120, 124, 136), 3 * s, False)
+        def bag_point(x, y):
+            return T(x + st.get("bag_sway", 0) * clamp((y - SHOULDER_Y) / 110), y)
+
+        def bag_points(points):
+            return [bag_point(*point) for point in points]
+
         if p.get("kelinci"):
-            self._kelinci(c, T, TT, s, ow)
+            self._kelinci(c, bag_point, bag_points, s, ow)
         if p.get("stroberi"):
-            self._stroberi(c, T, TT, s, ow)
+            self._stroberi(c, bag_point, bag_points, s, ow)
 
         # ---- lengan (di depan badan)
         arms = st["arms"]
         hands = {}
         for side, key in (("L", -1), ("R", 1)):
             a, e, hk = arms[side]
-            hands[side] = self._arm(c, T, s, key, a, e, hk, warna(p.get("lengan_warna"), kemeja), ow, dy)
+            hands[side] = self._arm(c, T, s, key, a, e, hk, warna(p.get("lengan_warna"), kemeja),
+                                    ow, st.get("reach", {}).get(side), inverse, st.get("v10", False))
 
         # ---- kepala
         self._head(c, st, T, s, fl, ow)
@@ -649,6 +678,14 @@ class Tokoh:
                 fx = sgn * 66
             hipw = T(hx, HIP_Y - 6)
             f_stand, f_sit = T(fx, fy - 4, True), T(hx + 96, -4.0, True)
+            if st.get("v10"):
+                dx, dy = st["feet"][int(sgn > 0)]
+                dx += sgn * 33 * (1 + st["width"])
+                scale = st["s"] * self.p["skala"]
+                sx, sy = st["squash"]
+                foot_y = st["y"] + st.get("hop", 0) + (dy - 7) * scale * sy
+                f_stand = (st["x"] + dx * st["flip"] * scale * sx, foot_y)
+                f_sit = (st["x"] + (hx + 96) * st["flip"] * scale * sx, foot_y)
             foot = (lerp(f_stand[0], f_sit[0], sit), lerp(f_stand[1], f_sit[1], sit))
             mid = ((hipw[0] + foot[0]) / 2, (hipw[1] + foot[1]) / 2)
             k_sit = T(hx + 88, HIP_Y + SIT_DROP - 4, True)
@@ -659,15 +696,25 @@ class Tokoh:
         return feet, knees, hips
 
     # ------------------------------------------------------------ lengan
-    def _arm(self, c, T, s, sgn, a, e, hk, sleeve, ow, dy):
+    def _arm(self, c, T, s, sgn, a, e, hk, sleeve, ow, target, inverse, v10):
         ctx = self._ctx
         skin, kemeja2 = ctx["skin"], ctx["kemeja2"]
-        if 0 <= a <= 24 and abs(e) <= 24:      # lengan balok menggantung hampir lurus (tidak mengembang)
+        if v10:
+            weight = e_io((max(a, abs(e)) - 14) / 20)
+            a, e = a * lerp(.35, 1, weight), e * lerp(.35, 1, weight)
+        elif 0 <= a <= 24 and abs(e) <= 24:      # lengan balok menggantung hampir lurus (tidak mengembang)
             a, e = a * 0.35, e * 0.35
         ar, br = math.radians(a), math.radians(a + e)
         sh = (sgn * SHOULDER_X, SHOULDER_Y + 20)
         el = (sh[0] + sgn * math.sin(ar) * UP_ARM, sh[1] + math.cos(ar) * UP_ARM)
         hd = (el[0] + sgn * math.sin(br) * FORE_ARM, el[1] + math.cos(br) * FORE_ARM)
+        if target and target[2]:
+            from animation import reach_arm
+            grip = (hd[0] - sgn * math.sin(br) * 12, hd[1] - math.cos(br) * 12)
+            el, grip = reach_arm(sh, el, grip, UP_ARM, FORE_ARM - 12, target, inverse, sgn)
+            length = math.dist(el, grip)
+            if length > 1e-6:
+                hd = tuple(g + (g - j) * 12 / length for j, g in zip(el, grip))
         S, E, H = T(*sh), T(*el), T(*hd)
         w = ARM_W * s
         panjang = self.p.get("lengan", "pendek" if not kemeja2 else "panjang") == "panjang"
@@ -710,20 +757,20 @@ class Tokoh:
     # ------------------------------------------------------------ kepala
     def _head(self, c, st, T, s, fl, ow):
         p = self.p
-        ex = eks(st.get("expr", "senang"))
-        tilt = math.radians(st.get("tilt", 0) * (fl if False else 1))
+        ex = expression(st)
+        tilt = math.radians(st.get("tilt", 0))
         look = st.get("look", (0.0, 0.0))
         lk = ex.get("look")
         if lk and abs(look[0]) < .01 and abs(look[1]) < .01:
             look = lk
         fem = bool(p.get("hijab")) or p.get("bulu_mata")
         hij = bool(p.get("hijab"))
-        cx, cy = 0.0, HEAD_Y
+        cx, cy = st.get("head_shift", 0.0), HEAD_Y
         face_rx, face_ry = (HEAD_W / 2 - 4, HEAD_H / 2 - 4) if hij else (HEAD_W / 2, HEAD_H / 2)
         fcy = cy + (8 if hij else 0)
 
         def H(lx, ly):
-            lx, ly = lx, ly
+            lx += st.get("hair_sway", 0) * clamp((ly - 75) / 165)**2
             rx, ry = _rot((lx, ly), tilt * fl)
             return T(cx + rx, fcy + ry)
 
@@ -797,8 +844,9 @@ class Tokoh:
                 c.poly(HH(_ellpts(-68 + math.cos(a_) * 9, -58 + math.sin(a_) * 9, 7, 7, 10)), (230, 50, 60), ow * .5, OUT)
             c.poly(HH(_ellpts(-68, -58, 4.5, 4.5, 8)), (255, 214, 90))
         if p.get("anting") and not hij:
-            c.line(HH([(face_rx + 6, 14), (face_rx + 8, 66)]), (206, 210, 222), 2.6 * s, False)
-            c.poly(HH(_star(face_rx + 8, 74, 8, 0)), (214, 218, 228), ow * .5, OUT)
+            sway = st.get("bag_sway", 0)
+            c.line(HH([(face_rx + 6, 14), (face_rx + 8 + sway, 66)]), (206, 210, 222), 2.6 * s, False)
+            c.poly(HH(_star(face_rx + 8 + sway, 74, 8, 0)), (214, 218, 228), ow * .5, OUT)
         # topi/peci
         if p.get("peci"):
             c.poly(HH([(-78, -72), (-70, -118), (0, -130), (70, -118), (78, -72), (0, -58)]), HITAM, ow, OUT)
@@ -841,10 +889,11 @@ class Tokoh:
                 sc = 1.3 if eyes == "wide" else 1.0
                 hh = eh * sc * (1 - 0.9 * blink)
                 if eyes == "half":
-                    hh = eh * 0.52
+                    hh = eh * 0.52 * (1 - 0.9 * blink if st.get("v10") else 1)
                 if eyes == "dot":
-                    c.poly(HH(_ellpts(ex_, eye_y, 13, 13, 16)), PUTIH, ow * .8, OUT)
-                    c.poly(HH(_ellpts(ex_ + lx_ * 3, eye_y, 4.5, 4.5, 10)), OUT)
+                    lid = 1 - .9 * blink if st.get("v10") else 1
+                    c.poly(HH(_ellpts(ex_, eye_y, 13, 13 * lid, 16)), PUTIH, ow * .8, OUT)
+                    c.poly(HH(_ellpts(ex_ + lx_ * 3, eye_y, 4.5, 4.5 * lid, 10)), OUT)
                 else:
                     mcol = warna(p.get("mata_warna"))
                     if mcol and hh > 6:        # iris berwarna + pupil gelap (mata besar ekspresif)

@@ -3,11 +3,32 @@ import math
 from stik import *
 
 def draw_profile(c, p, st):
-    from tokoh import warna, kulit_of, _rr, _quad, _star, _ellpts, _head_shape
+    from tokoh import SIT_DROP, eks, expression, warna, kulit_of, _rr, _quad, _star, _ellpts, _head_shape
     s=st['s']*p['skala']; fl=-1 if st.get('hadap')=='kiri' else 1; x=st['x']; y=st['y']+st.get('hop',0)
     jump=st.get('jump_pose',0); phase=st.get('phase',0); amp=st.get('amp',0)
     lean=math.radians(st.get('lean',0)); sx,sy=st.get("squash",(1,1))
-    def T(a,b): return (x+s*sx*fl*(a*math.cos(lean)-b*math.sin(lean)),y+s*sy*(a*math.sin(lean)+b*math.cos(lean)))
+    v10 = st.get("v10", False)
+    sit = st.get("sit", 0) if v10 else 0
+    drop = sit * SIT_DROP + st.get("body_drop", 0)
+    tilt = math.radians(st.get("tilt", 0)) if v10 else 0
+    shift = st.get("head_shift", 0)
+    sway = st.get("hair_sway", 0)
+    bag = st.get("bag_sway", 0)
+    head = False
+    cl, sl = math.cos(lean), math.sin(lean)
+    ch, sh = math.cos(tilt), math.sin(tilt)
+
+    def T(a, b):
+        if head and v10:
+            b += 375
+            a, b = shift + a * ch - b * sh, a * sh + b * ch - 375
+        b += drop
+        return (x + s * sx * fl * (a * cl - b * sl), y + s * sy * (a * sl + b * cl))
+
+    def inverse(wx, wy):
+        rx = (wx - x) / (s * sx * fl)
+        ry = (wy - y) / (s * sy)
+        return rx * cl + ry * sl, -rx * sl + ry * cl - drop
     def poly(pts,col,w=2): c.poly([T(*q) for q in pts],col,w*s,OUT)
     def box(a,b,w,h,col,r=5): poly(_rr(a,b,w,h,r),col)
     def ell(a,b,rx,ry,col,w=0): c.ell(*T(a,b),rx*s,ry*s,col,w*s,OUT)
@@ -16,12 +37,15 @@ def draw_profile(c, p, st):
     skin=kulit_of(p); shirt=warna(p.get('kemeja'),PUTIH); stripe=warna(p.get('kemeja_garis')); pants=warna(p.get('bawah_warna'),HITAM); shoe=warna(p.get('sepatu'),PUTIH); hair=warna(p.get('rambut_warna'),HITAM); r=p.get('rambut')
     c.bayang(x,st['y']+3*s,65*s,10*s,a=55)
     if p.get('ransel'): box(-57,-225,48,100,PUTIH,15); box(-65,-204,30,43,(225,225,230),8)
-    if p.get('tas_botol'): box(-65,-235,38,108,PUTIH,12); box(-65,-252,27,24,PINK,5); box(-65,-220,36,32,PINK,5)
+    if p.get('tas_botol'): box(-65+bag,-235,38,108,PUTIH,12); box(-65+bag*.6,-252,27,24,PINK,5); box(-65+bag,-220,36,32,PINK,5)
     long=r in ('vanesa','nuy','mak','key','vivy')
     def lock(points, width, color):
         # Continuous tapered ribbon, with a strand highlight.
         # Catmull-Rom interpolation softens the angular strand silhouette.
-        raw=points; points=[]
+        raw = [(xx + sway * clamp((yy + 390) / 230)**2
+                + (shift * (1 - clamp((yy + 410) / 130)) if not head else 0), yy)
+               for xx, yy in points]
+        points = []
         for j in range(len(raw)-1):
             a,b,d,e=raw[max(0,j-1)],raw[j],raw[j+1],raw[min(len(raw)-1,j+2)]
             for k in range(6):
@@ -45,18 +69,33 @@ def draw_profile(c, p, st):
     def leg(i):
         q=phase+i*math.pi; stride=math.sin(q)*52*amp; lift=max(0,-math.cos(q))*22*amp
         h=(0,-150); k=(stride*.55+ (18 if i else -12)*jump,-78-35*jump); f=(stride+(40 if i else -30)*jump,-5-lift-30*jump)
+        if v10:
+            fx, fy = st["feet"][i]
+            fx = lerp(fx, 82 + i * 5, sit) + (2 * i - 1) * 9 * st["width"]
+            f = inverse(x + fl * s * sx * fx, y + (fy - 8.5) * s * sy)
+            k = (lerp((h[0] + f[0]) * .5 + 13 * jump, 83 + i * 5, sit),
+                 lerp((h[1] + f[1]) * .5, -145, sit))
         col=gelap(pants,.17) if i==0 else pants
         limb(h,k,49,col); limb(k,f,46,skin if p.get('celana_pendek') else col)
         if p.get('tambal'): box(k[0],k[1]-15,20,23,(111,164,123),2)
         if p.get('kaki_garis'): box(f[0],f[1]-25,46,7,HITAM,1)
         if p.get('motif_kucing'): ell(f[0]+8,f[1]-20,8,7,(150,104,76))
-        box(f[0]+10,f[1]-4,63,25,shoe,5)
+        if v10:
+            foot_x, foot_y = T(*f)
+            c.poly(_rr(foot_x + 10 * s * fl, foot_y - 4 * s * sy,
+                       63 * s * sx, 25 * s * sy, 5 * s), shoe, 2 * s, OUT)
+        else:
+            box(f[0]+10,f[1]-4,63,25,shoe,5)
     def arm(i):
         q=phase+i*math.pi; a=-math.sin(q)*.75*amp+(.85 if i else -.65)*jump
         angles=st.get('arms',{}).get('R' if i else 'L',(0,0,'m'))
-        if not amp and not jump: a=math.radians(angles[0])*.85
-        elbow=math.radians(-angles[1])*.75 if not jump else .65*jump
+        if v10 or (not amp and not jump):
+            a = math.radians(angles[0]) * .85
+        elbow = math.radians(-angles[1]) * .75 if v10 or not jump else .65 * jump
         sh=(0,-265); el=(math.sin(a)*65,-265+math.cos(a)*65); b=a+elbow; h=(el[0]+math.sin(b)*63,el[1]+math.cos(b)*63)
+        if v10:
+            from animation import reach_arm
+            el, h = reach_arm(sh, el, h, 65, 63, st["reach"]["R" if i else "L"], inverse, -1)
         col=gelap(shirt,.18) if i==0 else shirt
         limb(sh,el,40,skin if p.get('tanpa_lengan') else col); limb(el,h,37,col if p.get('lengan')=='panjang' else skin)
         if stripe and not p.get('tanpa_lengan'):
@@ -71,17 +110,56 @@ def draw_profile(c, p, st):
     if p.get('dasi'): box(40,-238,10,68,warna(p['dasi']),2)
     if p.get('bawah')=='rok': box(0,-143,100,58,pants,5)
     if p.get('kelinci'):
-        kc=warna(p.get('kelinci_warna'),PUTIH); line([(-18,-282),(43,-184)],PUTIH,7); ell(49,-177,22,25,kc,1); ell(49,-202,20,17,kc,1); ell(40,-225,7,17,kc,1); ell(56,-225,7,17,kc,1); ell(56,-204,2,3,HITAM)
-    if p.get('stroberi'): line([(-15,-280),(48,-185)],MERAH,5); ell(48,-177,25,30,MERAH,2); ell(48,-205,17,7,HIJAU); [ell(48+dx,-177+dy,2,3,PUTIH) for dx,dy in [(-9,-9),(8,0),(-4,12)]]
+        kc = warna(p.get('kelinci_warna'), PUTIH)
+        line([(-18, -282), (43 + bag, -184)], PUTIH, 7)
+        ell(49 + bag, -177, 22, 25, kc, 1)
+        ell(49 + bag, -202, 20, 17, kc, 1)
+        for ear in (40, 56):
+            ell(ear + bag, -225, 7, 17, kc, 1)
+        ell(56 + bag, -204, 2, 3, HITAM)
+    if p.get('stroberi'):
+        line([(-15, -280), (48 + bag, -185)], MERAH, 5)
+        ell(48 + bag, -177, 25, 30, MERAH, 2)
+        ell(48 + bag, -205, 17, 7, HIJAU)
+        for dx, dy in [(-9, -9), (8, 0), (-4, 12)]:
+            ell(48 + bag + dx, -177 + dy, 2, 3, PUTIH)
     arm(1)
+    head = True
     poly(_head_shape(0,-375,139,158),skin)
     # profile silhouette: only one eye, nose and mouth at front edge
     poly([(62,-375),(76,-359),(63,-350)],skin,1)
-    if st.get('blink',0)>.5: line([(35,-381),(54,-381)],HITAM,3)
+    if v10:
+        ex = expression(st)
+        blink = st["blink"]
+        lx, ly = st["look"]
+        eye_open = {"half": .53, "wide": 1.15, "dot": .75,
+                    "arc_up": .15, "arc_dn": .12, "wink": .22}
+        height = sum(eye_open.get(eks(name)["eyes"], 1) * amount
+                     for name, amount in st["face"].items())
+        lid = height * (1 - .94 * blink)
+        ell(45, -381, 14, 17 * lid, PUTIH)
+        ell(50 + 2 * lx, -381 + 2 * ly * lid, 8, 12 * lid, warna(p.get('mata_warna'), HITAM))
+        ell(52 + 2 * lx, -381 - 4 * lid, 3, 4 * lid, PUTIH)
+        brow = ex.get("brow", (0, 0, 0))
+        if any(brow):
+            line([(30, -403 + brow[0] * .2), (57, -405 - 5 * brow[2])], HITAM, 3)
+        talk = st["talk"] or 0
+        mouth_shape = {"smile": 4, "grin": 5, "smirk": 4, "frown": -5, "pout": -3, "wave": -2}
+        curve = sum((3 if name == "senang" else mouth_shape.get(eks(name)["mouth"], 0)) * amount
+                    for name, amount in st["face"].items())
+        opening = sum((eks(name).get("open", .55) if eks(name)["mouth"] in
+                       ("open", "grin", "o", "yawn", "wave_o") and name != "senang" else 0) * amount
+                      for name, amount in st["face"].items())
+        if max(talk, opening) > .1:
+            ell(59, -333, 6, 2 + 9 * max(talk, opening), MERAH_TUA)
+        else:
+            line([(52, -334), (59, -334 + curve), (65, -335)], HITAM, 3)
     else:
-        ell(45,-381,14,17,PUTIH); ell(50,-381,8,12,warna(p.get('mata_warna'),HITAM)); ell(52,-385,3,4,PUTIH)
-    if st.get('talk') is not None and st['talk']>.12: ell(60,-333,6,4+8*st['talk'],MERAH_TUA)
-    else: line([(52,-333),(65,-334)],HITAM,3)
+        if st.get('blink',0)>.5: line([(35,-381),(54,-381)],HITAM,3)
+        else:
+            ell(45,-381,14,17,PUTIH); ell(50,-381,8,12,warna(p.get('mata_warna'),HITAM)); ell(52,-385,3,4,PUTIH)
+        if st.get('talk') is not None and st['talk']>.12: ell(60,-333,6,4+8*st['talk'],MERAH_TUA)
+        else: line([(52,-333),(65,-334)],HITAM,3)
     if r not in (None,'botak') and not p.get('hijab'):
         # Base scalp coverage follows the same rounded crown as the face.
         crown=_head_shape(-3,-379,153,174)[38:]
@@ -132,7 +210,11 @@ def draw_profile(c, p, st):
         box(-4,-447,145,49,warna(p['topi']),18); box(58,-427,89,12,warna(p['topi']),5)
         if p.get('topi_bintang'): poly(_star(29,-448,12),warna(p['topi_bintang']))
         if p.get('topi_coret') or p.get('topi_emblem'): line([(-8,-454),(5,-440),(17,-454)],(70,70,80),3)
-    if p.get('kacamata'): box(47,-380,39,28,HITAM,4); box(47,-380,31,20,skin,3); ell(52,-380,6,9,HITAM); line([(28,-384),(-24,-390)],HITAM,4)
+    if p.get('kacamata'):
+        box(47, -380, 39, 28, HITAM, 4)
+        box(47, -380, 31, 20, skin, 3)
+        ell(52, -380, 6, 9 * lid if v10 else 9, HITAM)
+        line([(28, -384), (-24, -390)], HITAM, 4)
     if r=='vanesa': poly(_star(18,-432,13),(200,200,210)); poly(_star(-5,-437,10),(200,200,210))
     if p.get('pita'): poly([(-12,-449),(-49,-475),(-49,-437),(-12,-449),(22,-475),(22,-437)],warna(p['pita']))
     if p.get('kacamata_kepala'): box(36,-435,50,18,MERAH,5); box(36,-435,38,10,HITAM,3)

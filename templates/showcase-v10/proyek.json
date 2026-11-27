@@ -1,0 +1,577 @@
+{
+  "judul": "Showcase Storytelling Roblox V10",
+  "ukuran": [
+    960,
+    900
+  ],
+  "fps": 30,
+  "animasi": "v10",
+  "vo": null,
+  "musik": "none",
+  "subtitle": false,
+  "sfx": false,
+  "fade_masuk": 0,
+  "fade_keluar": 0,
+  "tokoh": {
+    "dreams": "dreams",
+    "saka": "saka",
+    "vanesa": "vanesa",
+    "vi": "vi",
+    "nuy": "nuy",
+    "mak": "mak",
+    "key": "key"
+  },
+  "adegan": [
+    {
+      "latar": "lobi",
+      "durasi": 4.5,
+      "transisi": "potong",
+      "waktu": "siang",
+      "kamera": {
+        "auto_follow": false,
+        "hidup": false,
+        "dorong_pelan": 0,
+        "awal": {
+          "x": -55,
+          "y": -270,
+          "z": 1.24
+        }
+      },
+      "tokoh": [
+        {
+          "id": "dreams",
+          "x": -405,
+          "hadap": "kanan",
+          "bicara": [
+            [
+              0.5,
+              2.9
+            ]
+          ],
+          "aksi": [
+            {
+              "t": 0.35,
+              "ke_x": -30,
+              "durasi": 2.65,
+              "gaya": "jalan",
+              "kepala": [
+                8,
+                -9
+              ]
+            },
+            {
+              "t": 1.05,
+              "tangan": {
+                "kanan": "lambai"
+              }
+            },
+            {
+              "t": 2.5,
+              "kepala": [
+                0,
+                0
+              ],
+              "tangan": {
+                "kanan": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "saka",
+          "x": 245,
+          "hadap": "kiri",
+          "ekspresi": "mikir",
+          "aksi": [
+            {
+              "t": 1.35,
+              "kepala": [
+                11,
+                10
+              ],
+              "lihat": [
+                1,
+                -0.3
+              ]
+            },
+            {
+              "t": 2.35,
+              "pose": "jempol",
+              "ekspresi": "senang"
+            }
+          ]
+        }
+      ],
+      "teks": [
+        {
+          "isi": "Dreams dan Saka · jalan, dialog, lambaian",
+          "gaya": "kapsul",
+          "posisi": "atas",
+          "ukuran": 34,
+          "sampai": 4.5
+        }
+      ],
+      "balon": [
+        {
+          "oleh": "dreams",
+          "teks": "Ayo, kita coba!",
+          "t": 0.65,
+          "sampai": 2.65,
+          "sisi": "kanan",
+          "ukuran": 24,
+          "lebar": 280
+        }
+      ]
+    },
+    {
+      "latar": "dance",
+      "durasi": 4.5,
+      "transisi": "potong",
+      "waktu": "siang",
+      "kamera": {
+        "auto_follow": false,
+        "hidup": false,
+        "dorong_pelan": 0,
+        "awal": {
+          "x": 0,
+          "y": -270,
+          "z": 1.04
+        }
+      },
+      "tokoh": [
+        {
+          "id": "vi",
+          "x": -385,
+          "hadap": "depan",
+          "aksi": [
+            {
+              "t": 0.55,
+              "ke_x": 350,
+              "durasi": 2.7,
+              "gaya": "lari",
+              "hadap": "depan"
+            },
+            {
+              "t": 1.1,
+              "kepala": [
+                -12,
+                13
+              ],
+              "tangan": {
+                "kiri": "tunjuk_kiri"
+              }
+            },
+            {
+              "t": 2.35,
+              "kepala": [
+                0,
+                0
+              ],
+              "tangan": {
+                "kiri": null
+              }
+            },
+            {
+              "t": 3.4,
+              "pose": "sorak"
+            }
+          ]
+        }
+      ],
+      "teks": [
+        {
+          "isi": "Vi · lari, berhenti, gerak kepala",
+          "gaya": "kapsul",
+          "posisi": "atas",
+          "ukuran": 34,
+          "sampai": 4.5
+        }
+      ]
+    },
+    {
+      "latar": "obby",
+      "durasi": 4.5,
+      "transisi": "potong",
+      "waktu": "siang",
+      "kamera": {
+        "auto_follow": false,
+        "hidup": false,
+        "dorong_pelan": 0,
+        "awal": {
+          "x": 345,
+          "y": -304,
+          "z": 1.14
+        }
+      },
+      "tokoh": [
+        {
+          "id": "key",
+          "x": 145,
+          "hadap": "kanan",
+          "aksi": [
+            {
+              "t": 0.9,
+              "ke_x": 400,
+              "ke_y": -70,
+              "durasi": 0.88,
+              "gaya": "lompat"
+            },
+            {
+              "t": 2.45,
+              "ke_x": 555,
+              "ke_y": -140,
+              "durasi": 0.76,
+              "gaya": "lompat",
+              "ekspresi": "semangat"
+            }
+          ]
+        }
+      ],
+      "teks": [
+        {
+          "isi": "Key · lompatan dan pendaratan",
+          "gaya": "kapsul",
+          "posisi": "atas",
+          "ukuran": 34,
+          "sampai": 4.5
+        }
+      ]
+    },
+    {
+      "latar": "kota",
+      "durasi": 4.5,
+      "transisi": "potong",
+      "waktu": "sore",
+      "kamera": {
+        "auto_follow": false,
+        "hidup": false,
+        "dorong_pelan": 0,
+        "awal": {
+          "x": 340,
+          "y": -270,
+          "z": 1.45
+        }
+      },
+      "tokoh": [
+        {
+          "id": "nuy",
+          "x": 340,
+          "hadap": "kanan",
+          "aksi": [
+            {
+              "t": 0.72,
+              "pose": "duduk",
+              "baur": 0.55
+            },
+            {
+              "t": 1.66,
+              "kepala": [
+                9,
+                12
+              ],
+              "ekspresi": "mikir"
+            },
+            {
+              "t": 2.66,
+              "pose": "berdiri",
+              "baur": 0.55,
+              "kepala": [
+                0,
+                0
+              ],
+              "ekspresi": "senang"
+            }
+          ]
+        }
+      ],
+      "teks": [
+        {
+          "isi": "Nuy · duduk dan berdiri, tampak samping",
+          "gaya": "kapsul",
+          "posisi": "atas",
+          "ukuran": 34,
+          "sampai": 4.5
+        }
+      ]
+    },
+    {
+      "latar": "hutan",
+      "durasi": 4.5,
+      "transisi": "potong",
+      "waktu": "pagi",
+      "kamera": {
+        "auto_follow": false,
+        "hidup": false,
+        "dorong_pelan": 0,
+        "awal": {
+          "x": 0,
+          "y": -270,
+          "z": 1.45
+        }
+      },
+      "tokoh": [
+        {
+          "id": "mak",
+          "x": 0,
+          "hadap": "depan",
+          "bicara": [
+            [
+              0.9,
+              3
+            ]
+          ],
+          "aksi": [
+            {
+              "t": 0.55,
+              "kepala": [
+                -12,
+                -12
+              ],
+              "lihat": [
+                -0.75,
+                0.3
+              ],
+              "ekspresi": "mikir"
+            },
+            {
+              "t": 1.2,
+              "tangan": {
+                "kiri": "tunjuk_kiri",
+                "kanan": "lambai"
+              },
+              "ekspresi": "semangat"
+            },
+            {
+              "t": 2.4,
+              "kepala": [
+                8,
+                13
+              ],
+              "lihat": [
+                0.7,
+                0
+              ],
+              "tangan": {
+                "kiri": null
+              }
+            },
+            {
+              "t": 3.2,
+              "tangan": {
+                "kanan": null
+              },
+              "ekspresi": "tenang",
+              "kepala": [
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      ],
+      "teks": [
+        {
+          "isi": "Mak · ekspresi, kedipan, gerak independen",
+          "gaya": "kapsul",
+          "posisi": "atas",
+          "ukuran": 34,
+          "sampai": 4.5
+        }
+      ]
+    },
+    {
+      "latar": "cafe_game",
+      "durasi": 4.5,
+      "transisi": "potong",
+      "waktu": "siang",
+      "kamera": {
+        "auto_follow": false,
+        "hidup": false,
+        "dorong_pelan": 0,
+        "awal": {
+          "x": 0,
+          "y": -270,
+          "z": 1.42
+        }
+      },
+      "tokoh": [
+        {
+          "id": "vanesa",
+          "x": -112,
+          "hadap": "kanan",
+          "aksi": [
+            {
+              "t": 0.65,
+              "jangkau": {
+                "kanan": [
+                  -25,
+                  -183
+                ]
+              }
+            },
+            {
+              "t": 1.0,
+              "bawa": {
+                "jenis": "kado",
+                "dy": -16
+              }
+            },
+            {
+              "t": 1.25,
+              "jangkau": {
+                "kanan": null
+              }
+            },
+            {
+              "t": 2.0,
+              "jangkau": {
+                "kanan": [
+                  0,
+                  -231
+                ]
+              },
+              "ekspresi": "senang"
+            },
+            {
+              "t": 2.5,
+              "bawa": null
+            },
+            {
+              "t": 2.78,
+              "jangkau": {
+                "kanan": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "saka",
+          "x": 112,
+          "hadap": "kiri",
+          "aksi": [
+            {
+              "t": 2.0,
+              "jangkau": {
+                "kanan": [
+                  0,
+                  -231
+                ]
+              }
+            },
+            {
+              "t": 2.5,
+              "bawa": {
+                "jenis": "kado",
+                "dy": -16
+              },
+              "ekspresi": "semangat"
+            },
+            {
+              "t": 2.78,
+              "jangkau": {
+                "kanan": null
+              }
+            }
+          ]
+        }
+      ],
+      "teks": [
+        {
+          "isi": "Vanesa dan Saka · ambil dan serahkan kado",
+          "gaya": "kapsul",
+          "posisi": "atas",
+          "ukuran": 34,
+          "sampai": 4.5
+        }
+      ],
+      "benda": [
+        {
+          "jenis": "kado",
+          "x": -25,
+          "y": -199,
+          "sampai": 1.0,
+          "tetap": true,
+          "akhir_eksklusif": true
+        }
+      ]
+    },
+    {
+      "latar": "dance",
+      "durasi": 4.5,
+      "transisi": "potong",
+      "waktu": "sore",
+      "kamera": {
+        "auto_follow": false,
+        "hidup": false,
+        "dorong_pelan": 0,
+        "awal": {
+          "x": 0,
+          "y": -270,
+          "z": 1.37
+        }
+      },
+      "tokoh": [
+        {
+          "id": "dreams",
+          "x": -217,
+          "hadap": "depan",
+          "aksi": [
+            {
+              "t": 0.5,
+              "pose": "duduk_santai",
+              "baur": 0.5
+            },
+            {
+              "t": 1.2,
+              "kepala": [
+                8,
+                -9
+              ]
+            },
+            {
+              "t": 2.5,
+              "pose": "diam",
+              "baur": 0.65,
+              "tangan": {
+                "kanan": "lambai"
+              }
+            }
+          ]
+        },
+        {
+          "id": "key",
+          "x": 226,
+          "hadap": "depan",
+          "aksi": [
+            {
+              "t": 0.8,
+              "pose": "duduk",
+              "baur": 0.6
+            },
+            {
+              "t": 2.12,
+              "pose": "diam",
+              "baur": 0.55
+            },
+            {
+              "t": 3.03,
+              "tangan": {
+                "kiri": "lambai2"
+              },
+              "ekspresi": "semangat"
+            }
+          ]
+        }
+      ],
+      "teks": [
+        {
+          "isi": "Dreams dan Key · duduk, berdiri, sapa",
+          "gaya": "kapsul",
+          "posisi": "atas",
+          "ukuran": 34,
+          "sampai": 4.5
+        }
+      ]
+    }
+  ]
+}
