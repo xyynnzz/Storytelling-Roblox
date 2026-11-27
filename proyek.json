@@ -1,0 +1,294 @@
+{
+  "ukuran": [
+    960,
+    540
+  ],
+  "fps": 24,
+  "adegan": [
+    {
+      "latar": "obby",
+      "durasi": 36.04,
+      "kamera": {
+        "awal": {
+          "ukuran": "lebar"
+        },
+        "auto_follow": true
+      },
+      "tokoh": [
+        {
+          "id": "saka",
+          "x": 0,
+          "y": 0,
+          "aksi": [
+            {
+              "t": 0,
+              "ke_x": 400,
+              "ke_y": -70,
+              "durasi": 0.65,
+              "gaya": "jalan"
+            },
+            {
+              "t": 0.73,
+              "ke_x": 555,
+              "ke_y": -140,
+              "durasi": 0.65,
+              "gaya": "jalan"
+            },
+            {
+              "t": 1.46,
+              "ke_x": 710,
+              "ke_y": -210,
+              "durasi": 0.65,
+              "gaya": "jalan"
+            },
+            {
+              "t": 2.19,
+              "ke_x": 865,
+              "ke_y": -280,
+              "durasi": 0.65,
+              "gaya": "jalan"
+            },
+            {
+              "t": 2.92,
+              "ke_x": 1020,
+              "ke_y": -350,
+              "durasi": 0.65,
+              "gaya": "jalan"
+            },
+            {
+              "t": 3.65,
+              "ke_x": 1175,
+              "ke_y": -420,
+              "durasi": 0.65,
+              "gaya": "jalan"
+            },
+            {
+              "t": 4.38,
+              "ke_x": 1330,
+              "ke_y": -490,
+              "durasi": 0.65,
+              "gaya": "jalan"
+            },
+            {
+              "t": 5.109999999999999,
+              "ke_x": 1650,
+              "ke_y": -490,
+              "durasi": 1.1,
+              "gaya": "lompat"
+            },
+            {
+              "t": 6.289999999999999,
+              "ke_x": 1950,
+              "ke_y": -525,
+              "durasi": 1.1,
+              "gaya": "lompat"
+            },
+            {
+              "t": 7.469999999999999,
+              "ke_x": 2250,
+              "ke_y": -490,
+              "durasi": 1.1,
+              "gaya": "lompat"
+            },
+            {
+              "t": 8.649999999999999,
+              "ke_x": 2550,
+              "ke_y": -525,
+              "durasi": 1.1,
+              "gaya": "lompat"
+            },
+            {
+              "t": 9.829999999999998,
+              "ke_x": 2750,
+              "ke_y": -570,
+              "durasi": 0.65,
+              "gaya": "jalan"
+            },
+            {
+              "t": 10.559999999999999,
+              "ke_x": 2890,
+              "ke_y": -570,
+              "durasi": 0.65,
+              "gaya": "jalan"
+            },
+            {
+              "t": 11.29,
+              "ke_x": 3030,
+              "ke_y": -570,
+              "durasi": 0.65,
+              "gaya": "jalan"
+            },
+            {
+              "t": 12.02,
+              "ke_x": 3170,
+              "ke_y": -570,
+              "durasi": 0.65,
+              "gaya": "jalan"
+            },
+            {
+              "t": 12.75,
+              "ke_x": 3310,
+              "ke_y": -570,
+              "durasi": 0.65,
+              "gaya": "jalan"
+            },
+            {
+              "t": 13.48,
+              "ke_x": 3450,
+              "ke_y": -570,
+              "durasi": 0.65,
+              "gaya": "jalan"
+            },
+            {
+              "t": 14.21,
+              "ke_x": 3590,
+              "ke_y": -570,
+              "durasi": 0.65,
+              "gaya": "jalan"
+            },
+            {
+              "t": 14.940000000000001,
+              "ke_x": 3730,
+              "ke_y": -570,
+              "durasi": 0.65,
+              "gaya": "jalan"
+            },
+            {
+              "t": 15.670000000000002,
+              "ke_x": 3950,
+              "ke_y": -750,
+              "durasi": 1.1,
+              "gaya": "lompat"
+            },
+            {
+              "t": 16.85,
+              "ke_x": 4300,
+              "ke_y": -920,
+              "durasi": 1.1,
+              "gaya": "lompat"
+            },
+            {
+              "t": 18.03,
+              "ke_x": 4650,
+              "ke_y": -1090,
+              "durasi": 1.1,
+              "gaya": "lompat"
+            },
+            {
+              "t": 19.21,
+              "ke_x": 5000,
+              "ke_y": -1260,
+              "durasi": 1.1,
+              "gaya": "lompat"
+            },
+            {
+              "t": 20.39,
+              "ke_x": 5350,
+              "ke_y": -1430,
+              "durasi": 1.1,
+              "gaya": "lompat"
+            },
+            {
+              "t": 21.57,
+              "ke_x": 5750,
+              "ke_y": -1600,
+              "durasi": 1.1,
+              "gaya": "lompat"
+            },
+            {
+              "t": 22.75,
+              "ke_x": 6070,
+              "ke_y": -1770,
+              "durasi": 1.1,
+              "gaya": "lompat"
+            },
+            {
+              "t": 23.93,
+              "ke_x": 6390,
+              "ke_y": -1940,
+              "durasi": 1.1,
+              "gaya": "lompat"
+            },
+            {
+              "t": 25.11,
+              "ke_x": 6710,
+              "ke_y": -2110,
+              "durasi": 1.1,
+              "gaya": "lompat"
+            },
+            {
+              "t": 26.29,
+              "ke_x": 7050,
+              "ke_y": -2300,
+              "durasi": 0.65,
+              "gaya": "jalan"
+            },
+            {
+              "t": 27.02,
+              "ke_x": 7225,
+              "ke_y": -2415,
+              "durasi": 0.65,
+              "gaya": "jalan"
+            },
+            {
+              "t": 27.75,
+              "ke_x": 7400,
+              "ke_y": -2530,
+              "durasi": 0.65,
+              "gaya": "jalan"
+            },
+            {
+              "t": 28.48,
+              "ke_x": 7575,
+              "ke_y": -2645,
+              "durasi": 0.65,
+              "gaya": "jalan"
+            },
+            {
+              "t": 29.21,
+              "ke_x": 7750,
+              "ke_y": -2760,
+              "durasi": 0.65,
+              "gaya": "jalan"
+            },
+            {
+              "t": 29.94,
+              "ke_x": 7925,
+              "ke_y": -2875,
+              "durasi": 0.65,
+              "gaya": "jalan"
+            },
+            {
+              "t": 30.67,
+              "ke_x": 8100,
+              "ke_y": -2990,
+              "durasi": 0.65,
+              "gaya": "jalan"
+            },
+            {
+              "t": 31.400000000000002,
+              "ke_x": 8275,
+              "ke_y": -3105,
+              "durasi": 0.65,
+              "gaya": "jalan"
+            },
+            {
+              "t": 32.13,
+              "ke_x": 8450,
+              "ke_y": -3220,
+              "durasi": 0.65,
+              "gaya": "jalan"
+            },
+            {
+              "t": 32.86,
+              "ke_x": 8850,
+              "ke_y": -3350,
+              "durasi": 1.1,
+              "gaya": "lompat"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

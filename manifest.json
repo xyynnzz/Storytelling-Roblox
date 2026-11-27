@@ -1,0 +1,37 @@
+{
+  "vanesa": {
+    "reference": "assets/referensi/vanesa.png",
+    "renderer": "2D flat-vector",
+    "status": "reference_aligned"
+  },
+  "mak": {
+    "reference": "assets/referensi/mak-matcha.png",
+    "renderer": "2D flat-vector",
+    "status": "reference_aligned"
+  },
+  "key": {
+    "reference": "assets/referensi/key.png",
+    "renderer": "2D flat-vector",
+    "status": "reference_aligned"
+  },
+  "vivy": {
+    "reference": "assets/referensi/vivy.png",
+    "renderer": "2D flat-vector",
+    "status": "reference_aligned"
+  },
+  "nuy": {
+    "reference": "assets/referensi/nuy.png",
+    "renderer": "2D flat-vector",
+    "status": "reference_aligned"
+  },
+  "saka": {
+    "reference": "assets/referensi/saka.png",
+    "renderer": "2D flat-vector",
+    "status": "reference_aligned"
+  },
+  "dreams": {
+    "reference": "assets/referensi/dreams.png",
+    "renderer": "2D flat-vector",
+    "status": "reference_aligned"
+  }
+}
