@@ -64,8 +64,8 @@ def put(out, s, t):
     out[a:a + len(s)] += s[:max(0, len(out) - a)]
 
 
-def mood_audio(name, dur, seed=1):
-    M = MOODS.get(name, MOODS["ceria"])
+def mood_audio(name, dur, seed=1, arrangement=None):
+    M = arrangement if arrangement is not None else MOODS.get(name, MOODS["ceria"])
     rng = np.random.default_rng(seed)
     out = np.zeros(int((dur + 1.5) * SR), np.float32)
     beat = 60 / M["bpm"]

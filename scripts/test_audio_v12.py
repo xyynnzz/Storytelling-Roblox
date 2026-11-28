@@ -159,11 +159,60 @@ class AdvancedAudioTests(unittest.TestCase):
 
     def test_ducking_attack_and_release(self):
         voice = np.zeros((RATE * 2, 2))
-        voice[samples(.3):samples(.9)] = .1
+        voice[samples(.3):samples(.9), 1] = .15
         gain = ducking(voice)
         self.assertEqual(gain[0], 1)
         self.assertLess(gain[samples(.6)], .3)
         self.assertGreater(gain[samples(1.8)], .95)
+
+    def test_score_changes_with_story_and_keeps_repeatable_timing(self):
+        from audio import mood_audio
+        from mix_v12 import arrange_score, story_score_key
+
+        project = {"judul":"Lift", "adegan":[{"latar":"lobi", "narasi":"Lift terbuka."}]}
+        key = story_score_key(project)
+        first = arrange_score("lucu", key, 0, "lobi")
+        self.assertEqual(first, arrange_score("lucu", key, 0, "lobi"))
+        project["adegan"][0]["durasi"] = 10
+        self.assertEqual(story_score_key(project), key)
+        project["adegan"][0]["narasi"] = "Sepeda kabur."
+        other = arrange_score("lucu", story_score_key(project), 0, "lobi")
+        self.assertFalse(np.array_equal(mood_audio("lucu", 2, arrangement=first),
+                                        mood_audio("lucu", 2, arrangement=other)))
+
+    def test_director_supplies_weather_accents_and_licensed_fallback(self):
+        from film import Film
+        from mix_v12 import cues_for, render_cue
+
+        recording = self.recording()
+        project = self.project(recording)
+        scene = project["adegan"][0]
+        scene.update(genre="comedy", latar="lobi", tokoh=[{"id":"vi"}],
+                     efek=[dict(jenis="hujan", t=.8, sampai=1.6)],
+                     audio_cues=[dict(bus="sfx", kind="custom", file="missing.wav",
+                                      license="cleared", start=1.0, end=1.2),
+                                 dict(bus="sfx", kind="licensed", file=recording["file"],
+                                      license="cleared", start=1.2, end=1.4)])
+        scene["dialogue"][0]["important"] = True
+        project["tokoh"] = {"vi":"vi"}
+        (self.root / "proyek.json").write_text(json.dumps(project))
+        prepare(self.root, project, [(0, 2)], 2)
+        film = Film(self.root, ss=1)
+        plan = cues_for(film, SimpleNamespace(musik=None, tanpa_sfx=False))
+        weather, = [cue for cue in plan if cue["kind"] == "rain"]
+        self.assertEqual((weather["start"], weather["end"]), (samples(.8), samples(1.6)))
+        accent, = [cue for cue in plan if cue["kind"] == "comedy"]
+        self.assertEqual(accent["start"], film.audio_v12["clips"][0]["end"])
+        fallback, = [cue for cue in plan if cue.get("fallback_reason")]
+        self.assertEqual((fallback["source"], fallback["fallback_reason"]),
+                         ("procedural", "file_missing"))
+        licensed, = [cue for cue in plan if cue["source"] == "licensed_file"]
+        self.assertEqual(licensed["license"], "cleared")
+        music, = [cue for cue in plan if cue["bus"] == "music"]
+        self.assertEqual(music["kind"], "lucu")
+        self.assertTrue(all(music["start"] <= beat < music["end"] for beat in music["beat_markers"]))
+        for cue in (weather, accent, fallback, licensed, music):
+            self.assertGreater(np.max(np.abs(render_cue(cue, film, 7))), 0)
 
     def test_film_camera_and_foot_contacts(self):
         from film import Film

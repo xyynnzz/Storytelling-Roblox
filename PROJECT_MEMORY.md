@@ -44,6 +44,12 @@ Checkpoint `9299870b884709a0ebb6711b1eeabd8d3693a69a` adalah dasar `main` saat p
 - Pencocokan memakai Scene ID, Character ID, dan Dialogue ID. Durasi aktual memperbarui jadwal dialog, lip-sync, subtitle, ekspresi, kamera dan cue animasi terjangkar. Pertahankan durasi rekaman, pitch, tempo, dan karakteristik sumber. Pemrosesan tambahan memerlukan persetujuan pengguna.
 - TTS eSpeak lokal hanya untuk `voiceover_mode: preview`. Showcase 100 detik yang ada merupakan preview sementara. Draft PR #4 menunggu persetujuan pengguna sebelum merge.
 
+### Kebijakan permanen audio pendukung
+
+- Satu-satunya audio yang diminta kepada pengguna adalah take VO dialog karakter. Serahkan Dialogue Production Sheet sebagai handoff rekaman. Director menyiapkan soundtrack, SFX sinematik dan komedi, foley dan langkah, ambience, efek cuaca, audio spasial, transisi, ducking, mixing, dan mastering.
+- Buat atau pilih aset sesuai naskah, genre, lokasi, emosi, dan kejadian. Catat sumber dan lisensi aset eksternal. Jika aset belum tersedia, gunakan audio prosedural atau generator yang tersedia dan diizinkan. Susun soundtrack per film dengan variasi yang sesuai cerita.
+- Mixer V12 memakai variasi aransemen deterministik dari cerita, mengikuti cuaca pada adegan, dan mencatat fallback prosedural untuk berkas cue yang hilang atau tanpa lisensi. Jalur VO resmi, preview, dan legacy tetap tersedia.
+
 ## Roadmap
 
 V11 kamera, V12 audio, V13 interaksi, V14 cuaca, V15 map dinamis, V16 AI director, V17 kontinuitas dan QC, V18 pipeline produksi.

@@ -2,6 +2,7 @@
 
 import json
 from pathlib import Path
+from voice_v12 import object_hash
 import re
 import subprocess
 
@@ -20,11 +21,16 @@ ENVIRONMENTS = {
     "city": (60, 490), "forest": (460, 3400), "mountains": (90, 840),
     "cafe": (160, 700), "school": (200, 1100), "home": (90, 460),
     "lobby": (130, 810), "crowd": (140, 1200), "wind": (90, 840),
-    "rain": (800, 4400), "river": (300, 2400), "waterfall": (320, 5400),
+    "rain": (800, 4400), "snow": (220, 1150), "storm": (36, 260), "river": (300, 2400), "waterfall": (320, 5400),
     "birds": (1400, 3600), "traffic": (45, 550), "night": (1600, 4200),
 }
 MAP_ENV = {"lobi":"lobby", "obby":"mountains", "hutan":"forest", "cafe_game":"cafe",
            "kota":"city", "sekolah":"school", "jalan":"traffic"}
+WEATHER = {"rain":"rain", "hujan":"rain", "wind":"wind", "angin":"wind",
+           "snow":"snow", "salju":"snow", "storm":"storm", "badai":"storm"}
+MOOD_BY_EMOTION = {"happy":"ceria", "excited":"semangat", "sad":"sedih", "afraid":"tegang",
+                   "nervous":"misteri", "whispering":"misteri", "exhausted":"santai"}
+MOOD_BY_ENVIRONMENT = {"mountains":"semangat", "forest":"santai", "lobby":"ceria", "night":"malam"}
 FOLEY = dict(jump="boing", landing="thud", sit="thud", stand="langkah", door_open="step_a",
              door_close="thud", pickup="pop", putdown="step_a", handoff="pop",
              furniture="step_a", vehicle="whoosh_lembut", cloth="whoosh_lembut",
@@ -50,7 +56,12 @@ def generated_footstep(surface, seed):
 def ambience(name, count, seed):
     low, high = ENVIRONMENTS[name]
     dry = legacy.noise_band(round(count * legacy.SR / RATE) + 4, low, high, seed)
-    return resample(dry)[:count] * .16
+    sound = resample(dry)[:count]
+    if name == "storm":
+        time = np.arange(count) / RATE
+        sound = (sound * (.25 + .75 * np.maximum(np.sin(time * 1.7), 0) ** 2)
+                 + ambience("rain", count, seed + 1))
+    return sound * .16
 
 
 def spatial(sound, pan=0, distance=0, occlusion=0, indoor=False, clarity=False):
@@ -100,7 +111,8 @@ def add(track, start, sound, fade_in=0, fade_out=0):
 def ducking(voice):
     step = samples(.02)
     count = len(voice)
-    rms = np.sqrt(np.mean(np.pad(voice[:, 0], (0, -count % step)).reshape(-1, step)**2, axis=1))
+    energy = np.mean(voice ** 2, axis=1)
+    rms = np.sqrt(np.mean(np.pad(energy, (0, -count % step)).reshape(-1, step), axis=1))
     envelope = np.ones(len(rms), dtype=np.float32)
     current = 1.
     for i, level in enumerate(rms):
@@ -127,35 +139,111 @@ def measure(path, target=-14, peak=-1):
             "lra_lu": float(data["input_lra"]), "clipping_detected": float(data["input_tp"]) >= 0}
 
 
+def story_score_key(project):
+    scenes = []
+    for scene in project.get("adegan", []):
+        dialogue = [{key: line.get(key) for key in ("speaker", "text", "emotion")}
+                    for line in scene.get("dialogue", [])]
+        scenes.append([scene.get("latar"), scene.get("genre"), scene.get("waktu"),
+                       scene.get("narasi"), dialogue])
+    return object_hash([project.get("judul"), scenes])
+
+
+def music_mood(spec, environment):
+    genre = spec.get("genre")
+    if genre in MOOD:
+        return MOOD[genre]
+    emotions = [line.get("emotion", "neutral") for line in spec.get("dialogue", [])]
+    recognizable = [emotion for emotion in emotions if emotion in MOOD_BY_EMOTION]
+    if recognizable:
+        dominant = max(recognizable, key=recognizable.count)
+        return MOOD_BY_EMOTION[dominant]
+    return MOOD_BY_ENVIRONMENT.get("night" if spec.get("waktu") == "malam" else environment, "santai")
+
+
+def arrange_score(mood, story_key, scene_idx, variation_key):
+    """Build a repeatable palette with a tonal center shared by the film."""
+    preset = legacy.MOODS[mood]
+    story_rng = np.random.default_rng(int(story_key[:16], 16))
+    rng = np.random.default_rng(int(object_hash([story_key, scene_idx, variation_key])[:16], 16))
+    key_shift = int(story_rng.integers(-5, 7))
+    rotation = int(rng.integers(len(preset["ch"])))
+    chords = preset["ch"][rotation:] + preset["ch"][:rotation]
+    lead = str(rng.choice([preset["lead"], "musicbox" if preset.get("drone") else "epiano"]))
+    return {**preset, "ch":[[note + key_shift for note in chord] for chord in chords],
+            "bpm":preset["bpm"] + int(rng.integers(-7, 8)), "lead":lead}
+
+
+def weather_cues(scene, base, effects):
+    weather = WEATHER.get(base)
+    if weather:
+        yield dict(bus="ambience", kind=weather, start=0, end=scene.dur, gain=.6)
+    for effect in effects:
+        kind = WEATHER.get(effect.get("jenis"))
+        if not kind or kind == weather:
+            continue
+        start = max(0., scene.when(effect))
+        end = min(scene.dur, scene.when_end(effect, "sampai", start + float(effect.get("dur", .5))))
+        if samples(end) > samples(start):
+            yield dict(bus="ambience", kind=kind, start=start, end=end, gain=.6, fade_in=.10, fade_out=.16)
+
+
+def cue_source(row, root, mood, environment):
+    if "file" not in row:
+        return {**row, "source":"procedural"}
+    permission = row.get("license")
+    if permission and (root / row["file"]).is_file():
+        return {**row, "source":"licensed_file"}
+    fallback = {"music":mood, "ambience":environment, "foley":"langkah"}.get(row["bus"], "whoosh_lembut")
+    safe = {key:value for key,value in row.items() if key not in {"file", "license", "offset", "loop"}}
+    return {**safe, "kind":fallback, "source":"procedural",
+            "fallback_reason":"file_missing" if permission else "license_missing"}
+
+
 def cues_for(film, args):
     cues = []
+    story_key = story_score_key(film.proj)
+    root = Path(film.dir)
     for i, scene in enumerate(film.scenes):
         spec = scene.s
         env = spec.get("environment_audio", {})
         world = getattr(scene, "world_name", spec.get("latar", "home"))
-        scope = [{"bus":"ambience", "kind":env.get("preset", MAP_ENV.get(world, "home")),
-                  "start":0, "end":scene.dur, "gain":.7}]
+        environment = env.get("preset", MAP_ENV.get(world, "home"))
+        mood = music_mood(spec, environment)
+        scope = [dict(bus="ambience", kind=environment, start=0, end=scene.dur, gain=.7)]
         if spec.get("waktu") == "malam":
             scope.append(dict(bus="ambience", kind="night", start=0, end=scene.dur, gain=.32))
-        if env.get("weather") in ("rain", "wind"):
-            scope.append(dict(bus="ambience", kind=env["weather"], start=0, end=scene.dur, gain=.6))
+        scope.extend(weather_cues(scene, env.get("weather"), getattr(scene, "efek", ())))
         music = args.musik or spec.get("musik") or film.proj.get("musik", "auto")
         if music != "none":
-            mood = MOOD.get(spec.get("genre"), "santai") if music == "auto" else music
-            if mood not in legacy.MOODS:
-                raise ValueError(f"Genre musik invalid: {mood}")
-            sec_per_beat = 60 / legacy.MOODS[mood]["bpm"]
-            scope.append(dict(bus="music", kind=mood, start=0, end=scene.dur, gain=1,
-                              beat_markers=[samples(scene.start) + samples(i * sec_per_beat)
-                                            for i in range(int(np.ceil(scene.dur / sec_per_beat)))]))
+            selected = mood if music == "auto" else music
+            if selected not in legacy.MOODS:
+                raise ValueError(f"Genre musik invalid: {selected}")
+            scope.append(dict(bus="music", kind=selected, start=0, end=scene.dur, gain=1))
+        if spec.get("genre") in ("comedy", "horror", "suspense") and film.proj.get("sfx", True):
+            for clip in (film.audio_v12 or {}).get("clips", []):
+                if clip["scene"] == i and clip["important"] and clip["bus"] == "dialogue":
+                    start = (clip["end"] - samples(scene.start)) / RATE
+                    end = min(scene.dur, start + .46)
+                    if samples(end) > samples(start):
+                        scope.append(dict(bus="sfx", kind="comedy" if spec["genre"] == "comedy" else "thud",
+                                          start=start, end=end, gain=.22, speaker=clip["speaker"]))
         scope += spec.get("audio_cues", [])
-        for row in scope:
+        for spec_row in scope:
+            row = cue_source(spec_row, root, mood, environment)
             start = samples(scene.start) + samples(row["start"])
             end = samples(scene.start) + samples(row.get("end", row["start"] + .45))
             if not samples(scene.start) <= start < end <= samples(film.total):
                 raise ValueError(f"Cue audio di luar timeline: {row}")
             if args.tanpa_sfx and row["bus"] in ("sfx", "foley"):
                 continue
+            if row["bus"] == "music" and row["source"] == "procedural":
+                kind = row["kind"]
+                arrangement = arrange_score(kind, story_key, i, [world, spec.get("waktu"), kind, start - samples(scene.start)])
+                sec_per_beat = 60 / arrangement["bpm"]
+                row["arrangement"] = arrangement
+                row["beat_markers"] = [start + offset for beat in range(int(np.ceil((end-start) / RATE / sec_per_beat)))
+                                       if (offset := samples(beat * sec_per_beat)) < end-start]
             cues.append({**row, "scene":i, "start":start, "end":end})
     if not args.tanpa_sfx and film.proj.get("sfx", True):
         from collections import defaultdict, deque
@@ -169,14 +257,14 @@ def cues_for(film, args):
                     start = samples(scene.start) + samples(moment)
                     if start < samples(film.total):
                         cues.append(dict(scene=i, start=start, end=min(samples(film.total), start + samples(.45)),
-                                         bus="foley", kind=kind, speaker=actor, gain=.55))
+                                         bus="foley", kind=kind, speaker=actor, gain=.55, source="procedural"))
         for time, kind, gain in film.events():
             start = samples(time)
             if 0 <= start < samples(film.total):
                 i = film.scene_index(time)
                 cues.append(dict(scene=i, start=start, end=min(samples(film.total), start + samples(.6)),
                                  bus="foley" if kind in ("langkah", "thud", "boing") else "sfx",
-                                 kind=kind, gain=gain,
+                                 kind=kind, gain=gain, source="procedural",
                                  speaker=contacts[start].popleft() if kind == "langkah" and contacts[start] else None))
     return sorted(cues, key=lambda row: row["start"])
 
@@ -195,7 +283,7 @@ def render_cue(cue, film, seed):
             command[:0] = ["-stream_loop", -1]
         mono = np.frombuffer(ffmpeg(*command, "-t", count / RATE, "-f", "f32le", "-"), "<f4")
     elif bus == "music":
-        mono = resample(legacy.mood_audio(kind, count / RATE, seed))[:count]
+        mono = resample(legacy.mood_audio(kind, count / RATE, seed, cue.get("arrangement")))[:count]
     elif bus == "ambience":
         mono = ambience(kind, count, seed)
     elif kind == "langkah":

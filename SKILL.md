@@ -72,7 +72,7 @@ Produksi baru dengan dialog atau narasi karakter memakai alur V12 di bawah. Lang
    - Baca semua baris `[PERIKSA]` (frasa kata kunci yang tak ditemukan) dan perbaiki.
    - Periksa: tokoh terpotong/keluar frame, media menutupi wajah tokoh atau subtitle, screenshot terlalu kecil untuk dibaca, frame kosong di awal adegan, kepala menyentuh subtitle (bawah ±15%), balon menutupi wajah, ikon salah makna, posisi tokoh duduk/tidur tidak pas dengan perabot, teks salah ketik, tiga bidikan sama berturutan. Perbaiki `proyek.json`, ulangi sampai bersih.
 7. **Render** — `python3 $S/render.py <proyek>` (paralel, kualitas penuh). **Di chat setiap perintah dihentikan ±3 menit**: bila tercetak `BELUM SELESAI nn%`, jalankan **perintah yang sama persis** lagi; potongan yang sudah jadi dipakai ulang. Perkiraan: 1 menit video ≈ 3–6 menit render di 4 core. Setelah perbaikan kecil hapus hanya potongan terkait atau `--ulang`.
-8. **Audio & gabung** — `python3 $S/audio.py <proyek>`: musik per suasana adegan (dari field `musik`), efek suara dari event aksi/kamera, ducking di bawah VO, −16 LUFS, lalu gabung. Musik user: `--musik input/musik.mp3`; tanpa musik: `--musik none`.
+8. **Audio & gabung** — `python3 $S/audio.py <proyek>`: musik per suasana adegan (dari field `musik`), efek suara dari event aksi/kamera, ducking di bawah VO, −16 LUFS, lalu gabung. Gunakan musik orisinal bawaan atau aset yang sudah dipilih dan berizin. Pakai `--musik none` untuk jeda yang dirancang.
 9. **Verifikasi** — `audio.py` mencetak `FINAL OK` + durasi/resolusi/fps/codec/jumlah sfx/VO utuh. `FINAL PERIKSA` = jangan kirim sebelum diperbaiki. Ambil 3–4 frame dari **file final** (ffmpeg) terutama detik 0–2 dan satu transisi, dan lihat.
 10. **Kirim** — `out/<Judul>_vN.mp4` (di chat otomatis disalin ke `/mnt/user-data/outputs`). Versi lama tak pernah ditimpa; revisi → `_v2`, `_v3`.
 
@@ -209,7 +209,11 @@ Sebelum menulis proyek.json, audit kebutuhan benda dari seluruh naskah. Gunakan 
 
 ## Advanced Audio Director PRO V12
 
-Pengguna memproduksi seluruh VO resmi secara eksternal. Baca `references/audio-v12.md` dan Voice Bible `assets/audio/voices.json`. AI menulis naskah dan menyiapkan arahan performa per take, termasuk emosi, intensitas, intonasi, penekanan, pelafalan, jeda, dan interupsi. Pertahankan kata-kata yang sudah disetujui dan identitas karakter. Gunakan eSpeak hanya pada `voiceover_mode: preview` yang diminta untuk tinjauan sementara.
+Pengguna hanya menerima Dialogue Production Sheet dan menyediakan take VO dialog karakter. Advanced Audio Director mengurus soundtrack, efek sinematik dan komedi, foley dan langkah kaki, ambience lokasi, efek cuaca, audio spasial, transisi, ducking, mixing, dan mastering secara otomatis. Jangan meminta pengguna menyediakan backsound, ambience, foley, atau efek suara.
+
+Rancang audio pendukung dari naskah, genre, lokasi, emosi, dan kejadian adegan. Pilih aset yang izinnya mencakup pemakaian dan distribusi film. Catat sumber dan lisensinya. Gunakan audio prosedural bawaan atau generator yang tersedia dan diizinkan saat aset yang sesuai belum tersedia. Variasikan motif, instrumen, tempo, dan penempatan cue antarfilm. Gunakan pengulangan motif di dalam satu film jika diperlukan untuk kontinuitas.
+
+Baca `references/audio-v12.md` dan Voice Bible `assets/audio/voices.json`. AI menulis naskah dan menyiapkan arahan performa per take, termasuk emosi, intensitas, intonasi, penekanan, pelafalan, jeda, dan interupsi. Pertahankan kata-kata yang sudah disetujui dan identitas karakter. Gunakan eSpeak hanya pada `voiceover_mode: preview` yang diminta untuk tinjauan sementara.
 
 1. Buat `proyek.json` dengan `audio_mode: v12`, `adegan[].id` yang stabil, dan `dialogue[]` dengan Character ID dan Dialogue ID. Letakkan narasi bersuara pada bus `narration`. Tautkan ekspresi, aksi, atau cut yang harus mengikuti dialog menggunakan anchor VO.
 2. Ekspor Dialogue Production Sheet melalui `audio.py <proyek> --prepare`. Bila take belum lengkap, serahkan CSV/JSON dan status `awaiting_voiceover`. `--production-sheet` mengekspor lembar saja.
