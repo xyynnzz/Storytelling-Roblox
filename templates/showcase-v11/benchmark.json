@@ -1,0 +1,23 @@
+{
+  "project_seconds": 70,
+  "frames": 2100,
+  "size": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "draft_supersampling": 1,
+  "render_workers": 3,
+  "python": "3.12.14",
+  "ffmpeg": "7.1.5",
+  "rss_method": "Peak sampled aggregate process-tree RSS (renderer, workers, FFmpeg), 120 ms sampling.",
+  "includes": "Render of video plates only, including video encoding. Excludes audio and screening comparison.",
+  "legacy_v10_1": {
+    "wall_seconds": 101.17,
+    "peak_tree_rss_mib": 1218.3
+  },
+  "cinematic_v11": {
+    "wall_seconds": 166.5,
+    "peak_tree_rss_mib": 1230.9
+  }
+}

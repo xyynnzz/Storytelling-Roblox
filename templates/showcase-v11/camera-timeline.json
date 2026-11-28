@@ -1,0 +1,1559 @@
+{
+  "schema": "storytelling-roblox/camera-v11",
+  "fps": 30,
+  "size": [
+    1920,
+    1080
+  ],
+  "scenes": [
+    {
+      "scene": 1,
+      "map": "lobi",
+      "genre": "comedy",
+      "shots": [
+        {
+          "id": "S01-01",
+          "start": 0.0,
+          "end": 2.0,
+          "type": "two_shot",
+          "targets": [
+            "dreams",
+            "saka"
+          ],
+          "position": [
+            0.0,
+            -271.627
+          ],
+          "zoom": 1.50472,
+          "movement": {
+            "type": "hold",
+            "duration": 2.0,
+            "speed": 1.0,
+            "intensity": 1.0
+          },
+          "easing": "smooth",
+          "focus": {
+            "targets": [
+              "dreams",
+              "saka"
+            ],
+            "blur": 0.0
+          },
+          "transition": {
+            "type": "hard_cut",
+            "duration": 0.0
+          },
+          "reason": "Orientasikan penonton sebelum berpindah ke detail.",
+          "foreground": null,
+          "keyframes": [],
+          "samples": [
+            {
+              "time": 0.0,
+              "x": 0.0,
+              "y": -271.627,
+              "zoom": 1.50472,
+              "roll": 0,
+              "blur": 0.0
+            },
+            {
+              "time": 1.0,
+              "x": 0.0,
+              "y": -271.627,
+              "zoom": 1.50472,
+              "roll": 0,
+              "blur": 0.0
+            },
+            {
+              "time": 2.0,
+              "x": 0.0,
+              "y": -271.627,
+              "zoom": 1.50472,
+              "roll": 0,
+              "blur": 0.0
+            }
+          ]
+        },
+        {
+          "id": "S01-02",
+          "start": 2.0,
+          "end": 5.15,
+          "type": "medium_close_up",
+          "targets": [
+            "dreams"
+          ],
+          "position": [
+            -183.613,
+            -315.953
+          ],
+          "zoom": 2.14457,
+          "movement": {
+            "type": "character_focus",
+            "duration": 3.1500000000000004,
+            "speed": 1.0,
+            "intensity": 1.0
+          },
+          "easing": "smooth",
+          "focus": {
+            "targets": [
+              "dreams"
+            ],
+            "blur": 0.0
+          },
+          "transition": {
+            "type": "hard_cut",
+            "duration": 0.0
+          },
+          "reason": "Jaga giliran bicara dan posisi layar pasangan dialog.",
+          "foreground": null,
+          "keyframes": [],
+          "samples": [
+            {
+              "time": 2.0,
+              "x": -183.613,
+              "y": -315.953,
+              "zoom": 2.14457,
+              "roll": 0.0,
+              "blur": 0.0
+            },
+            {
+              "time": 3.575,
+              "x": -183.613,
+              "y": -318.607,
+              "zoom": 2.14457,
+              "roll": 0.0,
+              "blur": 0.0
+            },
+            {
+              "time": 5.15,
+              "x": -183.613,
+              "y": -315.255,
+              "zoom": 2.14457,
+              "roll": 0.0,
+              "blur": 0.0
+            }
+          ]
+        },
+        {
+          "id": "S01-03",
+          "start": 5.15,
+          "end": 8.0,
+          "type": "over_the_shoulder",
+          "targets": [
+            "saka"
+          ],
+          "position": [
+            82.662,
+            -315.847
+          ],
+          "zoom": 1.94352,
+          "movement": {
+            "type": "character_focus",
+            "duration": 2.8499999999999996,
+            "speed": 1.0,
+            "intensity": 1.0
+          },
+          "easing": "smooth",
+          "focus": {
+            "targets": [
+              "saka"
+            ],
+            "blur": 0.0
+          },
+          "transition": {
+            "type": "hard_cut",
+            "duration": 0.0
+          },
+          "reason": "Jaga giliran bicara dan posisi layar pasangan dialog.",
+          "foreground": "dreams",
+          "keyframes": [],
+          "samples": [
+            {
+              "time": 5.15,
+              "x": 82.662,
+              "y": -315.847,
+              "zoom": 1.94352,
+              "roll": 0.0,
+              "blur": 0.0
+            },
+            {
+              "time": 6.575,
+              "x": 80.799,
+              "y": -313.421,
+              "zoom": 1.927,
+              "roll": 0.0,
+              "blur": 0.0
+            },
+            {
+              "time": 8.0,
+              "x": 80.799,
+              "y": -316.992,
+              "zoom": 1.927,
+              "roll": 0.0,
+              "blur": 0.0
+            }
+          ]
+        },
+        {
+          "id": "S01-04",
+          "start": 8.0,
+          "end": 11.0,
+          "type": "reaction",
+          "targets": [
+            "saka"
+          ],
+          "position": [
+            192.331,
+            -342.931
+          ],
+          "zoom": 2.31822,
+          "movement": {
+            "type": "punchline_zoom",
+            "duration": 3.0,
+            "speed": 1.0,
+            "intensity": 1.0
+          },
+          "easing": "smooth",
+          "focus": {
+            "targets": [
+              "saka"
+            ],
+            "blur": 2.3
+          },
+          "transition": {
+            "type": "cross_dissolve",
+            "duration": 0.31
+          },
+          "reason": "Tahan reaksi Saka saat leluconnya terungkap. Larutkan perubahan framing untuk menjaga kontinuitas.",
+          "foreground": null,
+          "keyframes": [],
+          "samples": [
+            {
+              "time": 8.0,
+              "x": 192.331,
+              "y": -342.931,
+              "zoom": 2.31822,
+              "roll": 0,
+              "blur": 2.3
+            },
+            {
+              "time": 9.5,
+              "x": 192.331,
+              "y": -342.931,
+              "zoom": 2.56685,
+              "roll": 0,
+              "blur": 2.3
+            },
+            {
+              "time": 11.0,
+              "x": 192.331,
+              "y": -342.931,
+              "zoom": 2.51411,
+              "roll": 0,
+              "blur": 2.3
+            }
+          ]
+        },
+        {
+          "id": "S01-05",
+          "start": 11.0,
+          "end": 14.0,
+          "type": "medium_close_up",
+          "targets": [
+            "saka"
+          ],
+          "position": [
+            182.616,
+            -319.698
+          ],
+          "zoom": 2.12635,
+          "movement": {
+            "type": "character_focus",
+            "duration": 3.0,
+            "speed": 1.0,
+            "intensity": 1.0
+          },
+          "easing": "smooth",
+          "focus": {
+            "targets": [
+              "saka"
+            ],
+            "blur": 0.0
+          },
+          "transition": {
+            "type": "hard_cut",
+            "duration": 0.0
+          },
+          "reason": "Jaga giliran bicara dan posisi layar pasangan dialog.",
+          "foreground": null,
+          "keyframes": [],
+          "samples": [
+            {
+              "time": 11.0,
+              "x": 182.616,
+              "y": -319.698,
+              "zoom": 2.12635,
+              "roll": 0.0,
+              "blur": 0.0
+            },
+            {
+              "time": 12.5,
+              "x": 182.616,
+              "y": -317.054,
+              "zoom": 2.12635,
+              "roll": 0.0,
+              "blur": 0.0
+            },
+            {
+              "time": 14.0,
+              "x": 182.616,
+              "y": -319.07,
+              "zoom": 2.12635,
+              "roll": 0.0,
+              "blur": 0.0
+            }
+          ]
+        }
+      ],
+      "warnings": [],
+      "dialogue": [
+        {
+          "start": 2.0,
+          "end": 4.4,
+          "speaker": "dreams",
+          "emotion": "mikir",
+          "important": false
+        },
+        {
+          "start": 5.15,
+          "end": 7.55,
+          "speaker": "saka",
+          "emotion": "bangga",
+          "important": false
+        },
+        {
+          "start": 8.0,
+          "end": 10.4,
+          "speaker": "dreams",
+          "emotion": "tenang",
+          "important": false
+        },
+        {
+          "start": 11.0,
+          "end": 13.4,
+          "speaker": "saka",
+          "emotion": "malu",
+          "important": false
+        }
+      ]
+    },
+    {
+      "scene": 2,
+      "map": "obby",
+      "genre": "adventure",
+      "shots": [
+        {
+          "id": "S02-01",
+          "start": 14.0,
+          "end": 16.25,
+          "type": "extreme_wide",
+          "targets": [
+            "key"
+          ],
+          "position": [
+            586.41,
+            -135.424
+          ],
+          "zoom": 0.55913,
+          "movement": {
+            "type": "hold",
+            "duration": 2.25,
+            "speed": 1.0,
+            "intensity": 1.0
+          },
+          "easing": "smooth",
+          "focus": {
+            "targets": [
+              "key"
+            ],
+            "blur": 0.0
+          },
+          "transition": {
+            "type": "hard_cut",
+            "duration": 0.0
+          },
+          "reason": "Orientasikan penonton sebelum berpindah ke detail.",
+          "foreground": null,
+          "keyframes": [],
+          "samples": [
+            {
+              "time": 14.0,
+              "x": 586.41,
+              "y": -135.424,
+              "zoom": 0.55913,
+              "roll": 0,
+              "blur": 0.0
+            },
+            {
+              "time": 15.125,
+              "x": 586.41,
+              "y": -135.424,
+              "zoom": 0.55913,
+              "roll": 0,
+              "blur": 0.0
+            },
+            {
+              "time": 16.25,
+              "x": 586.41,
+              "y": -135.424,
+              "zoom": 0.55913,
+              "roll": 0,
+              "blur": 0.0
+            }
+          ]
+        },
+        {
+          "id": "S02-02",
+          "start": 16.25,
+          "end": 23.95,
+          "type": "wide",
+          "targets": [
+            "key"
+          ],
+          "position": [
+            387.053,
+            -183.992
+          ],
+          "zoom": 1.01031,
+          "movement": {
+            "type": "tracking",
+            "duration": 7.699999999999999,
+            "speed": 1.0,
+            "intensity": 1.0
+          },
+          "easing": "smooth",
+          "focus": {
+            "targets": [
+              "key"
+            ],
+            "blur": 0.0
+          },
+          "transition": {
+            "type": "hard_cut",
+            "duration": 0.0
+          },
+          "reason": "Ikuti perpindahan dan sisakan ruang ke arah gerak.",
+          "foreground": null,
+          "keyframes": [],
+          "samples": [
+            {
+              "time": 16.25,
+              "x": 387.053,
+              "y": -183.992,
+              "zoom": 1.01031,
+              "roll": 0.0,
+              "blur": 0.0
+            },
+            {
+              "time": 20.1,
+              "x": 908.924,
+              "y": -373.909,
+              "zoom": 0.98511,
+              "roll": 0.0,
+              "blur": 0.0
+            },
+            {
+              "time": 23.95,
+              "x": 1259.168,
+              "y": -604.093,
+              "zoom": 1.00982,
+              "roll": 0.0,
+              "blur": 0.0
+            }
+          ]
+        },
+        {
+          "id": "S02-03",
+          "start": 23.95,
+          "end": 28.5,
+          "type": "wide",
+          "targets": [
+            "key"
+          ],
+          "position": [
+            1175.0,
+            -603.837
+          ],
+          "zoom": 1.01107,
+          "movement": {
+            "type": "pull_back",
+            "duration": 4.550000000000001,
+            "speed": 1.0,
+            "intensity": 1.0
+          },
+          "easing": "smooth",
+          "focus": {
+            "targets": [
+              "key"
+            ],
+            "blur": 0.0
+          },
+          "transition": {
+            "type": "hard_cut",
+            "duration": 0.0
+          },
+          "reason": "Tarik kamera untuk memperlihatkan tangga yang sudah dilewati.",
+          "foreground": null,
+          "keyframes": [],
+          "samples": [
+            {
+              "time": 23.95,
+              "x": 1175.0,
+              "y": -603.837,
+              "zoom": 1.01107,
+              "roll": 0.0,
+              "blur": 0.0
+            },
+            {
+              "time": 26.225,
+              "x": 1175.0,
+              "y": -604.482,
+              "zoom": 0.81613,
+              "roll": 0.0,
+              "blur": 0.0
+            },
+            {
+              "time": 28.5,
+              "x": 1175.0,
+              "y": -605.127,
+              "zoom": 0.68352,
+              "roll": 0.0,
+              "blur": 0.0
+            }
+          ]
+        }
+      ],
+      "warnings": [],
+      "dialogue": [],
+      "scene_transition": {
+        "type": "foreground_wipe",
+        "duration": 0.65,
+        "color": [
+          71,
+          97,
+          107
+        ]
+      }
+    },
+    {
+      "scene": 3,
+      "map": "cafe_game",
+      "genre": "daily_life",
+      "shots": [
+        {
+          "id": "S03-01",
+          "start": 28.5,
+          "end": 30.5,
+          "type": "establishing",
+          "targets": [
+            "vanesa",
+            "vi",
+            "nuy"
+          ],
+          "position": [
+            -22.5,
+            -161.999
+          ],
+          "zoom": 0.73928,
+          "movement": {
+            "type": "hold",
+            "duration": 2.0,
+            "speed": 1.0,
+            "intensity": 1.0
+          },
+          "easing": "smooth",
+          "focus": {
+            "targets": [
+              "vanesa",
+              "vi",
+              "nuy"
+            ],
+            "blur": 0.0
+          },
+          "transition": {
+            "type": "hard_cut",
+            "duration": 0.0
+          },
+          "reason": "Orientasikan penonton sebelum berpindah ke detail.",
+          "foreground": null,
+          "keyframes": [],
+          "samples": [
+            {
+              "time": 28.5,
+              "x": -22.5,
+              "y": -161.999,
+              "zoom": 0.73928,
+              "roll": 0,
+              "blur": 0.0
+            },
+            {
+              "time": 29.5,
+              "x": -22.5,
+              "y": -161.999,
+              "zoom": 0.73928,
+              "roll": 0,
+              "blur": 0.0
+            },
+            {
+              "time": 30.5,
+              "x": -22.5,
+              "y": -161.999,
+              "zoom": 0.73928,
+              "roll": 0,
+              "blur": 0.0
+            }
+          ]
+        },
+        {
+          "id": "S03-02",
+          "start": 30.5,
+          "end": 33.7,
+          "type": "group_shot",
+          "targets": [
+            "vanesa",
+            "vi",
+            "nuy"
+          ],
+          "position": [
+            -22.5,
+            -191.908
+          ],
+          "zoom": 1.12967,
+          "movement": {
+            "type": "group_tracking",
+            "duration": 3.2,
+            "speed": 1.0,
+            "intensity": 1.0
+          },
+          "easing": "smooth",
+          "focus": {
+            "targets": [
+              "vanesa",
+              "vi",
+              "nuy"
+            ],
+            "blur": 0.0
+          },
+          "transition": {
+            "type": "hard_cut",
+            "duration": 0.0
+          },
+          "reason": "Jaga giliran bicara dan posisi layar pasangan dialog.",
+          "foreground": null,
+          "keyframes": [],
+          "samples": [
+            {
+              "time": 30.5,
+              "x": -22.5,
+              "y": -191.908,
+              "zoom": 1.12967,
+              "roll": 0.0,
+              "blur": 0.0
+            },
+            {
+              "time": 32.1,
+              "x": -22.5,
+              "y": -190.46,
+              "zoom": 1.12695,
+              "roll": 0.0,
+              "blur": 0.0
+            },
+            {
+              "time": 33.7,
+              "x": -22.5,
+              "y": -191.717,
+              "zoom": 1.12827,
+              "roll": 0.0,
+              "blur": 0.0
+            }
+          ]
+        },
+        {
+          "id": "S03-03",
+          "start": 33.7,
+          "end": 36.2,
+          "type": "wide",
+          "targets": [
+            "vanesa",
+            "vi",
+            "nuy"
+          ],
+          "position": [
+            -22.5,
+            -183.168
+          ],
+          "zoom": 0.97768,
+          "movement": {
+            "type": "dynamic_reframing",
+            "duration": 2.5,
+            "speed": 1.0,
+            "intensity": 1.0
+          },
+          "easing": "smooth",
+          "focus": {
+            "targets": [
+              "vanesa",
+              "vi",
+              "nuy"
+            ],
+            "blur": 0.0
+          },
+          "transition": {
+            "type": "hard_cut",
+            "duration": 0.0
+          },
+          "reason": "Jaga giliran bicara dan posisi layar pasangan dialog.",
+          "foreground": null,
+          "keyframes": [],
+          "samples": [
+            {
+              "time": 33.7,
+              "x": -22.5,
+              "y": -183.168,
+              "zoom": 0.97768,
+              "roll": 0.0,
+              "blur": 0.0
+            },
+            {
+              "time": 34.95,
+              "x": -22.5,
+              "y": -182.264,
+              "zoom": 0.97927,
+              "roll": 0.0,
+              "blur": 0.0
+            },
+            {
+              "time": 36.2,
+              "x": -22.5,
+              "y": -183.487,
+              "zoom": 0.97931,
+              "roll": 0.0,
+              "blur": 0.0
+            }
+          ]
+        },
+        {
+          "id": "S03-04",
+          "start": 36.2,
+          "end": 39.0,
+          "type": "insert",
+          "targets": [
+            "minum_v11"
+          ],
+          "position": [
+            -90.0,
+            -164.12
+          ],
+          "zoom": 4.0588,
+          "movement": {
+            "type": "object_focus",
+            "duration": 2.8,
+            "speed": 1.0,
+            "intensity": 1.0
+          },
+          "easing": "smooth",
+          "focus": {
+            "targets": [
+              "minum_v11"
+            ],
+            "blur": 2.3
+          },
+          "transition": {
+            "type": "hard_cut",
+            "duration": 0.0
+          },
+          "reason": "Gelas menjadi jeda visual di tengah obrolan.",
+          "foreground": null,
+          "keyframes": [],
+          "samples": [
+            {
+              "time": 36.2,
+              "x": -90.0,
+              "y": -164.12,
+              "zoom": 4.0588,
+              "roll": 0.0,
+              "blur": 2.3
+            },
+            {
+              "time": 37.6,
+              "x": -90.0,
+              "y": -164.12,
+              "zoom": 4.0588,
+              "roll": 0.0,
+              "blur": 2.3
+            },
+            {
+              "time": 39.0,
+              "x": -163.206,
+              "y": -63.843,
+              "zoom": 4.0588,
+              "roll": 0.0,
+              "blur": 2.3
+            }
+          ]
+        },
+        {
+          "id": "S03-05",
+          "start": 39.0,
+          "end": 42.0,
+          "type": "wide",
+          "targets": [
+            "vanesa",
+            "vi",
+            "nuy"
+          ],
+          "position": [
+            121.5,
+            -146.263
+          ],
+          "zoom": 0.89929,
+          "movement": {
+            "type": "dynamic_reframing",
+            "duration": 3.0,
+            "speed": 1.0,
+            "intensity": 1.0
+          },
+          "easing": "smooth",
+          "focus": {
+            "targets": [
+              "vanesa",
+              "vi",
+              "nuy"
+            ],
+            "blur": 0.0
+          },
+          "transition": {
+            "type": "hard_cut",
+            "duration": 0.0
+          },
+          "reason": "Jaga giliran bicara dan posisi layar pasangan dialog.",
+          "foreground": null,
+          "keyframes": [],
+          "samples": [
+            {
+              "time": 39.0,
+              "x": 121.5,
+              "y": -146.263,
+              "zoom": 0.89929,
+              "roll": 0.0,
+              "blur": 0.0
+            },
+            {
+              "time": 40.5,
+              "x": 121.5,
+              "y": -145.276,
+              "zoom": 0.90314,
+              "roll": 0.0,
+              "blur": 0.0
+            },
+            {
+              "time": 42.0,
+              "x": 121.5,
+              "y": -146.202,
+              "zoom": 0.89953,
+              "roll": 0.0,
+              "blur": 0.0
+            }
+          ]
+        }
+      ],
+      "warnings": [],
+      "dialogue": [
+        {
+          "start": 30.5,
+          "end": 32.9,
+          "speaker": "vanesa",
+          "emotion": "tenang",
+          "important": false
+        },
+        {
+          "start": 33.7,
+          "end": 36.6,
+          "speaker": "vi",
+          "emotion": "tenang",
+          "important": false
+        },
+        {
+          "start": 39.0,
+          "end": 41.3,
+          "speaker": "nuy",
+          "emotion": "senang",
+          "important": false
+        }
+      ],
+      "scene_transition": {
+        "jenis": "potong",
+        "dur": 0.0
+      }
+    },
+    {
+      "scene": 4,
+      "map": "hutan",
+      "genre": "horror",
+      "shots": [
+        {
+          "id": "S04-01",
+          "start": 42.0,
+          "end": 44.5,
+          "type": "establishing",
+          "targets": [
+            "mak"
+          ],
+          "position": [
+            274.451,
+            -181.791
+          ],
+          "zoom": 0.75656,
+          "movement": {
+            "type": "hold",
+            "duration": 2.5,
+            "speed": 1.0,
+            "intensity": 1.0
+          },
+          "easing": "smooth",
+          "focus": {
+            "targets": [
+              "mak"
+            ],
+            "blur": 1.2
+          },
+          "transition": {
+            "type": "hard_cut",
+            "duration": 0.0
+          },
+          "reason": "Orientasikan penonton sebelum berpindah ke detail.",
+          "foreground": null,
+          "keyframes": [],
+          "samples": [
+            {
+              "time": 42.0,
+              "x": 274.451,
+              "y": -181.791,
+              "zoom": 0.75656,
+              "roll": 0,
+              "blur": 1.2
+            },
+            {
+              "time": 43.25,
+              "x": 274.451,
+              "y": -181.791,
+              "zoom": 0.75656,
+              "roll": 0,
+              "blur": 1.2
+            },
+            {
+              "time": 44.5,
+              "x": 274.451,
+              "y": -181.791,
+              "zoom": 0.75656,
+              "roll": 0,
+              "blur": 1.2
+            }
+          ]
+        },
+        {
+          "id": "S04-02",
+          "start": 44.5,
+          "end": 50.0,
+          "type": "medium_close_up",
+          "targets": [
+            "mak"
+          ],
+          "position": [
+            -136.179,
+            -333.752
+          ],
+          "zoom": 2.14457,
+          "movement": {
+            "type": "push_in",
+            "duration": 5.5,
+            "speed": 1.0,
+            "intensity": 1.0
+          },
+          "easing": "smooth",
+          "focus": {
+            "targets": [
+              "mak"
+            ],
+            "blur": 1.2
+          },
+          "transition": {
+            "type": "cross_dissolve",
+            "duration": 0.31
+          },
+          "reason": "Sisakan ruang kosong dan dekatkan kamera perlahan. Larutkan perubahan framing untuk menjaga kontinuitas.",
+          "foreground": null,
+          "keyframes": [],
+          "samples": [
+            {
+              "time": 44.5,
+              "x": -136.179,
+              "y": -333.752,
+              "zoom": 2.14457,
+              "roll": 0.0,
+              "blur": 1.2
+            },
+            {
+              "time": 47.25,
+              "x": -32.901,
+              "y": -333.699,
+              "zoom": 2.32686,
+              "roll": 0.0,
+              "blur": 1.2
+            },
+            {
+              "time": 50.0,
+              "x": 70.0,
+              "y": -330.905,
+              "zoom": 1.96586,
+              "roll": 0.0,
+              "blur": 1.2
+            }
+          ]
+        },
+        {
+          "id": "S04-03",
+          "start": 50.0,
+          "end": 52.55,
+          "type": "detail",
+          "targets": [
+            "kompas_malam"
+          ],
+          "position": [
+            288.635,
+            -128.794
+          ],
+          "zoom": 4.29574,
+          "movement": {
+            "type": "object_focus",
+            "duration": 2.5500000000000007,
+            "speed": 1.0,
+            "intensity": 1.0
+          },
+          "easing": "smooth",
+          "focus": {
+            "targets": [
+              "kompas_malam"
+            ],
+            "blur": 2.3
+          },
+          "transition": {
+            "type": "hard_cut",
+            "duration": 0.0
+          },
+          "reason": "Perlihatkan benda yang mengubah perhatian tokoh.",
+          "foreground": null,
+          "keyframes": [],
+          "samples": [
+            {
+              "time": 50.0,
+              "x": 288.635,
+              "y": -128.794,
+              "zoom": 4.29574,
+              "roll": 0.0,
+              "blur": 2.3
+            },
+            {
+              "time": 51.275,
+              "x": 288.635,
+              "y": -128.794,
+              "zoom": 4.29574,
+              "roll": 0.0,
+              "blur": 2.3
+            },
+            {
+              "time": 52.55,
+              "x": 288.635,
+              "y": -128.794,
+              "zoom": 4.29574,
+              "roll": 0.0,
+              "blur": 2.3
+            }
+          ]
+        },
+        {
+          "id": "S04-04",
+          "start": 52.55,
+          "end": 56.0,
+          "type": "close_up",
+          "targets": [
+            "mak"
+          ],
+          "position": [
+            269.57,
+            -359.331
+          ],
+          "zoom": 2.43245,
+          "movement": {
+            "type": "push_in",
+            "duration": 3.4499999999999993,
+            "speed": 1.0,
+            "intensity": 1.0
+          },
+          "easing": "smooth",
+          "focus": {
+            "targets": [
+              "mak"
+            ],
+            "blur": 2.3
+          },
+          "transition": {
+            "type": "hard_cut",
+            "duration": 0.0
+          },
+          "reason": "Dekatkan penonton ke perubahan ekspresi.",
+          "foreground": null,
+          "keyframes": [],
+          "samples": [
+            {
+              "time": 52.55,
+              "x": 269.57,
+              "y": -359.331,
+              "zoom": 2.43245,
+              "roll": 0.0,
+              "blur": 2.3
+            },
+            {
+              "time": 54.275,
+              "x": 77.0,
+              "y": -359.807,
+              "zoom": 2.20676,
+              "roll": 0.0,
+              "blur": 2.3
+            },
+            {
+              "time": 56.0,
+              "x": 77.0,
+              "y": -358.416,
+              "zoom": 2.20676,
+              "roll": 0.0,
+              "blur": 2.3
+            }
+          ]
+        }
+      ],
+      "warnings": [],
+      "dialogue": [
+        {
+          "start": 52.25,
+          "end": 55.05,
+          "speaker": "mak",
+          "emotion": "cemas",
+          "important": false
+        }
+      ],
+      "scene_transition": {
+        "type": "dip_to_black",
+        "duration": 0.78
+      }
+    },
+    {
+      "scene": 5,
+      "map": "kota",
+      "genre": "drama",
+      "shots": [
+        {
+          "id": "S05-01",
+          "start": 56.0,
+          "end": 58.05,
+          "type": "two_shot",
+          "targets": [
+            "nuy",
+            "vanesa"
+          ],
+          "position": [
+            -2.5,
+            -272.475
+          ],
+          "zoom": 1.54684,
+          "movement": {
+            "type": "hold",
+            "duration": 2.05,
+            "speed": 1.0,
+            "intensity": 1.0
+          },
+          "easing": "smooth",
+          "focus": {
+            "targets": [
+              "nuy",
+              "vanesa"
+            ],
+            "blur": 0.0
+          },
+          "transition": {
+            "type": "hard_cut",
+            "duration": 0.0
+          },
+          "reason": "Orientasikan penonton sebelum berpindah ke detail.",
+          "foreground": null,
+          "keyframes": [],
+          "samples": [
+            {
+              "time": 56.0,
+              "x": -2.5,
+              "y": -272.475,
+              "zoom": 1.54684,
+              "roll": 0,
+              "blur": 0.0
+            },
+            {
+              "time": 57.025,
+              "x": -2.5,
+              "y": -272.475,
+              "zoom": 1.54684,
+              "roll": 0,
+              "blur": 0.0
+            },
+            {
+              "time": 58.05,
+              "x": -2.5,
+              "y": -272.475,
+              "zoom": 1.54684,
+              "roll": 0,
+              "blur": 0.0
+            }
+          ]
+        },
+        {
+          "id": "S05-02",
+          "start": 58.05,
+          "end": 61.55,
+          "type": "close_up",
+          "targets": [
+            "nuy"
+          ],
+          "position": [
+            -133.869,
+            -343.13
+          ],
+          "zoom": 2.46807,
+          "movement": {
+            "type": "push_in",
+            "duration": 3.5,
+            "speed": 1.0,
+            "intensity": 1.0
+          },
+          "easing": "smooth",
+          "focus": {
+            "targets": [
+              "nuy"
+            ],
+            "blur": 2.3
+          },
+          "transition": {
+            "type": "hard_cut",
+            "duration": 0.0
+          },
+          "reason": "Jaga giliran bicara dan posisi layar pasangan dialog.",
+          "foreground": null,
+          "keyframes": [],
+          "samples": [
+            {
+              "time": 58.05,
+              "x": -133.869,
+              "y": -343.13,
+              "zoom": 2.46807,
+              "roll": 0.0,
+              "blur": 2.3
+            },
+            {
+              "time": 59.8,
+              "x": -133.869,
+              "y": -342.766,
+              "zoom": 2.67786,
+              "roll": 0.0,
+              "blur": 2.3
+            },
+            {
+              "time": 61.55,
+              "x": -235.0,
+              "y": -338.907,
+              "zoom": 2.23908,
+              "roll": 0.0,
+              "blur": 2.3
+            }
+          ]
+        },
+        {
+          "id": "S05-03",
+          "start": 61.55,
+          "end": 63.0,
+          "type": "reaction",
+          "targets": [
+            "vanesa"
+          ],
+          "position": [
+            123.372,
+            -339.346
+          ],
+          "zoom": 2.34085,
+          "movement": {
+            "type": "hold",
+            "duration": 1.4500000000000002,
+            "speed": 1.0,
+            "intensity": 1.0
+          },
+          "easing": "smooth",
+          "focus": {
+            "targets": [
+              "vanesa"
+            ],
+            "blur": 2.3
+          },
+          "transition": {
+            "type": "hard_cut",
+            "duration": 0.0
+          },
+          "reason": "Beri waktu membaca respons pendengar.",
+          "foreground": null,
+          "keyframes": [],
+          "samples": [
+            {
+              "time": 61.55,
+              "x": 123.372,
+              "y": -339.346,
+              "zoom": 2.34085,
+              "roll": 0,
+              "blur": 2.3
+            },
+            {
+              "time": 62.275,
+              "x": 123.372,
+              "y": -339.346,
+              "zoom": 2.34085,
+              "roll": 0,
+              "blur": 2.3
+            },
+            {
+              "time": 63.0,
+              "x": 123.372,
+              "y": -339.346,
+              "zoom": 2.34085,
+              "roll": 0,
+              "blur": 2.3
+            }
+          ]
+        },
+        {
+          "id": "S05-04",
+          "start": 63.0,
+          "end": 66.15,
+          "type": "close_up",
+          "targets": [
+            "vanesa"
+          ],
+          "position": [
+            127.559,
+            -342.555
+          ],
+          "zoom": 2.46019,
+          "movement": {
+            "type": "push_in",
+            "duration": 3.1500000000000004,
+            "speed": 1.0,
+            "intensity": 1.0
+          },
+          "easing": "smooth",
+          "focus": {
+            "targets": [
+              "vanesa"
+            ],
+            "blur": 2.3
+          },
+          "transition": {
+            "type": "hard_cut",
+            "duration": 0.0
+          },
+          "reason": "Jaga giliran bicara dan posisi layar pasangan dialog.",
+          "foreground": null,
+          "keyframes": [],
+          "samples": [
+            {
+              "time": 63.0,
+              "x": 127.559,
+              "y": -342.555,
+              "zoom": 2.46019,
+              "roll": 0.0,
+              "blur": 2.3
+            },
+            {
+              "time": 64.575,
+              "x": 126.597,
+              "y": -343.049,
+              "zoom": 2.66307,
+              "roll": 0.0,
+              "blur": 2.3
+            },
+            {
+              "time": 66.15,
+              "x": 226.0,
+              "y": -342.049,
+              "zoom": 2.21031,
+              "roll": 0.0,
+              "blur": 2.3
+            }
+          ]
+        },
+        {
+          "id": "S05-05",
+          "start": 66.15,
+          "end": 68.35,
+          "type": "reaction",
+          "targets": [
+            "nuy"
+          ],
+          "position": [
+            -132.811,
+            -343.091
+          ],
+          "zoom": 2.30707,
+          "movement": {
+            "type": "hold",
+            "duration": 2.1999999999999993,
+            "speed": 1.0,
+            "intensity": 1.0
+          },
+          "easing": "smooth",
+          "focus": {
+            "targets": [
+              "nuy"
+            ],
+            "blur": 2.3
+          },
+          "transition": {
+            "type": "hard_cut",
+            "duration": 0.0
+          },
+          "reason": "Beri waktu membaca respons pendengar.",
+          "foreground": null,
+          "keyframes": [],
+          "samples": [
+            {
+              "time": 66.15,
+              "x": -132.811,
+              "y": -343.091,
+              "zoom": 2.30707,
+              "roll": 0,
+              "blur": 2.3
+            },
+            {
+              "time": 67.25,
+              "x": -132.811,
+              "y": -343.091,
+              "zoom": 2.30707,
+              "roll": 0,
+              "blur": 2.3
+            },
+            {
+              "time": 68.35,
+              "x": -132.811,
+              "y": -343.091,
+              "zoom": 2.30707,
+              "roll": 0,
+              "blur": 2.3
+            }
+          ]
+        },
+        {
+          "id": "S05-06",
+          "start": 68.35,
+          "end": 70.0,
+          "type": "two_shot",
+          "targets": [
+            "nuy",
+            "vanesa"
+          ],
+          "position": [
+            -0.5,
+            -273.923
+          ],
+          "zoom": 1.53226,
+          "movement": {
+            "type": "dynamic_reframing",
+            "duration": 1.6500000000000004,
+            "speed": 1.0,
+            "intensity": 1.0
+          },
+          "easing": "smooth",
+          "focus": {
+            "targets": [
+              "nuy",
+              "vanesa"
+            ],
+            "blur": 0.0
+          },
+          "transition": {
+            "type": "hard_cut",
+            "duration": 0.0
+          },
+          "reason": "Kembali ke konteks adegan.",
+          "foreground": null,
+          "keyframes": [],
+          "samples": [
+            {
+              "time": 68.35,
+              "x": -0.5,
+              "y": -273.923,
+              "zoom": 1.53226,
+              "roll": 0.0,
+              "blur": 0.0
+            },
+            {
+              "time": 69.175,
+              "x": -0.5,
+              "y": -276.126,
+              "zoom": 1.53458,
+              "roll": 0.0,
+              "blur": 0.0
+            },
+            {
+              "time": 70.0,
+              "x": -0.5,
+              "y": -273.892,
+              "zoom": 1.53508,
+              "roll": 0.0,
+              "blur": 0.0
+            }
+          ]
+        }
+      ],
+      "warnings": [],
+      "dialogue": [
+        {
+          "start": 58.05,
+          "end": 61.45,
+          "speaker": "nuy",
+          "emotion": "sedih",
+          "important": true
+        },
+        {
+          "start": 63.0,
+          "end": 66.1,
+          "speaker": "vanesa",
+          "emotion": "tenang",
+          "important": true
+        },
+        {
+          "start": 67.1,
+          "end": 68.9,
+          "speaker": "nuy",
+          "emotion": "lega",
+          "important": false
+        }
+      ],
+      "scene_transition": {
+        "type": "cross_dissolve",
+        "duration": 0.68
+      }
+    }
+  ]
+}
