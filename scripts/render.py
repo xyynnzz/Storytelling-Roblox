@@ -61,6 +61,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("proyek")
     ap.add_argument("--stills")
+    ap.add_argument("--camera-timeline",action="store_true",help="ekspor timeline kamera dan selesai")
     ap.add_argument("--strip", type=int)
     ap.add_argument("--draft", action="store_true")
     ap.add_argument("--jobs", type=int, default=max(1, min(8, os.cpu_count() or 2)))
@@ -74,6 +75,13 @@ def main():
     F = Film(projdir, ss=1 if a.draft else 2)
     for w in F.warnings:
         print("[PERIKSA]", w)
+    timeline = F.camera_timeline()
+    if timeline["scenes"] or a.camera_timeline:
+        with open(os.path.join(out,"camera_timeline.json"),"w",encoding="utf-8") as dst:
+            json.dump(timeline,dst,ensure_ascii=False,indent=2)
+            dst.write("\n")
+    if a.camera_timeline:
+        return
 
     if a.stills or a.strip:
         qc = os.path.join(out, "qc")

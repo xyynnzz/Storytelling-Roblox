@@ -8,7 +8,10 @@ Read only the task row, then relevant callers and tests; expand when dependencie
 | V10 animation timing and layers | scripts/animation.py, adegan.py (Aktor and events), test_animation_v10.py |
 | Character rig and compatibility | scripts/tokoh.py, sideview.py, test_motion_v8.py, test_sideview_all.py |
 | Animation Director or showcase | SKILL.md (V10 section), references/format-adegan.md (layer animasi V10), templates/showcase-v10/ |
-| Camera | scripts/stik.py, adegan.py, film.py; references/kamera.md |
+| V11 shot planning, dialogue and QC | scripts/cinematic.py, test_cinematic_v11.py, references/kamera-v11.md |
+| V11 bounding boxes and image composition | scripts/camera_geometry.py, adegan.py (Aktor.state, _render_view), stik.py (Cam and Canvas) |
+| Camera transitions and delivery | scripts/camera_transitions.py, film.py (raw, camera_timeline), render.py, templates/showcase-v11/ |
+| Legacy camera | scripts/adegan.py (_build_camera and cam_at), film.py, references/kamera.md |
 | Maps | scripts/dunia.py, living.py, lobby_world.py, mountain.py, dance_world.py, city_forest.py, crowd.py, wildlife.py |
 | Props | scripts/benda.py, props_v96.py, custom_assets.py, adegan.py; references/dynamic-assets.md |
 | Audio | scripts/audio.py, timing.py, film.py |

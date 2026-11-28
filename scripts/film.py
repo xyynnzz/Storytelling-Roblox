@@ -8,6 +8,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from stik import *
 import timing
 from adegan import Adegan, ScreenCanvas, motion_blur
+from camera_transitions import KINDS, transition
+from cinematic import scene_continuity, transition_spec
 import tokoh as TK
 
 
@@ -45,6 +47,12 @@ class Film:
                     if actor.visible(scene.dur):
                         st = actor.state(scene.dur)
                         self.interactive_actors[actor.id] = scene.world_name, st["x"], st["y"], st["hadap"]
+        for previous,current in zip(self.scenes,self.scenes[1:]):
+            if isinstance(previous,Adegan) and isinstance(current,Adegan) and (previous.cinematic or current.cinematic):
+                flags = scene_continuity(previous,current)
+                current.warn.extend(flags)
+                if current.cinematic:
+                    current.cinematic.flags.extend(flags)
         self.N = int(math.ceil(self.total * self.fps))
         self.pages = self._pages()
         self.warnings = [w for s in self.scenes for w in s.warn]
@@ -142,6 +150,9 @@ class Film:
     def trans_of(self, j):
         """Transisi MASUK ke adegan j (j>=1): dict kind,dur,..."""
         sc = self.scenes[j]
+        cinematic = getattr(sc,"cinematic",None)
+        if cinematic and cinematic.scene_transition:
+            return cinematic.scene_transition
         tr = sc.s.get("transisi")
         prev = self.scenes[j - 1]
         if tr is None or tr == "auto":
@@ -149,17 +160,35 @@ class Film:
             tr = {"jenis": "potong"} if same else {"jenis": "geser", "dur": 0.5}
         if isinstance(tr, str):
             tr = {"jenis": tr}
+        if ("type" in tr or tr.get("jenis") in KINDS) and (
+                getattr(sc,"cinematic",None) or getattr(prev,"cinematic",None)):
+            return transition_spec({"type":tr.get("type",tr.get("jenis")),**{k:v for k,v in tr.items()
+                                                                          if k not in ("type","jenis")}})
         d = dict(tr)
         d.setdefault("dur", 0.0 if d["jenis"] == "potong" else 0.55)
         return d
 
     def raw(self, T):
         i = self.scene_index(T)
+        # V11 transitions span both sides of the edit boundary.
+        for j in (i,i+1):
+            if not 0 < j < len(self.scenes):
+                continue
+            source,target = self.scenes[j-1:j+1]
+            if not (getattr(source,"cinematic",None) or getattr(target,"cinematic",None)):
+                continue
+            tr = self.trans_of(j)
+            if "type" in tr:
+                dur = min(tr["duration"],.8*source.dur,.8*target.dur)
+                if dur > 0 and abs(T-target.start) < dur/2:
+                    A = source.render(T-source.start)
+                    B = target.render(T-target.start)
+                    return transition(A,B,(T-target.start+dur/2)/dur,tr)
         # transisi ke adegan berikutnya mulai setengah durasi sebelum batas
         if i + 1 < len(self.scenes):
             tr = self.trans_of(i + 1)
             nxt = self.scenes[i + 1]
-            if tr["dur"] > 0 and T >= nxt.start - tr["dur"] / 2:
+            if tr.get("dur",0) > 0 and T >= nxt.start - tr["dur"] / 2:
                 i2 = i + 1
                 p = clamp((T - (nxt.start - tr["dur"] / 2)) / tr["dur"])
                 A = self.scenes[i].render(T - self.scenes[i].start)
@@ -199,7 +228,9 @@ class Film:
             ev += s.events()
             if i > 0:
                 tr = self.trans_of(i)
-                k = tr["jenis"]
+                k = tr.get("jenis",tr.get("type"))
+                if k in ("whip_pan","foreground_wipe","zoom_transition"):
+                    ev.append((s.start-tr["duration"]/2,"whoosh_lembut",.65))
                 if k in ("whip", "geser"):
                     ev.append((s.start - tr["dur"] / 2, "whoosh", 0.8))
                 elif k == "iris":
@@ -209,6 +240,16 @@ class Film:
                 elif k == "flash":
                     ev.append((s.start - 0.02, "kilat", 0.8))
         return sorted(ev)
+
+    def camera_timeline(self):
+        rows = []
+        for i, scene in enumerate(self.scenes):
+            if getattr(scene,"cinematic",None):
+                row = scene.cinematic.timeline()
+                if i:
+                    row["scene_transition"] = self.trans_of(i)
+                rows.append(row)
+        return dict(schema="storytelling-roblox/camera-v11",fps=self.fps,size=[self.W,self.H],scenes=rows)
 
 
 # ==================================================================== transisi

@@ -1,4 +1,6 @@
-# Kamera sinematik — panduan lengkap
+# Kamera legacy — panduan lengkap
+
+Proyek dengan mode `v11` memakai [Cinematic Camera Director PRO](kamera-v11.md).
 
 Mesin punya **satu kamera virtual** per adegan: `x, y` (titik dunia di tengah layar), `z` (zoom), `r` (roll/miring), `blur` (rack focus).
 Latar tersusun dari lapisan jauh → dekat, jadi saat kamera bergerak **parallax** terjadi sendiri (langit & bukit bergeser pelan, semak depan cepat).
