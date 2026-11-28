@@ -1,0 +1,349 @@
+"""V12 sound cues, stereo buses and measured delivery masters."""
+
+import json
+from pathlib import Path
+import re
+import subprocess
+
+import numpy as np
+
+import audio as legacy
+from audio_timeline import RATE, checksum, ffmpeg, prepare, samples, wav_mono, write_json
+
+BUSES = ("dialogue", "narration", "foley", "sfx", "ambience", "music")
+MOOD = dict(comedy="lucu", adventure="semangat", horror="misteri", drama="hangat",
+            emotional="sedih", suspense="tegang", action="semangat", relaxing="santai")
+DEFAULTS = dict(dialogue=1, narration=1, foley=.48, sfx=.36, ambience=.42, music=.22)
+SURFACES = {"grass":(.10, 950), "dirt":(.13, 560), "wood":(.16, 890), "stone":(.11, 2150),
+            "concrete":(.085, 2900), "snow":(.19, 1600), "sand":(.16, 1320), "water":(.22, 2400)}
+ENVIRONMENTS = {
+    "city": (60, 490), "forest": (460, 3400), "mountains": (90, 840),
+    "cafe": (160, 700), "school": (200, 1100), "home": (90, 460),
+    "lobby": (130, 810), "crowd": (140, 1200), "wind": (90, 840),
+    "rain": (800, 4400), "river": (300, 2400), "waterfall": (320, 5400),
+    "birds": (1400, 3600), "traffic": (45, 550), "night": (1600, 4200),
+}
+MAP_ENV = {"lobi":"lobby", "obby":"mountains", "hutan":"forest", "cafe_game":"cafe",
+           "kota":"city", "sekolah":"school", "jalan":"traffic"}
+FOLEY = dict(jump="boing", landing="thud", sit="thud", stand="langkah", door_open="step_a",
+             door_close="thud", pickup="pop", putdown="step_a", handoff="pop",
+             furniture="step_a", vehicle="whoosh_lembut", cloth="whoosh_lembut",
+             comedy="boing", transition="whoosh")
+
+
+def resample(sound):
+    return np.interp(np.arange(round(len(sound) * RATE / legacy.SR)) * legacy.SR / RATE,
+                     np.arange(len(sound)), sound).astype(np.float32)
+
+
+def generated_footstep(surface, seed):
+    duration, cutoff = SURFACES[surface]
+    n = samples(duration)
+    time = np.arange(n) / RATE
+    rng = np.random.default_rng(seed)
+    noise = resample(legacy.noise_band(round(duration * legacy.SR), 100, cutoff, seed))[:n]
+    noise = np.pad(noise, (0, n - len(noise)))
+    hit = np.sin(2 * np.pi * rng.uniform(56, 108) * time) * .26
+    return (noise * .23 + hit) * np.minimum(time / .004, 1) * np.exp(-time / (duration / 4))
+
+
+def ambience(name, count, seed):
+    low, high = ENVIRONMENTS[name]
+    dry = legacy.noise_band(round(count * legacy.SR / RATE) + 4, low, high, seed)
+    return resample(dry)[:count] * .16
+
+
+def spatial(sound, pan=0, distance=0, occlusion=0, indoor=False, clarity=False):
+    pan = np.clip(pan, -.65 if clarity else -1., .65 if clarity else 1.)
+    distance = np.maximum(distance, 0)
+    attenuation = np.maximum(.78 if clarity else .11, 1 / (1 + distance))
+    occlusion = min(float(occlusion), .22 if clarity else .85)
+    mono = sound * (1 - occlusion)
+    if occlusion and len(mono) > 6:
+        mono = np.convolve(mono, [occlusion / 2, 1 - occlusion, occlusion / 2], "same")
+    stereo = np.column_stack((mono * attenuation * np.sqrt(1 - pan),
+                              mono * attenuation * np.sqrt(1 + pan))).astype(np.float32)
+    lag = samples(.038)
+    if indoor and len(stereo) > lag:
+        stereo[lag:] += stereo[:-lag, ::-1] * (.06 if clarity else .16)
+    return stereo
+
+
+def source_position(film, scene, actor, start, length, listener=None):
+    if actor not in getattr(scene, "by_id", {}):
+        return 0, 0
+    at = np.linspace(0, length - 1, min(32, length))
+    delta = []
+    for sample in at:
+        t = (start + sample) / RATE - scene.start
+        x, y, *_ = scene.by_id[actor].pos(t)
+        if listener in scene.by_id:
+            cx, cy, *_ = scene.by_id[listener].pos(t)
+        else:
+            camera = scene.cam_at(t)
+            cx, cy = camera.x, camera.y
+        delta.append(((x - cx) / 1000, ((x - cx)**2 + (y - cy)**2)**.5 / 1600))
+    return tuple(np.interp(np.arange(length), at, v) for v in zip(*delta))
+
+
+def add(track, start, sound, fade_in=0, fade_out=0):
+    sound = sound[:max(0, len(track) - start)]
+    if not len(sound) or start < 0:
+        return
+    for fade, sign in ((fade_in, 1), (fade_out, -1)):
+        n = min(len(sound), fade)
+        if n:
+            sound[::sign][:n] *= np.linspace(0, 1, n)[:, None]
+    track[start:start + len(sound)] += sound
+
+
+def ducking(voice):
+    step = samples(.02)
+    count = len(voice)
+    rms = np.sqrt(np.mean(np.pad(voice[:, 0], (0, -count % step)).reshape(-1, step)**2, axis=1))
+    envelope = np.ones(len(rms), dtype=np.float32)
+    current = 1.
+    for i, level in enumerate(rms):
+        target = 1 - .75 * min(1., level / .065)
+        current += (.65 if target < current else .075) * (target - current)
+        envelope[i] = current
+    return np.interp(np.arange(count), np.arange(len(envelope)) * step, envelope)
+
+
+def write_wave(path, sound, codec="pcm_s24le", effects=None):
+    command = ["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(RATE),
+               "-ac", "2", "-i", "-", "-c:a", codec]
+    if effects:
+        command += ["-af", effects]
+    subprocess.run([*command, str(path)], input=np.asarray(sound, dtype="<f4").tobytes(), check=True)
+
+
+def measure(path, target=-14, peak=-1):
+    filters = f"loudnorm=I={target}:TP={peak}:LRA=11:print_format=json"
+    result = subprocess.run(["ffmpeg", "-nostdin", "-hide_banner", "-i", str(path), "-af", filters,
+                             "-f", "null", "-"], capture_output=True, text=True, check=True)
+    data = json.loads(re.findall(r"\{[^{}]+\}", result.stderr)[-1])
+    return {"integrated_lufs": float(data["input_i"]), "true_peak_dbtp": float(data["input_tp"]),
+            "lra_lu": float(data["input_lra"]), "clipping_detected": float(data["input_tp"]) >= 0}
+
+
+def cues_for(film, args):
+    cues = []
+    for i, scene in enumerate(film.scenes):
+        spec = scene.s
+        env = spec.get("environment_audio", {})
+        world = getattr(scene, "world_name", spec.get("latar", "home"))
+        scope = [{"bus":"ambience", "kind":env.get("preset", MAP_ENV.get(world, "home")),
+                  "start":0, "end":scene.dur, "gain":.7}]
+        if spec.get("waktu") == "malam":
+            scope.append(dict(bus="ambience", kind="night", start=0, end=scene.dur, gain=.32))
+        if env.get("weather") in ("rain", "wind"):
+            scope.append(dict(bus="ambience", kind=env["weather"], start=0, end=scene.dur, gain=.6))
+        music = args.musik or spec.get("musik") or film.proj.get("musik", "auto")
+        if music != "none":
+            mood = MOOD.get(spec.get("genre"), "santai") if music == "auto" else music
+            if mood not in legacy.MOODS:
+                raise ValueError(f"Genre musik invalid: {mood}")
+            scope.append(dict(bus="music", kind=mood, start=0, end=scene.dur, gain=1))
+        scope += spec.get("audio_cues", [])
+        for row in scope:
+            start = samples(scene.start) + samples(row["start"])
+            end = samples(scene.start) + samples(row.get("end", row["start"] + .45))
+            if not samples(scene.start) <= start < end <= samples(film.total):
+                raise ValueError(f"Cue audio di luar timeline: {row}")
+            if args.tanpa_sfx and row["bus"] in ("sfx", "foley"):
+                continue
+            cues.append({**row, "scene":i, "start":start, "end":end})
+    if not args.tanpa_sfx and film.proj.get("sfx", True):
+        from collections import defaultdict, deque
+        contacts = defaultdict(deque)
+        for i, scene in enumerate(film.scenes):
+            for moment, actor in getattr(scene, "foot_contacts", lambda: ())():
+                contacts[samples(moment)].append(actor)
+            director = getattr(scene, "director", None)
+            if director:
+                for moment, kind, actor in director.foley:
+                    start = samples(scene.start) + samples(moment)
+                    if start < samples(film.total):
+                        cues.append(dict(scene=i, start=start, end=min(samples(film.total), start + samples(.45)),
+                                         bus="foley", kind=kind, speaker=actor, gain=.55))
+        for time, kind, gain in film.events():
+            start = samples(time)
+            if 0 <= start < samples(film.total):
+                i = film.scene_index(time)
+                cues.append(dict(scene=i, start=start, end=min(samples(film.total), start + samples(.6)),
+                                 bus="foley" if kind in ("langkah", "thud", "boing") else "sfx",
+                                 kind=kind, gain=gain,
+                                 speaker=contacts[start].popleft() if kind == "langkah" and contacts[start] else None))
+    return sorted(cues, key=lambda row: row["start"])
+
+
+def render_cue(cue, film, seed):
+    scene = film.scenes[cue["scene"]]
+    count = cue["end"] - cue["start"]
+    bus, kind = cue["bus"], cue["kind"]
+    if "file" in cue:
+        if not cue.get("license"):
+            raise ValueError(f"Cue eksternal perlu lisensi: {cue['file']}")
+        offset = samples(cue.get("offset", 0))
+        command = ["-ss", offset / RATE, "-i", Path(film.dir) / cue["file"],
+                   "-ac", 1, "-ar", RATE]
+        if cue.get("loop"):
+            command[:0] = ["-stream_loop", -1]
+        mono = np.frombuffer(ffmpeg(*command, "-t", count / RATE, "-f", "f32le", "-"), "<f4")
+    elif bus == "music":
+        mono = resample(legacy.mood_audio(kind, count / RATE, seed))[:count]
+    elif bus == "ambience":
+        mono = ambience(kind, count, seed)
+    elif kind == "langkah":
+        surface = cue.get("surface", scene.s.get("environment_audio", {}).get("surface",
+                          "stone" if getattr(scene, "world_name", None) == "obby" else "wood" if getattr(scene, "world_name", None) == "cafe_game" else "concrete"))
+        mono = generated_footstep(surface, seed)[:count]
+    else:
+        mono = resample(legacy.sfx(FOLEY.get(kind, kind)))[:count]
+    pan, distance = source_position(film, scene, cue.get("speaker"), cue["start"], len(mono), cue.get("listener"))
+    if not len(mono):
+        raise ValueError(f"Cue audio kosong: {kind}")
+    return spatial(mono, cue.get("pan", pan), cue.get("distance", distance), cue.get("occlusion", 0),
+                   cue.get("reverb") == "indoor") * float(cue.get("gain", 1))
+
+
+def scene_metadata(film):
+    result = []
+    for i, scene in enumerate(film.scenes):
+        start = samples(scene.start)
+        camera = getattr(scene, "cinematic", None)
+        intervals = []
+        if camera:
+            for shot in camera.shots:
+                intervals.append(dict(id=shot.id, start=start + samples(shot.start),
+                                      end=start + samples(shot.end), type=shot.type, targets=list(shot.targets)))
+        motion = []
+        for actor in getattr(scene, "actors", []):
+            for move in actor.moves:
+                motion.append(dict(speaker=actor.id, kind=move["gaya"],
+                                   start=start + samples(move["t0"]), end=start + samples(move["t1"])))
+            for key in actor.keys:
+                if "ekspresi" in key:
+                    motion.append(dict(speaker=actor.id, kind="expression", value=key["ekspresi"],
+                                       start=start + samples(key["t"])))
+        result.append(dict(index=i, start=start, end=samples(scene.end), map=scene.s.get("latar"),
+                           shots=intervals, motion=sorted(motion, key=lambda cue: cue["start"])))
+    return result
+
+
+def run(root, project, args):
+    import timing
+    root = Path(root)
+    out = root / "out"
+    vo = root / project["vo"] if project.get("vo") else None
+    if vo:
+        raise ValueError("Untuk V12, impor VO sebagai dialogue dengan bus narration")
+    windows, total = timing.jadwal(project["adegan"])
+    if args.prepare:
+        timeline = prepare(root, project, windows, total, args.allow_cloud, max(1, args.jobs))
+        from subtitles_v12 import export
+        export(timeline, out)
+        print(f"V12 siap: {len(timeline['clips'])} klip, {len(timeline['assets'])} aset ucapan")
+        return
+    from film import Film
+    film = Film(root)
+    timeline = film.audio_v12
+    tracks = {name: np.zeros((timeline["duration"], 2), dtype=np.float32) for name in BUSES}
+    mix = project.get("audio_v12", {}).get("mix", {})
+    stems = out / "stems"
+    stems.mkdir(exist_ok=True)
+    speakers = {}
+    speech_rms = {}
+    verified = set()
+    for clip in timeline["clips"]:
+        path = root / timeline["assets"][clip["asset"]]["file"]
+        if path not in verified:
+            if checksum(path) != timeline["assets"][clip["asset"]]["checksum"]:
+                raise ValueError(f"Aset audio berubah: {path}. Jalankan --prepare dengan cache yang valid.")
+            verified.add(path)
+        length = clip["end"] - clip["start"]
+        mono = wav_mono(path)[clip["offset"]:clip["offset"] + length]
+        rms = np.sqrt(np.mean(mono ** 2))
+        speaker = clip["speaker"]
+        speech_rms.setdefault(speaker, []).append(float(rms))
+        correction = min(2, max(.4, .115 / max(.015, rms)))
+        scene = film.scenes[clip["scene"]]
+        placement = clip.get("spatial", {})
+        pan, distance = source_position(film, scene, speaker, clip["start"], length, placement.get("listener"))
+        gain = clip["gain"] * correction
+        stereo = spatial(mono * gain, placement.get("pan", pan), placement.get("distance", distance),
+                         placement.get("occlusion", 0), placement.get("reverb") == "indoor", clarity=True)
+        add(tracks[clip["bus"]], clip["start"], stereo, samples(.008), samples(.018))
+        if speaker not in speakers:
+            speakers[speaker] = np.zeros_like(tracks["dialogue"])
+        add(speakers[speaker], clip["start"], stereo)
+    for speaker, track in speakers.items():
+        if not re.fullmatch(r"[\w-]+", speaker):
+            raise ValueError(f"ID speaker untuk ekspor stem invalid: {speaker}")
+        write_wave(stems / f"voice-{speaker}.flac", track, "flac")
+    speakers.clear()
+    events = cues_for(film, args)
+    for i, cue in enumerate(events):
+        sound = render_cue(cue, film, i + 11)
+        default_fade = .45 if cue["bus"] in ("music", "ambience") else .015
+        add(tracks[cue["bus"]], cue["start"], sound, samples(cue.get("fade_in", default_fade)),
+            samples(cue.get("fade_out", default_fade)))
+    for at, path, trim, length, gain in film.klip_audio():
+        raw = ffmpeg("-ss", trim, "-i", path, "-t", length, "-ac", 2, "-ar", RATE, "-f", "f32le", "-")
+        stereo = np.frombuffer(raw, "<f4").reshape(-1, 2).copy()
+        add(tracks["sfx"], samples(at), stereo * gain, samples(.012), samples(.012))
+    dialogue = tracks["dialogue"] + tracks["narration"]
+    if mix.get("ducking", True):
+        tracks["music"] *= ducking(dialogue)[:, None]
+    del dialogue
+    combined = np.zeros_like(tracks["dialogue"])
+    stem_peak_corrections = {}
+    for bus, track in tracks.items():
+        gain = args.vol_musik if bus == "music" and args.vol_musik is not None else mix.get(bus, DEFAULTS[bus])
+        track *= gain
+        automation = mix.get("automation", {}).get(bus, [])
+        if automation:
+            points = sorted((samples(point["at"]), float(point["gain"])) for point in automation)
+            track *= np.interp(np.arange(len(track)), *zip(*points))[:, None]
+        combined += track
+        bus_peak = float(np.abs(track).max())
+        if bus_peak > .98:
+            stem_peak_corrections[bus] = .98 / bus_peak
+            track *= stem_peak_corrections[bus]
+        write_wave(stems / f"{bus}.flac", track, "flac")
+    raw_peak = float(np.abs(combined).max())
+    target, peak = float(mix.get("target_lufs", -14)), float(mix.get("true_peak", -1))
+    master = out / "master.wav"
+    eq = "highpass=f=45,lowpass=f=17000,acompressor=threshold=0.26:ratio=2:attack=12:release=140"
+    if mix.get("noise_reduction"):
+        eq = f"afftdn=nr={float(mix['noise_reduction'])}, {eq}"
+    filters = f"{eq},loudnorm=I={target}:TP={peak-.3}:LRA=11,aresample={RATE}"
+    write_wave(master, combined, effects=filters)
+    aac = out / "master.m4a"
+    ffmpeg("-i", master, "-c:a", "aac", "-b:a", "256k", aac)
+    report = {"stem_peak_corrections":stem_peak_corrections, "sample_rate":RATE, "channels":2, "target_lufs":target, "target_true_peak_dbtp":peak,
+              "raw_sample_peak":raw_peak, "master_wav":measure(master, target, peak),
+              "aac":measure(aac, target, peak), "speech_source_rms":speech_rms,
+              "warnings":[*timeline["warnings"], *film.warnings]}
+    if report["aac"]["true_peak_dbtp"] > peak:
+        excess = report["aac"]["true_peak_dbtp"] - peak + .12
+        ffmpeg("-i", master, "-af", f"volume=-{excess:.4f}dB", "-c:a", "aac", "-b:a", "256k", aac)
+        report["aac"] = measure(aac, target, peak)
+    if report["aac"]["true_peak_dbtp"] > peak or report["master_wav"]["true_peak_dbtp"] > peak:
+        report["warnings"].append("true_peak_above_target")
+    video = out / "video_bisu.mp4"
+    if video.exists():
+        video_probe = legacy.probe(video)
+        video_track = next(stream for stream in video_probe["streams"] if stream["codec_type"] == "video")
+        if (int(video_track["width"]), int(video_track["height"]), int(video_track["nb_frames"])) != (film.W, film.H, film.N):
+            raise ValueError("Video bisu memiliki dimensi atau jumlah frame yang berbeda")
+        ffmpeg("-i", video, "-i", aac, "-map", "0:v:0", "-map", "1:a:0",
+               "-c", "copy", "-movflags", "+faststart", out / "showcase.mp4")
+    from subtitles_v12 import cues as subtitle_cues
+    enriched = {**timeline, "sound_cues":events, "camera":film.camera_timeline(),
+                "subtitles":list(subtitle_cues(timeline)),
+                "scenes":scene_metadata(film)}
+    write_json(out / "audio_master_timeline.json", enriched)
+    write_json(out / "audio_quality_report.json", report)
+    print(json.dumps(report, ensure_ascii=False))

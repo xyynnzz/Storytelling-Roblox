@@ -32,6 +32,14 @@ Checkpoint `9299870b884709a0ebb6711b1eeabd8d3693a69a` adalah dasar `main` saat p
 - Batasan meliputi estimasi siluet, depth dan sudut perspektif simulasi 2D, serta deteksi pembicara dari cue. Rencana V12 adalah menyatukan timestamp dialog dan narasi dengan track pembicara serta mixer audio per adegan.
 - Draft PR menunggu persetujuan showcase sebelum merge.
 
+- PR #3 merged into main at `abf5139d2be8ed8c6ce317eddda2e1a2a137d2a9`. The `checkpoint/v11-before-v12` branch points to this commit.
+
+## V12 Advanced Audio Director PRO
+
+- Work on `dev/v12-audio-director`. V12 uses `audio_mode: v12`, project audio settings, and a 48 kHz integer sample clock. Read the relevant Smart Context Router rows before working on V12.
+- The seven main characters have provisional local TTS identities. Zen Dian is audio-only. The V12 showcase demonstrates voiced dialogues, energy fallback and V11 camera integration.
+- External alignment can drive phonemes, manual visemes and word subtitles. Paid provider endpoints were not exercised. Report visual inspection and listening checks separately.
+
 ## Roadmap
 
 V11 kamera, V12 audio, V13 interaksi, V14 cuaca, V15 map dinamis, V16 AI director, V17 kontinuitas dan QC, V18 pipeline produksi.

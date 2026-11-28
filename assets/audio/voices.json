@@ -1,0 +1,285 @@
+{
+  "dreams": {
+    "voice_id": "sr.dreams.v1",
+    "aliases": [],
+    "language": "id-ID",
+    "gender": "m",
+    "accent": "Indonesia baku",
+    "pitch": 44,
+    "tempo": 159,
+    "intonation": "Menjelaskan dengan kalimat runtut",
+    "texture": "Muda, tenang dan jelas",
+    "personality": "Informatif, meluruskan kesalahpahaman",
+    "style": "Menjelaskan dengan kalimat runtut",
+    "word_choice": {
+      "self": "aku"
+    },
+    "address": {
+      "self": "aku"
+    },
+    "emotional_range": [
+      "neutral",
+      "confused",
+      "happy"
+    ],
+    "pronunciation": {
+      "Key": "Kéy"
+    },
+    "provider": {
+      "local": {
+        "voice": "id+m2"
+      }
+    },
+    "reference_audio": null,
+    "identity_status": "demo"
+  },
+  "saka": {
+    "voice_id": "sr.saka.v1",
+    "aliases": [],
+    "language": "id-ID",
+    "gender": "m",
+    "accent": "Jakarta Gen Z",
+    "pitch": 64,
+    "tempo": 185,
+    "intonation": "Membesar-besarkan dan sering mengaku pro player",
+    "texture": "Tajam, lantang, meledak-ledak",
+    "personality": "Impulsif, sok tahu dan percaya diri",
+    "style": "Membesar-besarkan dan sering mengaku pro player",
+    "word_choice": {
+      "self": "gua",
+      "peer": "lu"
+    },
+    "address": {
+      "self": "gua",
+      "peer": "lu"
+    },
+    "emotional_range": [
+      "excited",
+      "angry",
+      "shouting",
+      "nervous"
+    ],
+    "pronunciation": {
+      "Key": "Kéy"
+    },
+    "provider": {
+      "local": {
+        "voice": "id+m3"
+      }
+    },
+    "reference_audio": null,
+    "identity_status": "demo"
+  },
+  "vanesa": {
+    "voice_id": "sr.vanesa.v1",
+    "aliases": [],
+    "language": "id-ID",
+    "gender": "f",
+    "accent": "Indonesia urban",
+    "pitch": 47,
+    "tempo": 164,
+    "intonation": "Sindiran ringan dengan intonasi mengejek",
+    "texture": "Muda dan santai",
+    "personality": "Sinis, sering menyanggah Saka",
+    "style": "Sindiran ringan dengan intonasi mengejek",
+    "word_choice": {},
+    "address": {},
+    "emotional_range": [
+      "neutral",
+      "sarcastic",
+      "annoyed"
+    ],
+    "pronunciation": {
+      "Key": "Kéy"
+    },
+    "provider": {
+      "local": {
+        "voice": "id+f2"
+      }
+    },
+    "reference_audio": null,
+    "identity_status": "demo"
+  },
+  "vi": {
+    "voice_id": "sr.vi.v1",
+    "aliases": [
+      "vivy"
+    ],
+    "language": "id-ID",
+    "gender": "f",
+    "accent": "Indonesia baku",
+    "pitch": 41,
+    "tempo": 144,
+    "intonation": "Dialog pendek, intonasi minimal",
+    "texture": "Datar dan stabil",
+    "personality": "Tenang, komentar lucu tanpa ekspresi berlebihan",
+    "style": "Dialog pendek, intonasi minimal",
+    "word_choice": {},
+    "address": {},
+    "emotional_range": [
+      "neutral",
+      "sarcastic"
+    ],
+    "pronunciation": {
+      "Key": "Kéy"
+    },
+    "provider": {
+      "local": {
+        "voice": "id+f1"
+      }
+    },
+    "reference_audio": null,
+    "identity_status": "demo"
+  },
+  "nuy": {
+    "voice_id": "sr.nuy.v1",
+    "aliases": [],
+    "language": "id-ID",
+    "gender": "f",
+    "accent": "Medan sangat tipis",
+    "pitch": 54,
+    "tempo": 151,
+    "intonation": "Pakai aku, kau untuk teman akrab, Bang atau Kak untuk yang lebih tua",
+    "texture": "Remaja, natural, sedikit belibet",
+    "personality": "Ramah dan akrab",
+    "style": "Pakai aku, kau untuk teman akrab, Bang atau Kak untuk yang lebih tua",
+    "word_choice": {
+      "self": "aku",
+      "peer": "kau",
+      "older_m": "Bang",
+      "older_f": "Kak"
+    },
+    "address": {
+      "self": "aku",
+      "peer": "kau",
+      "older_m": "Bang",
+      "older_f": "Kak"
+    },
+    "emotional_range": [
+      "neutral",
+      "nervous",
+      "happy",
+      "surprised"
+    ],
+    "pronunciation": {
+      "Key": "Kéy"
+    },
+    "provider": {
+      "local": {
+        "voice": "id+f3"
+      }
+    },
+    "reference_audio": null,
+    "identity_status": "demo"
+  },
+  "mak": {
+    "voice_id": "sr.mak.v1",
+    "aliases": [
+      "matcha"
+    ],
+    "language": "id-ID",
+    "gender": "f",
+    "accent": "Jakarta dominan, Jawa sangat tipis",
+    "pitch": 48,
+    "tempo": 198,
+    "intonation": "Omelan panjang, cepat, pengulangan, sindiran dan melebar ke topik lain",
+    "texture": "Feminin muda usia 20-an",
+    "personality": "Cerewet, galak, tegas dan peduli",
+    "style": "Omelan panjang, cepat, pengulangan, sindiran dan melebar ke topik lain",
+    "word_choice": {
+      "self": "gua",
+      "peer": "lo"
+    },
+    "address": {
+      "self": "gua",
+      "peer": "lo"
+    },
+    "emotional_range": [
+      "annoyed",
+      "angry",
+      "sarcastic",
+      "happy"
+    ],
+    "pronunciation": {
+      "Key": "Kéy"
+    },
+    "provider": {
+      "local": {
+        "voice": "id+f4"
+      }
+    },
+    "reference_audio": null,
+    "identity_status": "demo"
+  },
+  "key": {
+    "voice_id": "sr.key.v1",
+    "aliases": [],
+    "language": "id-ID",
+    "gender": "f",
+    "accent": "Indonesia urban",
+    "pitch": 63,
+    "tempo": 168,
+    "intonation": "Selalu menyebut diri Key. Sapa laki-laki Bang + nama, perempuan Kak + nama",
+    "texture": "Remaja, lembut, imut dan manja",
+    "personality": "Cerewet dan manis",
+    "style": "Selalu menyebut diri Key. Sapa laki-laki Bang + nama, perempuan Kak + nama",
+    "word_choice": {
+      "self": "Key",
+      "m": "Bang {name}",
+      "f": "Kak {name}"
+    },
+    "address": {
+      "self": "Key",
+      "m": "Bang {name}",
+      "f": "Kak {name}"
+    },
+    "emotional_range": [
+      "happy",
+      "excited",
+      "whispering",
+      "afraid"
+    ],
+    "pronunciation": {
+      "Key": "Kéy"
+    },
+    "provider": {
+      "local": {
+        "voice": "id+f5"
+      }
+    },
+    "reference_audio": null,
+    "identity_status": "demo"
+  },
+  "zen-dian": {
+    "voice_id": "sr.zen-dian.v1",
+    "aliases": [
+      "zen dian"
+    ],
+    "language": "id-ID",
+    "gender": "m",
+    "accent": "Indonesia",
+    "pitch": 53,
+    "tempo": 193,
+    "intonation": "Bawel, cepat, intonasi mengalir naik turun",
+    "texture": "Muda, ringan dan sedikit airy",
+    "personality": "Ramah, santai dan antusias",
+    "style": "Bawel, cepat, intonasi mengalir naik turun",
+    "word_choice": {},
+    "address": {},
+    "emotional_range": [
+      "neutral",
+      "happy",
+      "excited"
+    ],
+    "pronunciation": {
+      "Key": "Kéy"
+    },
+    "provider": {
+      "local": {
+        "voice": "id+m1"
+      }
+    },
+    "reference_audio": null,
+    "identity_status": "demo"
+  }
+}

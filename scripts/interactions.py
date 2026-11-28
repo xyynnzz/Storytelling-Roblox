@@ -59,6 +59,7 @@ class InteractionDirector:
         self.seated = {}
         self.pending = []
         self.contacts = []
+        self.foley = []
         self.dialogues = []
         for i, raw in enumerate(spec.get("tokoh", [])):
             actor = deepcopy(raw)
@@ -246,6 +247,7 @@ class InteractionDirector:
                 raise ValueError(f"{actor} belum duduk")
             seat = self.seated.pop(actor)
             self.cue(actor, t, pose="berdiri", baur=.55)
+            self.foley.append((t + .32, "stand", actor))
             self.busy[actor] = t + .55
             if "ke" in cue:
                 return self.move(actor, t+.55, self.point(cue["ke"]), "jalan", cue, ignore=(seat,))
@@ -267,6 +269,7 @@ class InteractionDirector:
         goal = tuple(cue.get("posisi", (x, y)))
         end = self.move(actor, t, goal, "jalan", cue, (seat,))
         self.cue(actor, end, pose=cue.get("pose", "duduk_santai"), hadap=cue.get("hadap", facing), baur=.55)
+        self.foley.append((end + .55, "sit", actor))
         self.seated[actor] = seat
         self.busy[actor] = end + .55
         return end + .55
@@ -335,6 +338,7 @@ class InteractionDirector:
             self.contact_arm(actor, end, hand, grip, face, low)
             new = Placement(actor if action == "ambil" else None, hand, target, self.world)
         contact = end + .42
+        self.foley.append((contact, {"ambil":"pickup", "taruh":"putdown", "serahkan":"handoff"}[action], actor))
         item.change(contact, new)
         self.busy[actor] = end + .97
         return end + .97

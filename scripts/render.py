@@ -38,6 +38,8 @@ def _chunk(args):
         p.stdin.write(F.frame(f).convert("RGB").tobytes())
     p.stdin.close()
     p.wait()
+    if p.returncode:
+        raise RuntimeError(f"FFmpeg chunk {a}-{b} failed: {p.returncode}")
     os.replace(tmp, path)
     return path, b - a
 
@@ -62,6 +64,7 @@ def main():
     ap.add_argument("proyek")
     ap.add_argument("--stills")
     ap.add_argument("--camera-timeline",action="store_true",help="ekspor timeline kamera dan selesai")
+    ap.add_argument("--scene", type=int, help="Render hanya satu adegan, nomor mulai dari 1")
     ap.add_argument("--strip", type=int)
     ap.add_argument("--draft", action="store_true")
     ap.add_argument("--jobs", type=int, default=max(1, min(8, os.cpu_count() or 2)))
@@ -115,13 +118,29 @@ def main():
               open(os.path.join(out, "timeline.json"), "w"), indent=1)
     json.dump([[round(t, 3), k, g] for t, k, g in F.events()], open(os.path.join(out, "events.json"), "w"))
     wd = os.path.join(out, "work")
+    if F.audio_v12 is not None:
+        from voice_v12 import object_hash
+        # Mixing settings can change without invalidating visual chunks.
+        project = dict(F.proj)
+        project["audio_v12"] = {"subtitle": project.get("audio_v12", {}).get("subtitle", {})}
+        clip_keys = ("start", "end", "scene", "speaker", "text", "alignment", "important")
+        clips = [{key: clip[key] for key in clip_keys} for clip in F.audio_v12["clips"]]
+        signature = object_hash([12, F.ss, project, clips])[:16]
+        wd = os.path.join(wd, signature)
+    first, last = 0, F.N
+    if a.scene is not None:
+        if not 1 <= a.scene <= len(F.scenes):
+            ap.error("--scene di luar daftar adegan")
+        scene = F.scenes[a.scene - 1]
+        first, last = math.ceil(scene.start * F.fps), math.ceil(scene.end * F.fps)
+        wd = os.path.join(wd, f"scene_{a.scene:02d}")
     if a.ulang and os.path.isdir(wd):
         import shutil
         shutil.rmtree(wd)
     os.makedirs(wd, exist_ok=True)
     jobs = []
-    for i in range(0, F.N, CHUNK):
-        jobs.append((i, min(F.N, i + CHUNK), os.path.join(wd, f"c{i // CHUNK:04d}.mp4")))
+    for i in range(first, last, CHUNK):
+        jobs.append((i, min(last, i + CHUNK), os.path.join(wd, f"c{i // CHUNK:04d}.mp4")))
     todo = [j for j in jobs if not os.path.exists(j[2])]
     budget = a.anggaran or (150 if os.path.isdir("/mnt/user-data/outputs") else 0)
     print(f"render {F.N} frame ({F.total:.1f} dtk) {F.W}x{F.H}@{F.fps} | sisa {len(todo)}/{len(jobs)} potongan | {a.jobs} proses", flush=True)
@@ -151,7 +170,7 @@ def main():
             pool.close()
     lst = os.path.join(wd, "list.txt")
     open(lst, "w").write("".join(f"file '{j[2]}'\n" for j in jobs))
-    dst = os.path.join(out, "video_bisu.mp4")
+    dst = os.path.join(out, "video_bisu.mp4" if a.scene is None else f"scene_{a.scene:02d}.mp4")
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", dst], check=True)
     print(f"VIDEO_BISU {dst}  ({time.time() - t0:.0f} dtk)")
 

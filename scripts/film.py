@@ -7,6 +7,9 @@ from PIL import Image, ImageDraw, ImageChops
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from stik import *
 import timing
+from pathlib import Path
+from audio_timeline import apply_voices, mouth, project_input, samples, validate
+from voice_v12 import object_hash
 from adegan import Adegan, ScreenCanvas, motion_blur
 from camera_transitions import KINDS, transition
 from cinematic import scene_continuity, transition_spec
@@ -32,6 +35,19 @@ class Film:
         sp = self.proj["adegan"]
         self.ts, self.total = timing.jadwal(sp, self.vo)
         wf = os.path.join(projdir, "input", "words.json")
+        self.audio_v12 = None
+        self.audio_cast = {}
+        if self.proj.get("audio_mode") == "v12":
+            path = Path(projdir) / "out/audio_master_timeline.json"
+            if not path.is_file():
+                raise ValueError("Jalankan scripts/audio.py <proyek> --prepare sebelum render V12")
+            self.audio_v12 = json.loads(path.read_text())
+            validate(self.audio_v12, self.ts)
+            if self.audio_v12["input_hash"] != object_hash(project_input(self.proj)) or self.audio_v12["duration"] != samples(self.total):
+                raise ValueError("Input V12 berubah. Jalankan audio.py --prepare lagi")
+            apply_voices(self.ts, sp, self.proj.get("kamera"), self.audio_v12)
+            for clip in self.audio_v12["clips"]:
+                self.audio_cast.setdefault((clip["scene"], clip["speaker"]), []).append(clip)
         self.words = timing.kata_waktu(sp, self.ts, self.vo, wf)
         self.lv = timing.levels(self.vo, self.fps, self.total) if self.vo else None
         self.scenes = []
@@ -60,6 +76,9 @@ class Film:
     # ---------------------------------------------------------------- kata & mulut
     def words_rel(self, idx):
         return self.words[idx] if idx < len(self.words) else []
+
+    def actor_mouth(self, idx, actor, local):
+        return mouth(self.audio_cast.get((idx, actor), ()), samples(self.ts[idx][0]) + samples(local))
 
     def level(self, t):
         if self.lv is None:                  # draf bisu: mulut bergerak palsu
@@ -93,6 +112,9 @@ class Film:
     def caption(self, img, t):
         if not self.proj.get("subtitle", True):
             return img
+        if self.audio_v12 is not None:
+            from subtitles_v12 import draw_caption
+            return draw_caption(self, img, t)
         pg = None
         for a, b, p in self.pages:
             if a - 0.05 <= t < b:

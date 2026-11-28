@@ -150,6 +150,9 @@ def draw_profile(c, p, st):
         opening = sum((eks(name).get("open", .55) if eks(name)["mouth"] in
                        ("open", "grin", "o", "yawn", "wave_o") and name != "senang" else 0) * amount
                       for name, amount in st["face"].items())
+        if st.get("viseme"):
+            opening = 0
+            curve = 0
         if max(talk, opening) > .1:
             ell(59, -333, 6, 2 + 9 * max(talk, opening), MERAH_TUA)
         else:

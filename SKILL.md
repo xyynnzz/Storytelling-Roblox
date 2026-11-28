@@ -204,3 +204,9 @@ Properti baru: kucing, anjing, kelinci, ayam, sapi, kambing, domba, rusa, burung
 
 ## V9.8 — AI Dynamic Asset Creator (wajib)
 Sebelum menulis proyek.json, audit kebutuhan benda dari seluruh naskah. Gunakan stok bila cocok; bila belum ada, buat aset vektor deklaratif `custom_...` sesuai `references/dynamic-assets.md`. Sertakan `aset` pada setiap entri `benda` atau `bawa`. Pertahankan identitas aset antaradegan, validasi dan periksa render draf sebelum produksi. Jangan menghapus benda penting hanya karena stok kosong. Pembuatan desain dilakukan oleh AI penyusun naskah, bukan oleh renderer secara otomatis.
+
+## Advanced Audio Director PRO V12
+
+Untuk naskah bersuara, baca `references/audio-v12.md` dan profil di `assets/audio/voices.json`. Turunkan beat dan giliran bicara dari naskah. Tentukan relasi, emosi, intensitas, penekanan, jeda dan interupsi per klip sambil menjaga kata-kata pengguna. Pisahkan teks layar dari override pelafalan yang masuk sintesis. Pertahankan identitas suara dalam semua adegan. Kalau identitas final belum tersedia, beri label demo.
+
+Bangun `dialogue[]` dan arahkan ambience, foley, fokus kamera serta musik berdasarkan blocking tiap adegan. Tautkan foley ke kontak kaki dan kejadian benda. Jalankan `audio.py --prepare` terlebih dahulu, lalu tinjau batas klip dan overlap. Kontrol kualitas lip-sync dan subtitle mengikuti kualitas alignment yang benar-benar tersedia. Render dan mix setelah timing disetujui untuk produksi. Periksa kedua rasio dan ukur WAV serta AAC. Dokumentasikan pemeriksaan otomatis dan manual secara terpisah. Gunakan renderer legacy untuk proyek lama yang belum memiliki deklarasi V12.

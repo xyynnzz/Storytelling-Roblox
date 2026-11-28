@@ -198,9 +198,18 @@ def probe(path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("proyek"); ap.add_argument("--musik"); ap.add_argument("--vol-musik", type=float); ap.add_argument("--tanpa-sfx", action="store_true")
+    ap.add_argument("--prepare", action="store_true", help="Siapkan dialog V12 sebelum render")
+    ap.add_argument("--allow-cloud", action="store_true", help="Izin eksplisit untuk provider jaringan")
+    ap.add_argument("--jobs", type=int, default=1, help="Pekerja sintesis V12")
     a = ap.parse_args()
     pd = os.path.abspath(a.proyek); out = os.path.join(pd, "out")
     proj = json.load(open(os.path.join(pd, "proyek.json"), encoding="utf-8"))
+    if proj.get("audio_mode") == "v12":
+        from mix_v12 import run
+        run(pd, proj, a)
+        return
+    if a.prepare:
+        ap.error("--prepare memerlukan audio_mode v12")
     tl = json.load(open(os.path.join(out, "timeline.json")))
     total, vo = tl["durasi"], tl["vo"]
     mus = a.musik or proj.get("musik", "auto")

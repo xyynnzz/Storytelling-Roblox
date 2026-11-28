@@ -329,6 +329,9 @@ class Aktor:
         if not self.visible(t):
             return None
         st = self.state(t, level)
+        if getattr(self.sc.film, "audio_v12", None) is not None:
+            shape, opening = self.sc.film.actor_mouth(self.sc.idx, self.id, t)
+            st.update(viseme=shape, talk=opening)
         hands = self.draw_rig(c, t, st) if self.views else self.tk.draw(c, st)
         if grips is not None:
             grips[self.id] = hands
@@ -459,6 +462,16 @@ class Adegan:
         if self.director:
             self.director.validate(self.by_id)
         self.balon = spec.get("balon", []) + (self.director.dialogues if self.director else [])
+        if getattr(film, "audio_v12", None) is not None:
+            self.balon = []
+            if film.proj.get("audio_v12", {}).get("subtitle", {}).get("bubble"):
+                from audio_timeline import RATE, samples
+                origin = samples(self.start)
+                self.balon = [
+                    {"t": (clip["start"] - origin) / RATE, "sampai": (clip["end"] - origin) / RATE,
+                     "oleh": clip["speaker"], "teks": clip["text"]}
+                    for clip in film.audio_v12["clips"] if clip["scene"] == idx and clip["bus"] == "dialogue"
+                ]
         self.teks = spec.get("teks", [])
         self.efek = spec.get("efek", [])
         self.media = self._muat_media(spec.get("media", []))
@@ -1196,6 +1209,14 @@ class Adegan:
         return img
 
     # ------------------------------------------------------------ audio events
+    def foot_contacts(self):
+        for actor in self.actors:
+            for move in actor.moves:
+                if actor.animation and move["gaya"] in ("jalan", "lari"):
+                    scale = actor.s * actor.tk.p["skala"] * actor.disc(move["t0"]).get("skala", 1)
+                    for contact in contact_times(move, scale):
+                        yield self.start + contact, actor.id
+
     def events(self):
         ev = []
         for a in self.actors:
