@@ -30,7 +30,25 @@ Checkpoint `9299870b884709a0ebb6711b1eeabd8d3693a69a` adalah dasar `main` saat p
 - Showcase 70 detik, 23 shot, 2.100 frame 1080p30, H.264 dan AAC lolos dekode penuh. Contact sheet dan frame edit diperiksa visual. Musik dan efek suara bawaan dipakai bersama balon dialog.
 - Benchmark draf tiga pekerja mengukur V10.1 101.17 detik dan 1218.3 MiB, lalu V11 166.50 detik dan 1230.9 MiB. RSS adalah agregat puncak sampel proses renderer, pekerja, dan encoder.
 - Batasan meliputi estimasi siluet, depth dan sudut perspektif simulasi 2D, serta deteksi pembicara dari cue. Rencana V12 adalah menyatukan timestamp dialog dan narasi dengan track pembicara serta mixer audio per adegan.
-- Draft PR menunggu persetujuan showcase sebelum merge.
+- PR #3 merged into main at `abf5139d2be8ed8c6ce317eddda2e1a2a137d2a9`. The `checkpoint/v11-before-v12` branch points to this commit.
+
+## V12 Advanced Audio Director PRO
+
+- Work on `dev/v12-audio-director`. V12 uses `audio_mode: v12`, project audio settings, and a 48 kHz integer sample clock. Read the relevant Smart Context Router rows before working on V12.
+- The seven main characters have provisional local TTS identities. Zen Dian is audio-only. The V12 showcase demonstrates voiced dialogues, energy fallback and V11 camera integration.
+- External alignment can drive phonemes, manual visemes and word subtitles. Paid provider endpoints were not exercised. Report visual inspection and listening checks separately.
+
+### Kebijakan VO resmi
+
+- Seluruh rekaman karakter resmi diproduksi pengguna. V12 memakai `official` secara bawaan, mengekspor Dialogue Production Sheet CSV/JSON, dan melaporkan `awaiting_voiceover` sampai take lengkap.
+- Pencocokan memakai Scene ID, Character ID, dan Dialogue ID. Durasi aktual memperbarui jadwal dialog, lip-sync, subtitle, ekspresi, kamera dan cue animasi terjangkar. Pertahankan durasi rekaman, pitch, tempo, dan karakteristik sumber. Pemrosesan tambahan memerlukan persetujuan pengguna.
+- TTS eSpeak lokal hanya untuk `voiceover_mode: preview`. Showcase 100 detik yang ada merupakan preview sementara. Draft PR #4 menunggu persetujuan pengguna sebelum merge.
+
+### Kebijakan permanen audio pendukung
+
+- Satu-satunya audio yang diminta kepada pengguna adalah take VO dialog karakter. Serahkan Dialogue Production Sheet sebagai handoff rekaman. Director menyiapkan soundtrack, SFX sinematik dan komedi, foley dan langkah, ambience, efek cuaca, audio spasial, transisi, ducking, mixing, dan mastering.
+- Buat atau pilih aset sesuai naskah, genre, lokasi, emosi, dan kejadian. Catat sumber dan lisensi aset eksternal. Jika aset belum tersedia, gunakan audio prosedural atau generator yang tersedia dan diizinkan. Susun soundtrack per film dengan variasi yang sesuai cerita.
+- Mixer V12 memakai variasi aransemen deterministik dari cerita, mengikuti cuaca pada adegan, dan mencatat fallback prosedural untuk berkas cue yang hilang atau tanpa lisensi. Jalur VO resmi, preview, dan legacy tetap tersedia.
 
 ## Roadmap
 

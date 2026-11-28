@@ -7,6 +7,10 @@ from PIL import Image, ImageDraw, ImageChops
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from stik import *
 import timing
+from pathlib import Path
+from audio_timeline import RATE, apply_voices, mouth, project_input, resolve_scene, samples, validate
+from voiceover import expression, mode_for
+from voice_v12 import object_hash
 from adegan import Adegan, ScreenCanvas, motion_blur
 from camera_transitions import KINDS, transition
 from cinematic import scene_continuity, transition_spec
@@ -32,6 +36,38 @@ class Film:
         sp = self.proj["adegan"]
         self.ts, self.total = timing.jadwal(sp, self.vo)
         wf = os.path.join(projdir, "input", "words.json")
+        self.audio_v12 = None
+        self.audio_cast = {}
+        if self.proj.get("audio_mode") == "v12":
+            mode = mode_for(self.proj)
+            out = Path(projdir) / "out"
+            path = out / "audio_master_timeline.json"
+            status_path = out / "voiceover_status.json"
+            expected = "voiceover_ready" if mode == "official" else "preview"
+            status = json.loads(status_path.read_text()) if status_path.is_file() else {}
+            if mode == "official" and status.get("status") != expected:
+                raise ValueError("awaiting_voiceover: lengkapi take dan jalankan audio.py --prepare")
+            if not path.is_file():
+                raise ValueError("Jalankan scripts/audio.py <proyek> --prepare sebelum render V12")
+            self.audio_v12 = json.loads(path.read_text())
+            if (status.get("status") != expected or self.audio_v12.get("status") != expected
+                    or self.audio_v12.get("voiceover_mode") != mode
+                    or self.audio_v12["input_hash"] != object_hash(project_input(self.proj))):
+                raise ValueError("Input V12 berubah. Jalankan audio.py --prepare lagi")
+            timeline = self.audio_v12
+            if mode == "official":
+                if self.vo or any(c["provider"] != "recorded" for c in timeline["clips"]):
+                    raise ValueError("Impor VO resmi sebagai klip dialogue atau narration")
+                if any(not (Path(projdir) / c["source_file"]).is_file() for c in timeline["clips"]):
+                    raise ValueError("awaiting_voiceover: take resmi hilang. Jalankan audio.py --prepare.")
+            self.ts = [(a / RATE, b / RATE) for a,b in timeline["scene_windows"]]
+            self.total = timeline["duration"] / RATE
+            validate(timeline, self.ts)
+            sp = [resolve_scene(spec, [c for c in timeline["clips"] if c["scene"] == idx], samples(self.ts[idx][0]))
+                  for idx, spec in enumerate(sp)]
+            apply_voices(self.ts, sp, self.proj.get("kamera"), timeline)
+            for clip in self.audio_v12["clips"]:
+                self.audio_cast.setdefault((clip["scene"], clip["speaker"]), []).append(clip)
         self.words = timing.kata_waktu(sp, self.ts, self.vo, wf)
         self.lv = timing.levels(self.vo, self.fps, self.total) if self.vo else None
         self.scenes = []
@@ -60,6 +96,26 @@ class Film:
     # ---------------------------------------------------------------- kata & mulut
     def words_rel(self, idx):
         return self.words[idx] if idx < len(self.words) else []
+
+    def actor_mouth(self, idx, actor, local):
+        return mouth(self.audio_cast.get((idx, actor), ()), samples(self.ts[idx][0]) + samples(local))
+
+    def actor_expression(self, idx, actor, local):
+        if self.audio_v12["voiceover_mode"] != "official":
+            return None
+        at = samples(self.ts[idx][0]) + samples(local)
+        for clip in reversed(self.audio_cast.get((idx, actor), ())):
+            if clip["start"] <= at < clip["end"]:
+                return expression(clip)
+        return None
+
+    def visual_signature(self, ss=None):
+        project = dict(self.proj)
+        project["audio_v12"] = {"subtitle":project.get("audio_v12", {}).get("subtitle", {})}
+        keys = ("start", "end", "scene", "speaker", "text", "alignment", "important", "direction", "bus")
+        clips = [{key:clip[key] for key in keys} for clip in self.audio_v12["clips"]]
+        return object_hash([12, self.ss if ss is None else ss, self.W, self.H, project, self.audio_v12["voiceover_mode"],
+                            self.audio_v12["scene_windows"], clips])
 
     def level(self, t):
         if self.lv is None:                  # draf bisu: mulut bergerak palsu
@@ -93,6 +149,9 @@ class Film:
     def caption(self, img, t):
         if not self.proj.get("subtitle", True):
             return img
+        if self.audio_v12 is not None:
+            from subtitles_v12 import draw_caption
+            return draw_caption(self, img, t)
         pg = None
         for a, b, p in self.pages:
             if a - 0.05 <= t < b:

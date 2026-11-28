@@ -122,7 +122,7 @@ class CinematicCamera:
         self.atmosphere = numeric(config.get("atmosphere",0.),0,.35,"atmosphere") if self.effects else 0.
         self.depth = numeric(config.get("intensity",1),0,2,"intensitas depth") if self.effects else 0.
         self.neg_space = numeric(config.get("negative_space",.09),0,.20,"negative_space")
-        self.dialogue = self.speaker_windows(config.get("dialogue",[]))
+        self.dialogue = self.speaker_windows(config.get("dialogue", []), config.get("audio_dialogue_authoritative", False))
         rows = config.get("shots")
         self.shots = self.compile(rows if rows is not None else self.automatic())
         self.starts = [s.start for s in self.shots]
@@ -138,10 +138,10 @@ class CinematicCamera:
             raise ValueError("timestamp perlu t atau kata")
         return numeric(self.scene.when(value),0,self.scene.dur,"waktu kamera")
 
-    def speaker_windows(self, declared):
+    def speaker_windows(self, declared, authoritative=False):
         sc = self.scene
         rows = []
-        for cue in [*sc.s.get("interaksi",[]), *declared]:
+        for cue in declared if authoritative else [*sc.s.get("interaksi", []), *declared]:
             if cue.get("aksi") != "bicara" and "speaker" not in cue:
                 continue
             who = cue.get("speaker",cue.get("tokoh"))
@@ -155,6 +155,8 @@ class CinematicCamera:
                 continue
             rows.append((max(0.,a),min(sc.dur,b),who,cue.get("emotion",cue.get("ekspresi","")),
                          bool(cue.get("important",cue.get("penting",False)))))
+        if authoritative:
+            return sorted(rows)
         explicit = {row[2] for row in rows}
         for b in sc.balon:
             who = b.get("oleh")

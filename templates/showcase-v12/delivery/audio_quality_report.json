@@ -1,0 +1,96 @@
+{
+  "stem_peak_corrections": {
+    "dialogue": 0.825586464811549
+  },
+  "sample_rate": 48000,
+  "channels": 2,
+  "target_lufs": -14.0,
+  "target_true_peak_dbtp": -1.0,
+  "raw_sample_peak": 1.1791348457336426,
+  "master_wav": {
+    "integrated_lufs": -14.74,
+    "true_peak_dbtp": -1.29,
+    "lra_lu": 5.6,
+    "clipping_detected": false
+  },
+  "aac": {
+    "integrated_lufs": -14.76,
+    "true_peak_dbtp": -1.02,
+    "lra_lu": 5.7,
+    "clipping_detected": false
+  },
+  "speech_source_rms": {
+    "saka": [
+      0.07659570872783661,
+      0.06620261818170547,
+      0.08818873018026352
+    ],
+    "vanesa": [
+      0.07833951711654663,
+      0.08430010080337524
+    ],
+    "vi": [
+      0.07177575677633286,
+      0.08223600685596466
+    ],
+    "dreams": [
+      0.054910171777009964,
+      0.05511503294110298
+    ],
+    "key": [
+      0.07386527210474014,
+      0.07988777756690979,
+      0.08082590997219086,
+      0.08096975088119507,
+      0.059764496982097626,
+      0.06782746315002441,
+      0.08591762185096741
+    ],
+    "nuy": [
+      0.07015586644411087,
+      0.07738032937049866
+    ],
+    "mak": [
+      0.08008929342031479,
+      0.05562189593911171,
+      0.07290946692228317
+    ]
+  },
+  "warnings": [
+    "dialogue_overlap:walk-3"
+  ],
+  "audio_showcase": {
+    "provider": "eSpeak NG 1.52.0",
+    "voice_status": "demo",
+    "speakers": 7,
+    "clips": 21,
+    "alignment_method_count": {
+      "energy": 21
+    },
+    "energy_step_ms": 20,
+    "camera_export_max_error_samples": 2,
+    "subtitle_clip_boundary_error_samples": 0,
+    "footstep_cues": 40,
+    "mountain_landing_cues": 1,
+    "pronunciation_key_espeak": "k'Ej"
+  },
+  "automatic_checks": {
+    "v12_unit": 8,
+    "v10_tests": 9,
+    "v10_1_tests": 10,
+    "v11_tests": 13,
+    "motion_pairs": 306,
+    "sideview_renders": 162,
+    "v9_8_identical_frames": 27,
+    "v9_8_identical_audio_cue_lists": 2,
+    "full_video_and_audio_decode": true,
+    "portrait_sample_decode": true,
+    "timeline_json_schema": true,
+    "master_asset_checksums": true
+  },
+  "manual_checks": {
+    "contact_sheet_16_9": "inspected",
+    "portrait_frame": "inspected",
+    "listening": "not performed"
+  }
+}

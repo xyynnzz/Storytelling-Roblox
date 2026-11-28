@@ -1128,6 +1128,7 @@ class Tokoh:
     def _mouth(self, c, st, ex, HH, s, ow, fs, fx0, fy0):
         kind = ex.get("mouth", "open")
         talk = st.get("talk")
+        viseme = st.get("viseme")
         op = ex.get("open", 0.6)
         if talk is not None:
             if kind in ("o", "yawn"):
@@ -1145,7 +1146,12 @@ class Tokoh:
             if d > 14 and not self._rb():
                 c.poly(HH(_ellpts(mx, my + d * .62, w * .5, d * .32, 14)), LIDAH)
             return
-        if kind == "open":
+        if viseme == "closed":
+            c.line(HH([(mx - 16 * k, my), (mx, my + 2), (mx + 16 * k, my)]), OUT, max(1, 2.8 * s))
+        elif viseme:
+            width = {"round": 13, "wide": 27, "open": 23}[viseme]
+            D(width * k, lerp(3, 30 if viseme != "wide" else 18, talk))
+        elif kind == "open":
             D(23 * k, lerp(5, 30, op))
         elif kind == "grin":
             D(31, lerp(14, 38, op))

@@ -64,8 +64,8 @@ def put(out, s, t):
     out[a:a + len(s)] += s[:max(0, len(out) - a)]
 
 
-def mood_audio(name, dur, seed=1):
-    M = MOODS.get(name, MOODS["ceria"])
+def mood_audio(name, dur, seed=1, arrangement=None):
+    M = arrangement if arrangement is not None else MOODS.get(name, MOODS["ceria"])
     rng = np.random.default_rng(seed)
     out = np.zeros(int((dur + 1.5) * SR), np.float32)
     beat = 60 / M["bpm"]
@@ -198,9 +198,18 @@ def probe(path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("proyek"); ap.add_argument("--musik"); ap.add_argument("--vol-musik", type=float); ap.add_argument("--tanpa-sfx", action="store_true")
+    ap.add_argument("--prepare", action="store_true", help="Siapkan dialog V12 sebelum render")
+    ap.add_argument("--production-sheet", action="store_true", help="Ekspor lembar rekaman tanpa menyiapkan audio")
+    ap.add_argument("--jobs", type=int, default=1, help="Pekerja sintesis V12")
     a = ap.parse_args()
     pd = os.path.abspath(a.proyek); out = os.path.join(pd, "out")
     proj = json.load(open(os.path.join(pd, "proyek.json"), encoding="utf-8"))
+    if proj.get("audio_mode") == "v12":
+        from mix_v12 import run
+        run(pd, proj, a)
+        return
+    if a.prepare or a.production_sheet:
+        ap.error("--prepare dan --production-sheet memerlukan audio_mode v12")
     tl = json.load(open(os.path.join(out, "timeline.json")))
     total, vo = tl["durasi"], tl["vo"]
     mus = a.musik or proj.get("musik", "auto")

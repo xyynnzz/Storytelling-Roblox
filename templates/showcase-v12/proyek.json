@@ -1,0 +1,512 @@
+{
+  "judul": "Storytelling Roblox V12",
+  "ukuran": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "kamera": "v11",
+  "interaksi": "v10.1",
+  "vo": null,
+  "musik": "auto",
+  "vol_musik": 0.13,
+  "subtitle": true,
+  "sfx": true,
+  "fade_masuk": 0.5,
+  "fade_keluar": 0.65,
+  "tokoh": {
+    "dreams": "dreams",
+    "saka": "saka",
+    "key": "key",
+    "vi": "vi",
+    "vanesa": "vanesa",
+    "nuy": "nuy",
+    "mak": "mak"
+  },
+  "adegan": [
+    {
+      "latar": "lobi",
+      "durasi": 19,
+      "waktu": "siang",
+      "narasi": "",
+      "tokoh": [
+        {
+          "id": "dreams",
+          "x": -480,
+          "hadap": "kanan",
+          "ekspresi": "senang",
+          "aksi": []
+        },
+        {
+          "id": "saka",
+          "x": -130,
+          "hadap": "kanan",
+          "ekspresi": "senang",
+          "aksi": []
+        },
+        {
+          "id": "vanesa",
+          "x": 230,
+          "hadap": "kiri",
+          "ekspresi": "senang",
+          "aksi": []
+        },
+        {
+          "id": "vi",
+          "x": 490,
+          "hadap": "kiri",
+          "ekspresi": "senang",
+          "aksi": []
+        }
+      ],
+      "interaksi": [],
+      "kamera": {
+        "mode": "v11",
+        "genre": "comedy"
+      },
+      "musik": "auto",
+      "transisi": {
+        "jenis": "potong"
+      },
+      "genre": "comedy",
+      "dialogue": [
+        {
+          "id": "lobby-1",
+          "speaker": "saka",
+          "start": 0.7,
+          "text": "Tenang, gua pro player. Level begini bisa gua tamatkan sambil merem!",
+          "emotion": "excited"
+        },
+        {
+          "id": "lobby-2",
+          "speaker": "vanesa",
+          "start": 5.0,
+          "text": "Pantes. Tadi lo nabrak pintu yang udah kebuka.",
+          "emotion": "sarcastic"
+        },
+        {
+          "id": "lobby-3",
+          "speaker": "vi",
+          "start": 9.2,
+          "text": "Pintunya kalah.",
+          "emotion": "neutral",
+          "important": true
+        },
+        {
+          "id": "lobby-4",
+          "speaker": "dreams",
+          "start": 11.1,
+          "text": "Itu pintu keluar. Kalau mau ke gunung, kita lewat portal biru di sebelah kiri.",
+          "emotion": "neutral"
+        },
+        {
+          "id": "lobby-5",
+          "speaker": "saka",
+          "start": 17.3,
+          "text": "Gua cuma cek angin.",
+          "emotion": "nervous"
+        }
+      ]
+    },
+    {
+      "latar": "cafe_game",
+      "durasi": 22,
+      "waktu": "sore",
+      "narasi": "",
+      "tokoh": [
+        {
+          "id": "key",
+          "x": -440,
+          "hadap": "kanan",
+          "ekspresi": "senang",
+          "aksi": [
+            {
+              "t": 0,
+              "gaya": "jalan",
+              "ke_x": 10,
+              "durasi": 8
+            }
+          ]
+        },
+        {
+          "id": "nuy",
+          "x": -150,
+          "hadap": "kanan",
+          "ekspresi": "senang",
+          "aksi": [
+            {
+              "t": 0,
+              "gaya": "jalan",
+              "ke_x": 290,
+              "durasi": 8
+            }
+          ]
+        },
+        {
+          "id": "mak",
+          "x": 620,
+          "hadap": "kiri",
+          "ekspresi": "senang",
+          "aksi": [
+            {
+              "t": 4,
+              "gaya": "jalan",
+              "ke_x": 445,
+              "durasi": 5
+            }
+          ]
+        }
+      ],
+      "interaksi": [],
+      "kamera": {
+        "mode": "v11",
+        "genre": "adventure"
+      },
+      "musik": "auto",
+      "transisi": {
+        "jenis": "potong"
+      },
+      "genre": "daily life",
+      "dialogue": [
+        {
+          "id": "walk-1",
+          "speaker": "key",
+          "start": 0.75,
+          "text": "Kak Nuy, Key bawa peta. Bang Dreams bilang jalurnya lewat gunung.",
+          "emotion": "happy"
+        },
+        {
+          "id": "walk-2",
+          "speaker": "nuy",
+          "start": 5.6,
+          "text": "Kéy, kau yakin? Aku, eh, tadi lihat portal lain.",
+          "emotion": "confused"
+        },
+        {
+          "id": "walk-3",
+          "speaker": "mak",
+          "start": 10.4,
+          "text": "Lo dengerin gua. Cek tali sepatu. Jangan lari di tangga, jangan lari! Kemarin ada yang jatuh, terus yang disalahin sepatunya. Lo udah makan?",
+          "emotion": "annoyed",
+          "important": true
+        },
+        {
+          "id": "walk-4",
+          "speaker": "key",
+          "start": 19.35,
+          "text": "Kak Mak, Key bawa roti juga.",
+          "emotion": "happy"
+        }
+      ],
+      "environment_audio": {
+        "preset": "cafe",
+        "surface": "wood"
+      }
+    },
+    {
+      "latar": "obby",
+      "durasi": 18,
+      "waktu": "siang",
+      "narasi": "",
+      "tokoh": [
+        {
+          "id": "key",
+          "x": -110,
+          "hadap": "kanan",
+          "aksi": [
+            {
+              "t": 10,
+              "ke_x": 1190,
+              "ke_y": -420,
+              "durasi": 0.85,
+              "gaya": "lompat"
+            },
+            {
+              "t": 11.0,
+              "pose": "sorak",
+              "ekspresi": "semangat"
+            }
+          ]
+        }
+      ],
+      "interaksi": [
+        {
+          "t": 0.65,
+          "tokoh": "key",
+          "aksi": "lari",
+          "ke": [
+            140,
+            0
+          ],
+          "durasi": 1.42,
+          "hadap": "kanan"
+        },
+        {
+          "t": 2.25,
+          "tokoh": "key",
+          "aksi": "naik",
+          "ke": "tangga_6",
+          "durasi": 7.65,
+          "hadap": "kanan",
+          "hadap_akhir": "depan"
+        }
+      ],
+      "kamera": {
+        "mode": "v11",
+        "genre": "adventure"
+      },
+      "musik": "auto",
+      "transisi": {
+        "jenis": "potong"
+      },
+      "genre": "adventure",
+      "dialogue": [
+        {
+          "id": "mountain-1",
+          "speaker": "key",
+          "start": 1.1,
+          "text": "Bang Dreams, Key mulai naik dari sini!",
+          "emotion": "excited"
+        },
+        {
+          "id": "mountain-2",
+          "speaker": "key",
+          "start": 12.0,
+          "text": "Key sampai! Tangga terakhir agak licin.",
+          "emotion": "excited"
+        }
+      ],
+      "environment_audio": {
+        "preset": "mountains",
+        "surface": "stone",
+        "weather": "wind"
+      },
+      "audio_cues": [
+        {
+          "bus": "foley",
+          "kind": "cloth",
+          "start": 6.5,
+          "end": 7.0,
+          "speaker": "key",
+          "gain": 0.28
+        }
+      ]
+    },
+    {
+      "latar": "hutan",
+      "durasi": 18,
+      "waktu": "malam",
+      "narasi": "",
+      "tokoh": [
+        {
+          "id": "mak",
+          "x": 80,
+          "hadap": "kanan",
+          "ekspresi": "senang",
+          "aksi": [
+            {
+              "t": 0.15,
+              "ke_x": 350,
+              "durasi": 3.7,
+              "gaya": "jalan"
+            }
+          ]
+        },
+        {
+          "id": "key",
+          "x": -210,
+          "hadap": "kanan",
+          "ekspresi": "senang",
+          "aksi": [
+            {
+              "t": 0.25,
+              "ke_x": 50,
+              "durasi": 3.9,
+              "gaya": "jalan"
+            }
+          ]
+        }
+      ],
+      "interaksi": [],
+      "kamera": {
+        "mode": "v11",
+        "genre": "horror"
+      },
+      "musik": "auto",
+      "transisi": {
+        "jenis": "potong"
+      },
+      "genre": "suspense",
+      "dialogue": [
+        {
+          "id": "forest-1",
+          "speaker": "key",
+          "start": 2.1,
+          "text": "Kak Mak, Key dengar sesuatu dari belakang pohon.",
+          "emotion": "whispering"
+        },
+        {
+          "id": "forest-2",
+          "speaker": "mak",
+          "start": 7.4,
+          "text": "Lo di sini dulu. Gua cek pelan pelan.",
+          "emotion": "whispering"
+        },
+        {
+          "id": "forest-3",
+          "speaker": "key",
+          "start": 12.0,
+          "text": "Kak Mak... kok bayangannya punya dua telinga?",
+          "emotion": "afraid",
+          "important": true
+        }
+      ],
+      "environment_audio": {
+        "preset": "forest",
+        "surface": "dirt"
+      },
+      "audio_cues": [
+        {
+          "bus": "sfx",
+          "kind": "cloth",
+          "start": 6.0,
+          "end": 6.6,
+          "speaker": "key",
+          "gain": 0.35,
+          "occlusion": 0.2,
+          "reverb": "outdoor"
+        }
+      ]
+    },
+    {
+      "latar": "kota",
+      "durasi": 23,
+      "waktu": "sore",
+      "narasi": "",
+      "tokoh": [
+        {
+          "id": "dreams",
+          "x": -645,
+          "hadap": "kanan",
+          "ekspresi": "senang",
+          "aksi": []
+        },
+        {
+          "id": "saka",
+          "x": -430,
+          "hadap": "kanan",
+          "ekspresi": "senang",
+          "aksi": []
+        },
+        {
+          "id": "vanesa",
+          "x": -215,
+          "hadap": "kanan",
+          "ekspresi": "senang",
+          "aksi": []
+        },
+        {
+          "id": "vi",
+          "x": 0,
+          "hadap": "kiri",
+          "ekspresi": "senang",
+          "aksi": []
+        },
+        {
+          "id": "nuy",
+          "x": 215,
+          "hadap": "kiri",
+          "ekspresi": "senang",
+          "aksi": []
+        },
+        {
+          "id": "mak",
+          "x": 430,
+          "hadap": "kiri",
+          "ekspresi": "senang",
+          "aksi": []
+        },
+        {
+          "id": "key",
+          "x": 645,
+          "hadap": "kiri",
+          "ekspresi": "senang",
+          "aksi": []
+        }
+      ],
+      "interaksi": [],
+      "kamera": {
+        "mode": "v11",
+        "genre": "comedy"
+      },
+      "musik": "auto",
+      "transisi": {
+        "jenis": "potong"
+      },
+      "genre": "comedy",
+      "dialogue": [
+        {
+          "id": "group-1",
+          "speaker": "dreams",
+          "start": 0.5,
+          "text": "Yang kita lihat tadi cuma kelinci lewat. Semua aman.",
+          "emotion": "neutral"
+        },
+        {
+          "id": "group-2",
+          "speaker": "saka",
+          "start": 5.0,
+          "text": "Kan gua udah bilang! Gua dari tadi tahu itu kelinci!",
+          "emotion": "shouting"
+        },
+        {
+          "id": "group-3",
+          "speaker": "vanesa",
+          "start": 6.9,
+          "text": "Lo tadi yang teriak duluan.",
+          "emotion": "sarcastic",
+          "overlap": true
+        },
+        {
+          "id": "group-4",
+          "speaker": "vi",
+          "start": 9.3,
+          "text": "Kelinci satu, Saka nol.",
+          "emotion": "neutral",
+          "important": true
+        },
+        {
+          "id": "group-5",
+          "speaker": "nuy",
+          "start": 12.1,
+          "text": "Aku tadi dengar kau juga ketawa, Vi.",
+          "emotion": "happy"
+        },
+        {
+          "id": "group-6",
+          "speaker": "mak",
+          "start": 15.45,
+          "text": "Udah, udah, lo semua balik bareng. Gua traktir minum.",
+          "emotion": "annoyed"
+        },
+        {
+          "id": "group-7",
+          "speaker": "key",
+          "start": 19.3,
+          "text": "Bang Saka, Kak Mak, Key pesen dua ya!",
+          "emotion": "happy"
+        }
+      ]
+    }
+  ],
+  "audio_mode": "v12",
+  "audio_v12": {
+    "voiceover_mode": "preview",
+    "provider": "local",
+    "subtitle": {
+      "position": "auto",
+      "size": 38
+    }
+  },
+  "animasi": "v10"
+}

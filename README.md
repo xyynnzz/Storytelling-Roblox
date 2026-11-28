@@ -31,3 +31,7 @@ Aktifkan `"kamera": "v11"` untuk menghasilkan timeline shot dari beat, genre, di
 python scripts/test_cinematic_v11.py
 python scripts/render.py <proyek> --camera-timeline
 ```
+
+### Advanced Audio Director PRO V12
+
+Mode opsional `audio_mode: v12` menyiapkan dialog bersuara dan menghubungkan timeline 48 kHz dengan mulut, kamera V11, subtitle, foley dan mixing multibus. Produksi resmi memakai take pengguna dan Dialogue Production Sheet. eSpeak NG tersedia pada mode preview sementara. Lihat [panduan V12](references/audio-v12.md) dan [showcase V12](templates/showcase-v12/README.md).

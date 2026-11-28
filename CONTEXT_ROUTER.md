@@ -14,6 +14,10 @@ Read only the task row, then relevant callers and tests; expand when dependencie
 | Legacy camera | scripts/adegan.py (_build_camera and cam_at), film.py, references/kamera.md |
 | Maps | scripts/dunia.py, living.py, lobby_world.py, mountain.py, dance_world.py, city_forest.py, crowd.py, wildlife.py |
 | Props | scripts/benda.py, props_v96.py, custom_assets.py, adegan.py; references/dynamic-assets.md |
+| V12 kebijakan VO resmi, lembar rekaman dan matching | scripts/voiceover.py, scripts/audio_timeline.py (prepare), scripts/film.py, references/audio-v12.md, SKILL.md (V12) |
+| V12 voice identity, providers and performance | assets/audio/voices.json, scripts/voice_v12.py, references/audio-v12.md |
+| V12 sample clock, lips and subtitles | scripts/audio_timeline.py, subtitles_v12.py, film.py (actor_mouth and caption), adegan.py (Aktor.draw), references/audio-master-timeline-v12.schema.json |
+| V12 sound design, mixing and delivery | scripts/mix_v12.py, audio.py, render.py, test_audio_v12.py, templates/showcase-v12/ |
 | Audio | scripts/audio.py, timing.py, film.py |
 | Render | scripts/render.py, film.py, media.py |
 | Script schema | references/format-adegan.md, templates/ |
