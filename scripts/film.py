@@ -33,9 +33,18 @@ class Film:
         self.words = timing.kata_waktu(sp, self.ts, self.vo, wf)
         self.lv = timing.levels(self.vo, self.fps, self.total) if self.vo else None
         self.scenes = []
+        self.interactive_items = {}
+        self.interactive_actors = {}
         for i, (sc, (a, b)) in enumerate(zip(sp, self.ts)):
             cls = Komik if sc.get("tipe") == "komik" else Adegan
-            self.scenes.append(cls(dict(sc), self.W, self.H, a, b, self.fps, self, i))
+            scene = cls(dict(sc), self.W, self.H, a, b, self.fps, self, i)
+            self.scenes.append(scene)
+            if cls is Adegan and scene.director:
+                self.interactive_items = scene.director.persistent
+                for actor in scene.actors:
+                    if actor.visible(scene.dur):
+                        st = actor.state(scene.dur)
+                        self.interactive_actors[actor.id] = scene.world_name, st["x"], st["y"], st["hadap"]
         self.N = int(math.ceil(self.total * self.fps))
         self.pages = self._pages()
         self.warnings = [w for s in self.scenes for w in s.warn]
