@@ -8,7 +8,7 @@ import subprocess
 import numpy as np
 
 import audio as legacy
-from audio_timeline import RATE, checksum, ffmpeg, prepare, samples, wav_mono, write_json
+from audio_timeline import RATE, checksum, ffmpeg, prepare, samples, wav_samples, write_json
 
 BUSES = ("dialogue", "narration", "foley", "sfx", "ambience", "music")
 MOOD = dict(comedy="lucu", adventure="semangat", horror="misteri", drama="hangat",
@@ -239,12 +239,20 @@ def run(root, project, args):
     import timing
     root = Path(root)
     out = root / "out"
+    if args.production_sheet:
+        from voiceover import export_sheet, production_rows
+        export_sheet(out, [row for *_, row in production_rows(project)])
+        print(out / "dialogue_production_sheet.csv")
+        return
     vo = root / project["vo"] if project.get("vo") else None
     if vo:
         raise ValueError("Untuk V12, impor VO sebagai dialogue dengan bus narration")
     windows, total = timing.jadwal(project["adegan"])
     if args.prepare:
-        timeline = prepare(root, project, windows, total, args.allow_cloud, max(1, args.jobs))
+        timeline = prepare(root, project, windows, total, max(1, args.jobs))
+        if timeline["status"] == "awaiting_voiceover":
+            print(f"awaiting_voiceover ({len(timeline['missing'])} take belum tersedia)")
+            return
         from subtitles_v12 import export
         export(timeline, out)
         print(f"V12 siap: {len(timeline['clips'])} klip, {len(timeline['assets'])} aset ucapan")
@@ -252,8 +260,22 @@ def run(root, project, args):
     from film import Film
     film = Film(root)
     timeline = film.audio_v12
+    official = timeline["voiceover_mode"] == "official"
+    video = out / "video_bisu.mp4"
+    if official and video.exists():
+        source = out / "video_bisu.source.json"
+        metadata = json.loads(source.read_text()) if source.is_file() else {}
+        if metadata.get("signature") != film.visual_signature(ss=metadata.get("ss")):
+            raise ValueError("Video bisu belum mengikuti take terbaru. Jalankan render.py lagi.")
     tracks = {name: np.zeros((timeline["duration"], 2), dtype=np.float32) for name in BUSES}
     mix = project.get("audio_v12", {}).get("mix", {})
+    preserve = official and not mix.get("approved_voice_processing", False)
+    if official:
+        sources = {clip["source_file"]:clip["provenance"] for clip in timeline["clips"]}
+        for name, expected in sources.items():
+            path = root / name
+            if not path.is_file() or checksum(path) != expected:
+                raise ValueError(f"Take berubah atau hilang: {name}. Jalankan audio.py --prepare.")
     stems = out / "stems"
     stems.mkdir(exist_ok=True)
     speakers = {}
@@ -266,18 +288,22 @@ def run(root, project, args):
                 raise ValueError(f"Aset audio berubah: {path}. Jalankan --prepare dengan cache yang valid.")
             verified.add(path)
         length = clip["end"] - clip["start"]
-        mono = wav_mono(path)[clip["offset"]:clip["offset"] + length]
-        rms = np.sqrt(np.mean(mono ** 2))
+        take = wav_samples(path)[clip["offset"]:clip["offset"] + length]
+        rms = np.sqrt(np.mean(take ** 2))
         speaker = clip["speaker"]
         speech_rms.setdefault(speaker, []).append(float(rms))
-        correction = min(2, max(.4, .115 / max(.015, rms)))
-        scene = film.scenes[clip["scene"]]
-        placement = clip.get("spatial", {})
-        pan, distance = source_position(film, scene, speaker, clip["start"], length, placement.get("listener"))
-        gain = clip["gain"] * correction
-        stereo = spatial(mono * gain, placement.get("pan", pan), placement.get("distance", distance),
-                         placement.get("occlusion", 0), placement.get("reverb") == "indoor", clarity=True)
-        add(tracks[clip["bus"]], clip["start"], stereo, samples(.008), samples(.018))
+        if preserve:
+            stereo = (take if take.shape[1] == 2 else np.repeat(take, 2, axis=1)) * clip["gain"]
+            add(tracks[clip["bus"]], clip["start"], stereo)
+        else:
+            correction = min(2, max(.4, .115 / max(.015, rms)))
+            scene = film.scenes[clip["scene"]]
+            placement = clip.get("spatial", {})
+            pan, distance = source_position(film, scene, speaker, clip["start"], length, placement.get("listener"))
+            stereo = spatial(take.mean(axis=1) * clip["gain"] * correction,
+                             placement.get("pan", pan), placement.get("distance", distance),
+                             placement.get("occlusion", 0), placement.get("reverb") == "indoor", clarity=True)
+            add(tracks[clip["bus"]], clip["start"], stereo, samples(.008), samples(.018))
         if speaker not in speakers:
             speakers[speaker] = np.zeros_like(tracks["dialogue"])
         add(speakers[speaker], clip["start"], stereo)
@@ -318,14 +344,26 @@ def run(root, project, args):
     raw_peak = float(np.abs(combined).max())
     target, peak = float(mix.get("target_lufs", -14)), float(mix.get("true_peak", -1))
     master = out / "master.wav"
-    eq = "highpass=f=45,lowpass=f=17000,acompressor=threshold=0.26:ratio=2:attack=12:release=140"
-    if mix.get("noise_reduction"):
-        eq = f"afftdn=nr={float(mix['noise_reduction'])}, {eq}"
-    filters = f"{eq},loudnorm=I={target}:TP={peak-.3}:LRA=11,aresample={RATE}"
-    write_wave(master, combined, effects=filters)
+    if preserve:
+        # Meter a headroom-safe signal, then apply one constant gain to the full mix.
+        import tempfile
+        safe = min(1., .9 / max(raw_peak, .001))
+        with tempfile.TemporaryDirectory(dir=out) as directory:
+            meter = Path(directory) / "meter.wav"
+            write_wave(meter, combined * safe)
+            levels = measure(meter, target, peak)
+        gain_db = min(target - levels["integrated_lufs"], peak - .3 - levels["true_peak_dbtp"], 24)
+        write_wave(master, combined * (safe * 10**(gain_db / 20)))
+    else:
+        eq = "highpass=f=45,lowpass=f=17000,acompressor=threshold=0.26:ratio=2:attack=12:release=140"
+        if mix.get("noise_reduction"):
+            eq = f"afftdn=nr={float(mix['noise_reduction'])},{eq}"
+        filters = f"{eq},loudnorm=I={target}:TP={peak-.3}:LRA=11,aresample={RATE}"
+        write_wave(master, combined, effects=filters)
     aac = out / "master.m4a"
     ffmpeg("-i", master, "-c:a", "aac", "-b:a", "256k", aac)
-    report = {"stem_peak_corrections":stem_peak_corrections, "sample_rate":RATE, "channels":2, "target_lufs":target, "target_true_peak_dbtp":peak,
+    report = {"voiceover_mode":timeline["voiceover_mode"], "voiceover_status":timeline["status"],
+              "stem_peak_corrections":stem_peak_corrections, "sample_rate":RATE, "channels":2, "target_lufs":target, "target_true_peak_dbtp":peak,
               "raw_sample_peak":raw_peak, "master_wav":measure(master, target, peak),
               "aac":measure(aac, target, peak), "speech_source_rms":speech_rms,
               "warnings":[*timeline["warnings"], *film.warnings]}
@@ -335,14 +373,13 @@ def run(root, project, args):
         report["aac"] = measure(aac, target, peak)
     if report["aac"]["true_peak_dbtp"] > peak or report["master_wav"]["true_peak_dbtp"] > peak:
         report["warnings"].append("true_peak_above_target")
-    video = out / "video_bisu.mp4"
     if video.exists():
         video_probe = legacy.probe(video)
         video_track = next(stream for stream in video_probe["streams"] if stream["codec_type"] == "video")
         if (int(video_track["width"]), int(video_track["height"]), int(video_track["nb_frames"])) != (film.W, film.H, film.N):
             raise ValueError("Video bisu memiliki dimensi atau jumlah frame yang berbeda")
         ffmpeg("-i", video, "-i", aac, "-map", "0:v:0", "-map", "1:a:0",
-               "-c", "copy", "-movflags", "+faststart", out / "showcase.mp4")
+               "-c", "copy", "-movflags", "+faststart", out / ("film.mp4" if official else "preview.mp4"))
     from subtitles_v12 import cues as subtitle_cues
     enriched = {**timeline, "sound_cues":events, "camera":film.camera_timeline(),
                 "subtitles":list(subtitle_cues(timeline)),

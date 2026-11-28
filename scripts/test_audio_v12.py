@@ -50,6 +50,7 @@ class AdvancedAudioTests(unittest.TestCase):
         rec = self.recording()
         extra = dict(id="second", start=.25, speaker="nuy", text="Hai", recording=rec, trim_end=.4)
         project = self.project(rec, [extra])
+        project["audio_v12"] = {"voiceover_mode":"preview"}
         result = prepare(self.root, project, [(0, 2)], 2, jobs=2)
         self.assertEqual(len(result["assets"]), 1)
         self.assertIn("dialogue_overlap:second", result["warnings"])
@@ -59,6 +60,73 @@ class AdvancedAudioTests(unittest.TestCase):
         changed["clips"][0]["start"] = .1
         with self.assertRaises(ValueError):
             validate(changed)
+
+    def test_production_sheet_and_missing_take_forbid_synthesis(self):
+        from unittest.mock import patch
+        from film import Film
+        project = self.project(None)
+        project["adegan"][0]["id"] = "intro"
+        project["adegan"][0]["dialogue"][0]["emotion"] = "surprised"
+        (self.root / "proyek.json").write_text(json.dumps(project))
+        with patch("audio_timeline.PROVIDERS", {}):
+            status = prepare(self.root, project, [(0, 2)], 2)
+        self.assertEqual(status["status"], "awaiting_voiceover")
+        self.assertEqual(status["missing"], ["input/voiceover/intro/vi/test.wav"])
+        self.assertFalse((self.root / "out/voice-cache").exists())
+        data = json.loads((self.root / "out/dialogue_production_sheet.json").read_text())
+        self.assertEqual(data["dialogue"][0]["pronunciation_text"], "Halo Kéy.")
+        self.assertEqual(data["dialogue"][0]["expression"], "kaget")
+        with self.assertRaisesRegex(ValueError, "awaiting_voiceover"):
+            Film(self.root, ss=1)
+
+    def test_official_take_matching_retime_and_anchor(self):
+        from film import Film
+        from subtitles_v12 import cues
+        project = self.project(None, [dict(id="reply", start=.65, speaker="vi", text="Ya.")])
+        project.update(kamera="v11", animasi="v10", ukuran=[640, 360], tokoh={"vi":"vi"})
+        scene = project["adegan"][0]
+        scene.update(id="intro", latar="lobi", durasi=1, tokoh=[dict(id="vi", aksi=[
+            dict(t={"voiceover":"test", "edge":"end"}, pose="sorak")])])
+        scene["dialogue"][0]["emotion"] = "sad"
+        project["adegan"].append(dict(id="outro", durasi=1, latar="lobi", tokoh=[dict(id="vi")]))
+        (self.root / "proyek.json").write_text(json.dumps(project))
+        directory = self.root / "input/voiceover/intro/vi"
+        directory.mkdir(parents=True)
+        first = directory / "test.WAV"
+        reply = directory / "reply.m4a"
+
+        def record(duration):
+            ffmpeg("-f", "lavfi", "-i", f"sine=frequency=400:duration={duration}", "-ac", 2, first)
+
+        record(1.2)
+        ffmpeg("-f", "lavfi", "-i", "sine=frequency=440:duration=0.4", reply)
+        timeline = prepare(self.root, project, [(0, 1), (1, 2)], 2)
+        self.assertEqual(timeline["status"], "voiceover_ready")
+        a, b = timeline["clips"]
+        self.assertEqual(a["end"] - a["start"], samples(1.2))
+        self.assertEqual(timeline["assets"][a["asset"]]["channels"], 2)
+        self.assertGreaterEqual(b["start"], a["end"])
+        film = Film(self.root, ss=1)
+        self.assertGreater(film.scenes[1].start, 1)
+        self.assertEqual(film.actor_expression(0, "vi", .2), "sedih")
+        self.assertIsNone(film.actor_expression(0, "vi", 0))
+        self.assertAlmostEqual(film.scenes[0].actors[0].keys[1]["t"], a["end"] / RATE)
+        self.assertAlmostEqual(film.scenes[0].cinematic.dialogue[0][1], a["end"] / RATE)
+        self.assertEqual(list(cues(timeline))[0]["end"], a["end"])
+        self.assertEqual(film.frame(6).size, (640, 360))
+        record(0.5)
+        revised = prepare(self.root, project, [(0, 1), (1, 2)], 2)
+        self.assertLess(revised["duration"], timeline["duration"])
+        self.assertNotEqual(Film(self.root, ss=1).visual_signature(), film.visual_signature())
+        (directory / "test.mp3").touch()
+        with self.assertRaisesRegex(ValueError, "Lebih dari satu"):
+            prepare(self.root, project, [(0, 1), (1, 2)], 2)
+
+    def test_preview_provider_policy(self):
+        project = self.project(None)
+        project["audio_v12"] = {"voiceover_mode":"preview", "provider":"openai"}
+        with self.assertRaisesRegex(ValueError, "TTS lokal"):
+            prepare(self.root, project, [(0, 2)], 2)
 
     def test_lip_sync_priority_and_silence(self):
         sound = np.zeros(samples(.2))

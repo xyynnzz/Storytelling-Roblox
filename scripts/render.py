@@ -119,14 +119,7 @@ def main():
     json.dump([[round(t, 3), k, g] for t, k, g in F.events()], open(os.path.join(out, "events.json"), "w"))
     wd = os.path.join(out, "work")
     if F.audio_v12 is not None:
-        from voice_v12 import object_hash
-        # Mixing settings can change without invalidating visual chunks.
-        project = dict(F.proj)
-        project["audio_v12"] = {"subtitle": project.get("audio_v12", {}).get("subtitle", {})}
-        clip_keys = ("start", "end", "scene", "speaker", "text", "alignment", "important")
-        clips = [{key: clip[key] for key in clip_keys} for clip in F.audio_v12["clips"]]
-        signature = object_hash([12, F.ss, project, clips])[:16]
-        wd = os.path.join(wd, signature)
+        wd = os.path.join(wd, F.visual_signature()[:16])
     first, last = 0, F.N
     if a.scene is not None:
         if not 1 <= a.scene <= len(F.scenes):
@@ -172,6 +165,10 @@ def main():
     open(lst, "w").write("".join(f"file '{j[2]}'\n" for j in jobs))
     dst = os.path.join(out, "video_bisu.mp4" if a.scene is None else f"scene_{a.scene:02d}.mp4")
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", dst], check=True)
+    if F.audio_v12 is not None and a.scene is None:
+        from pathlib import Path
+        from audio_timeline import write_json
+        write_json(Path(out) / "video_bisu.source.json", {"ss":F.ss, "signature":F.visual_signature()})
     print(f"VIDEO_BISU {dst}  ({time.time() - t0:.0f} dtk)")
 
 

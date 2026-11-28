@@ -332,6 +332,9 @@ class Aktor:
         if getattr(self.sc.film, "audio_v12", None) is not None:
             shape, opening = self.sc.film.actor_mouth(self.sc.idx, self.id, t)
             st.update(viseme=shape, talk=opening)
+            expression = self.sc.film.actor_expression(self.sc.idx, self.id, t)
+            if expression:
+                st.update(expr=expression, face={expression:1.0})
         hands = self.draw_rig(c, t, st) if self.views else self.tk.draw(c, st)
         if grips is not None:
             grips[self.id] = hands

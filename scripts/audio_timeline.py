@@ -11,7 +11,8 @@ import wave
 
 import numpy as np
 
-from voice_v12 import CLOUD, PROVIDERS, VoiceRegistry, direction, object_hash, spoken_text
+from voice_v12 import PROVIDERS, object_hash, spoken_text
+from voiceover import export_sheet, match_take, mode_for, production_rows, resolve_anchors
 
 RATE = 48000
 STEP = 960
@@ -43,24 +44,29 @@ def ffmpeg(*args):
                            *map(str, args)], check=True, capture_output=True).stdout
 
 
-def convert(source, target):
-    ffmpeg("-i", source, "-map", "0:a:0", "-ac", 1, "-ar", RATE, "-c:a", "pcm_s16le", target)
+def convert(source, target, preserve_channels=False):
+    channels = [] if preserve_channels else ["-ac", "1"]
+    ffmpeg("-i", source, "-map", "0:a:0", *channels, "-ar", RATE, "-c:a", "pcm_s16le", target)
+
+
+def wav_samples(path):
+    with wave.open(str(path), "rb") as audio:
+        channels = audio.getnchannels()
+        if audio.getframerate() != RATE or audio.getsampwidth() != 2 or channels not in (1, 2):
+            raise ValueError(f"Gunakan rekaman mono atau stereo: {path}")
+        data = np.frombuffer(audio.readframes(audio.getnframes()), "<i2").astype(np.float32) / 32768
+        return data.reshape(-1, channels)
 
 
 def wav_mono(path):
-    with wave.open(str(path), "rb") as audio:
-        if (audio.getframerate(), audio.getnchannels(), audio.getsampwidth()) != (RATE, 1, 2):
-            raise ValueError(f"Aset cache bukan PCM mono 48 kHz: {path}")
-        return np.frombuffer(audio.readframes(audio.getnframes()), "<i2").astype(np.float32) / 32768
+    return wav_samples(path).mean(axis=1)
 
 
 def project_input(project):
     config = dict(project.get("audio_v12", {}))
     for key in ("mix", "subtitle", "quality"):
         config.pop(key, None)
-    return {"config": config, "scenes": [{"dialogue": scene.get("dialogue", []),
-                                          "genre": scene.get("genre", "daily life")}
-                                         for scene in project["adegan"]]}
+    return {"config": config, "scenes": project["adegan"]}
 
 
 def source_info(line, config):
@@ -72,20 +78,21 @@ def source_info(line, config):
     return item
 
 
-def asset_for(root, cache, line, voice, directed, config, allow_cloud, locks):
-    recording = source_info(line, config)
-    provider = "recorded" if recording else line.get("provider", config.get("provider", "local"))
+def asset_for(root, cache, line, voice, directed, recording, official, locks):
+    provider = "recorded" if recording else "local"
     if recording:
         source = root / recording["file"]
         if source.suffix.lower() not in FORMATS or not recording.get("license"):
             raise ValueError(f"Format atau lisensi rekaman invalid: {line['id']}")
         source_sha = checksum(source)
-        key = object_hash(["pcm-v1", source_sha])
+        key = object_hash(["pcm-v2" if official else "pcm-v1", source_sha])
         source_label = recording.get("source", recording["file"])
         license_name = recording["license"]
         provenance = source_sha
-        status = recording.get("identity_status", "unverified")
+        status = "official" if official else recording.get("identity_status", "unverified")
     else:
+        if official:
+            raise ValueError(f"Rekaman resmi belum tersedia: {line['id']}")
         adapter = PROVIDERS.get(provider)
         settings = voice["provider"].get(provider)
         if adapter is None or settings is None:
@@ -104,18 +111,16 @@ def asset_for(root, cache, line, voice, directed, config, allow_cloud, locks):
                 if recording:
                     raw = source
                 else:
-                    if provider in CLOUD and not allow_cloud:
-                        raise RuntimeError(f"Izin layanan jaringan diperlukan untuk {provider}")
                     raw = tmp / "tts.wav"
                     adapter(text, voice, directed, settings, raw)
                 normalized = tmp / "normalized.wav"
-                convert(raw, normalized)
+                convert(raw, normalized, preserve_channels=official)
                 normalized.replace(target)
-    audio = wav_mono(target)
+    audio = wav_samples(target)
     if not len(audio):
         raise ValueError(f"Aset tanpa sampel: {line['id']}")
     asset = dict(id=key, file=str(target.relative_to(root)), duration=len(audio), sample_rate=RATE,
-                 channels=1, license=license_name, source=source_label, category="voice",
+                 channels=audio.shape[1], license=license_name, source=source_label, category="voice",
                  tags=[provider], checksum=checksum(target))
     return audio, asset, provider, provenance, status
 
@@ -139,8 +144,9 @@ def alignment(line, segment):
                               for row in timings["phonemes"]]
     if any(row["value"] not in {"closed", "open", "wide", "round"} for row in timings["visemes"]):
         raise ValueError(f"Viseme tidak dikenal: {line['id']}")
-    blocks = np.pad(segment, (0, -count % STEP)).reshape(-1, STEP)
-    rms = np.sqrt(np.mean(blocks ** 2, axis=1))
+    power = segment ** 2 if segment.ndim == 1 else np.mean(segment ** 2, axis=1)
+    blocks = np.pad(power, (0, -count % STEP)).reshape(-1, STEP)
+    rms = np.sqrt(np.mean(blocks, axis=1))
     normal = max(.025, float(np.percentile(rms, 90)))
     envelope = np.clip((rms - .009) / normal, 0, 1)
     if len(envelope) > 2:
@@ -156,6 +162,12 @@ def validate(data, scene_windows=None):
         raise ValueError("Versi atau sample clock timeline V12 invalid")
     if data["duration"] <= 0:
         raise ValueError("Timeline V12 harus berdurasi positif")
+    if "scene_windows" in data:
+        windows = data["scene_windows"]
+        if (not windows or windows[-1][1] != data["duration"]
+                or any(type(a) is not int or type(b) is not int or not 0 <= a < b for a,b in windows)
+                or any(previous[1] != current[0] for previous,current in zip(windows, windows[1:]))):
+            raise ValueError("Batas adegan V12 invalid")
     seen = set()
     last = 0
     for clip in data["clips"]:
@@ -163,12 +175,15 @@ def validate(data, scene_windows=None):
         if any(type(value) is not int for value in (start, end, offset)):
             raise ValueError("Timeline V12 memakai integer sample")
         asset = data["assets"].get(clip["asset"])
-        if (clip["id"] in seen or not last <= start < end <= data["duration"] or not asset
+        identity = (clip["scene"], clip["speaker"], clip["id"])
+        if (identity in seen or not last <= start < end <= data["duration"] or not asset
                 or not 0 <= offset <= asset["duration"] - (end - start)):
             raise ValueError(f"Klip invalid: {clip['id']}")
         if clip["bus"] not in ("dialogue", "narration") or not 0 <= clip["gain"] <= 4:
             raise ValueError(f"Bus atau gain invalid: {clip['id']}")
         if scene_windows is not None:
+            if not 0 <= clip["scene"] < len(scene_windows):
+                raise ValueError(f"Scene index invalid: {clip['id']}")
             a, b = scene_windows[clip["scene"]]
             if not samples(a) <= start < end <= samples(b):
                 raise ValueError(f"Klip melewati batas adegan: {clip['id']}")
@@ -180,70 +195,143 @@ def validate(data, scene_windows=None):
                 previous = row["end"]
         if len(clip["alignment"]["energy"]) != (end - start + STEP - 1) // STEP:
             raise ValueError(f"Jumlah sampel energi invalid: {clip['id']}")
-        seen.add(clip["id"])
+        seen.add(identity)
         last = start
 
 
-def prepare(root, project, windows, total, allow_cloud=False, jobs=1):
+def prepare(root, project, windows, total, jobs=1):
     root = Path(root)
     config = project.get("audio_v12", {})
-    registry = VoiceRegistry(config.get("voices"))
+    mode = mode_for(project)
+    official = mode == "official"
+    if not official and config.get("provider", "local") != "local":
+        raise ValueError("Preview sementara hanya memakai TTS lokal")
     out = root / "out"
-    cache = out / "voice-cache"
-    cache.mkdir(parents=True, exist_ok=True)
-    tasks = []
-    for idx, scene in enumerate(project["adegan"]):
-        for line in scene.get("dialogue", []):
-            if not line.get("text", "").strip() or not line.get("id") or not line.get("speaker"):
-                raise ValueError("Dialog memerlukan id, teks dan speaker")
-            voice = registry.resolve(line.get("voice", line["speaker"]))
-            directed = direction(line, voice, scene.get("genre", "daily life"))
-            tasks.append((idx, line, voice, directed))
+    tasks, sheet, missing = [], [], []
+    out.mkdir(parents=True, exist_ok=True)
+    status_path = out / "voiceover_status.json"
+    initial_status = "awaiting_voiceover" if official else "preview_pending"
+    write_json(status_path, {"mode":mode, "status":initial_status})
+    for idx, line, voice, directed, row in production_rows(project):
+        declared = source_info(line, config)
+        recording = match_take(root, row, declared)
+        if not official and declared and not recording:
+            raise ValueError(f"Rekaman preview hilang: {declared['file']}")
+        if not official and not recording and line.get("provider", "local") != "local":
+            raise ValueError("Preview sementara hanya memakai TTS lokal")
+        if official and not recording:
+            missing.append(row["target_take"])
+        if line.get("expression") is not None:
+            import tokoh
+            if line["expression"] not in tokoh.EKSPRESI:
+                raise ValueError(f"Ekspresi tidak dikenal: {line['expression']}")
+            directed["expression"] = line["expression"]
+        row["matched_take"] = recording["file"] if recording else ""
+        sheet.append(row)
+        tasks.append((idx, line, voice, directed, recording, row["scene_id"]))
 
+    export_sheet(out, sheet)
+    status = dict(mode=mode, status=initial_status, missing=missing, dialogue_count=len(tasks))
+    write_json(status_path, status)
+    if official and (missing or not tasks):
+        return status
+
+    cache = out / "voice-cache"
+    cache.mkdir(exist_ok=True)
     locks = [Lock() for _ in range(64)]
 
     def generate(task):
-        _, line, voice, directed = task
-        return asset_for(root, cache, line, voice, directed, config, allow_cloud, locks)
+        _, line, voice, directed, recording, _ = task
+        return asset_for(root, cache, line, voice, directed, recording, official, locks)
 
     clips, assets, warnings = [], {}, []
-    identities = {}
-    cursor = {}
+    cursors, shifts, identities, lengths = {}, {}, {}, {}
+    authored = [(samples(a), samples(b)) for a,b in windows]
     with ThreadPoolExecutor(max_workers=jobs) as executor:
         for task, result in zip(tasks, executor.map(generate, tasks)):
-            idx, line, voice, directed = task
-            audio, asset, provider, provenance, status = result
-            a, b = map(samples, windows[idx])
-            start = a + samples(line["start"]) if "start" in line else cursor.get(idx, a)
+            idx, line, voice, directed, recording, scene_id = task
+            audio, asset, provider, provenance, identity_status = result
+            planned_duration = authored[idx][1] - authored[idx][0]
+            previous_end, pause = cursors.get(idx, (0, 0))
+            overlap = bool(line.get("overlap"))
+            start = samples(line["start"]) if "start" in line else previous_end + pause
+            if official and "start" in line:
+                shift = shifts.get(idx, 0)
+                start += shift
+                if idx in cursors and not overlap and start < previous_end + pause:
+                    shifts[idx] = shift + previous_end + pause - start
+                    start = previous_end + pause
             offset = samples(line.get("trim_start", 0))
             trim_end = samples(line["trim_end"]) if "trim_end" in line else len(audio)
+            if official and not source_info(line, config) and (offset or trim_end != len(audio)):
+                raise ValueError(f"Take otomatis harus dipakai utuh: {line['id']}")
             if not 0 <= offset < trim_end <= len(audio):
                 raise ValueError(f"Trim di luar sumber: {line['id']}")
             end = start + trim_end - offset
-            if not a <= start < end <= b:
-                raise ValueError(f"Dialog {line['id']} melewati batas adegan {(end-b)/RATE:+.2f} s")
-            if start < cursor.get((idx, "end"), a) and not line.get("overlap"):
+            if start < 0 or (not official and end > planned_duration):
+                raise ValueError(f"Dialog melewati batas adegan: {line['id']}")
+            if start < previous_end and not overlap:
                 warnings.append(f"dialogue_overlap:{line['id']}")
-            cursor[(idx, "end")] = max(end, cursor.get((idx, "end"), a))
-            cursor[idx] = cursor[(idx, "end")] + samples(directed["pause_after"])
+            cursors[idx] = (max(end, previous_end), samples(directed["pause_after"]))
+            lengths[idx] = max(lengths.get(idx, 0), end)
             identity = (voice["voice_id"], provider)
             if identities.setdefault(line["speaker"], identity) != identity:
                 warnings.append(f"voice_identity_changed:{line['id']}")
             if not np.any(np.abs(audio[offset:trim_end]) > .01):
                 warnings.append(f"silent_dialogue:{line['id']}")
             assets.setdefault(asset["id"], {**asset, "usage": []})["usage"].append(line["id"])
-            clips.append(dict(id=line["id"], scene=idx, start=start, end=end, offset=offset,
+            clips.append(dict(id=line["id"], scene=idx, scene_id=scene_id, start=start, end=end, offset=offset,
                               speaker=line["speaker"], voice_id=voice["voice_id"], provider=provider,
-                              provenance=provenance, identity_status=status, asset=asset["id"], text=line["text"],
+                              provenance=provenance, identity_status=identity_status, asset=asset["id"], text=line["text"],
                               direction=directed, important=bool(line.get("important")), bus=line.get("bus", "dialogue"),
-                              overlap=bool(line.get("overlap")), spatial=line.get("spatial", {}),
-                              gain=float(line.get("gain", 1)),
-                              alignment=alignment(line, audio[offset:trim_end])))
-    data = dict(version=12, sample_rate=RATE, duration=samples(total), input_hash=object_hash(project_input(project)),
+                              overlap=overlap, spatial=line.get("spatial", {}),
+                              gain=float(line.get("gain", 1)), alignment=alignment(line, audio[offset:trim_end]),
+                              **({"source_file":recording["file"]} if recording else {})))
+
+    shift, scene_windows = 0, []
+    for idx, (a,b) in enumerate(authored):
+        length = b - a
+        if official and idx in lengths:
+            scene_clips = [clip for clip in clips if clip["scene"] == idx]
+            anchored = resolve_scene(project["adegan"][idx], scene_clips, 0)
+            length = max(length, lengths[idx] + samples(config.get("voiceover_tail", .25)),
+                         samples(anchor_extent(project["adegan"][idx], anchored)))
+        scene_windows.append([a + shift, a + shift + length])
+        shift += length - (b - a)
+    for clip in clips:
+        origin = scene_windows[clip["scene"]][0]
+        clip["start"] += origin
+        clip["end"] += origin
+    status["status"] = "voiceover_ready" if official else "preview"
+    data = dict(version=12, sample_rate=RATE, duration=samples(total) + shift,
+                input_hash=object_hash(project_input(project)), voiceover_mode=mode,
+                status=status["status"], scene_windows=scene_windows,
                 clips=sorted(clips, key=lambda clip: clip["start"]), assets=assets, warnings=warnings)
-    validate(data, windows)
+    validate(data, [(a / RATE,b / RATE) for a,b in scene_windows])
     write_json(out / "audio_master_timeline.json", data)
+    write_json(status_path, status)
     return data
+
+
+def resolve_scene(scene, clips, origin):
+    return {key:resolve_anchors(value, clips, origin, RATE) if key != "dialogue" else value
+            for key, value in scene.items()}
+
+
+def anchor_extent(source, resolved):
+    if isinstance(source, list):
+        return max((anchor_extent(a,b) for a,b in zip(source,resolved)), default=0)
+    if not isinstance(source, dict):
+        return 0
+    if "voiceover" in source:
+        if isinstance(resolved, dict):
+            return resolved["t"] + float(resolved.get("durasi", resolved.get("dur", 0)))
+        return resolved
+    extent = max((anchor_extent(value, resolved[key]) for key,value in source.items()
+                  if key in resolved and key != "dialogue"), default=0)
+    if isinstance(source.get("t"), dict) and "voiceover" in source["t"]:
+        extent = max(extent, resolved["t"] + float(resolved.get("durasi", resolved.get("dur", 0))))
+    return extent
 
 
 def apply_voices(windows, scenes, camera, timeline):

@@ -1,6 +1,6 @@
 # Showcase V12 Advanced Audio Director PRO
 
-Film 100 detik dengan lima adegan dan tujuh karakter. Dialog memakai eSpeak NG Indonesia dengan profil sintetis sementara. Musik, ambience, foley dan SFX berasal dari kode pembangkit proyek. Audio demo tidak memakai rekaman orang atau layanan TTS berbayar.
+Preview sementara 100 detik dengan lima adegan dan tujuh karakter, menggunakan `voiceover_mode: preview`. Dialog memakai eSpeak NG Indonesia dengan profil sintetis sementara. Musik, ambience, foley dan SFX berasal dari kode pembangkit proyek. Audio demo tidak memakai rekaman orang atau layanan TTS berbayar.
 
 | Waktu | Adegan |
 |---|---|
@@ -15,6 +15,7 @@ Film 100 detik dengan lima adegan dan tujuh karakter. Dialog memakai eSpeak NG I
 - [Stem per bus dan karakter](delivery/stems/)
 - [SRT](delivery/subtitles.srt) dan [VTT](delivery/subtitles.vtt)
 - [Audio Master Timeline](delivery/audio_master_timeline.json)
+- Dialogue Production Sheet [CSV](dialogue_production_sheet.csv) dan [JSON](dialogue_production_sheet.json)
 - [Contact sheet](delivery/contact-sheet.jpg) dan [sampel 9:16](delivery/portrait.mp4)
 - [Laporan kualitas](delivery/audio_quality_report.json) dan [benchmark](delivery/benchmark.json)
 
@@ -28,5 +29,7 @@ python scripts/render.py templates/showcase-v12 --stills auto --draft
 python scripts/render.py templates/showcase-v12 --draft --jobs 3
 python scripts/audio.py templates/showcase-v12
 ```
+
+Reproduksi lokal menulis `out/preview.mp4`. [Panduan rekaman resmi](../../references/audio-v12.md#dialogue-production-sheet) menjelaskan cara menyiapkan take pengguna.
 
 Alignment showcase memakai energi 20 ms dan waktu klip. SRT/VTT mengikuti pergantian klip, dengan overlap mengikuti dialog yang bersamaan. Batas waktu fonem dan kata dari rekaman belum tersedia untuk showcase ini. Satu overlap tambahan antara Nuy dan Mak dilaporkan oleh continuity checker. Lihat [panduan dan batas implementasi V12](../../references/audio-v12.md).

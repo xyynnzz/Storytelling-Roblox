@@ -501,6 +501,7 @@
   ],
   "audio_mode": "v12",
   "audio_v12": {
+    "voiceover_mode": "preview",
     "provider": "local",
     "subtitle": {
       "position": "auto",

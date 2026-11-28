@@ -208,6 +208,14 @@
                 ]
               }
             }
+          },
+          "scene_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_file": {
+            "type": "string",
+            "minLength": 1
           }
         }
       }
@@ -262,7 +270,10 @@
             "const": 48000
           },
           "channels": {
-            "const": 1
+            "enum": [
+              1,
+              2
+            ]
           },
           "tags": {
             "type": "array",
@@ -328,6 +339,30 @@
             "type": "integer",
             "minimum": 1
           }
+        }
+      }
+    },
+    "voiceover_mode": {
+      "enum": [
+        "official",
+        "preview"
+      ]
+    },
+    "status": {
+      "enum": [
+        "voiceover_ready",
+        "preview"
+      ]
+    },
+    "scene_windows": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "items": {
+          "type": "integer",
+          "minimum": 0
         }
       }
     }

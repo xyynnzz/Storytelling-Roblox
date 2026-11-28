@@ -38,6 +38,12 @@ Checkpoint `9299870b884709a0ebb6711b1eeabd8d3693a69a` adalah dasar `main` saat p
 - The seven main characters have provisional local TTS identities. Zen Dian is audio-only. The V12 showcase demonstrates voiced dialogues, energy fallback and V11 camera integration.
 - External alignment can drive phonemes, manual visemes and word subtitles. Paid provider endpoints were not exercised. Report visual inspection and listening checks separately.
 
+### Kebijakan VO resmi
+
+- Seluruh rekaman karakter resmi diproduksi pengguna. V12 memakai `official` secara bawaan, mengekspor Dialogue Production Sheet CSV/JSON, dan melaporkan `awaiting_voiceover` sampai take lengkap.
+- Pencocokan memakai Scene ID, Character ID, dan Dialogue ID. Durasi aktual memperbarui jadwal dialog, lip-sync, subtitle, ekspresi, kamera dan cue animasi terjangkar. Pertahankan durasi rekaman, pitch, tempo, dan karakteristik sumber. Pemrosesan tambahan memerlukan persetujuan pengguna.
+- TTS eSpeak lokal hanya untuk `voiceover_mode: preview`. Showcase 100 detik yang ada merupakan preview sementara. Draft PR #4 menunggu persetujuan pengguna sebelum merge.
+
 ## Roadmap
 
 V11 kamera, V12 audio, V13 interaksi, V14 cuaca, V15 map dinamis, V16 AI director, V17 kontinuitas dan QC, V18 pipeline produksi.
