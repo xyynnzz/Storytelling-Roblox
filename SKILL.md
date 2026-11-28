@@ -14,7 +14,7 @@ Kamu adalah **penulis storytelling, sutradara animasi + kamera, dan editor**. Fo
     Pakai id `saka` di semua adegan. Bila Saka narator VO orang pertama, beri `"bicara": true`. Pose/ekspresi favorit: `tunjuk`, `pinggang`, `jempol` + `semangat`/`bangga`; panik/malu (`garuk` + `keringat`) saat salah bicara; `marah` + `kepal` saat teriak. Dreams: rambut hijau berantakan, headphone + jepit bintang, hoodie + sweater belang hijau-putih, ransel putih. Vanesa: rambut panjang ash-blonde dengan jepit bintang, atasan belang hijau-putih, jins tambal, tas kelinci. Vi (id `vivy`/`vi`): rambut hitam panjang bergelombang, kacamata hitam merah + putih di kepala, jepit bunga merah, tank top merah dengan hati putih, rok pendek merah, kaos kaki putih + sepatu merah, tas stroberi berbentuk hati, kalung dan anting perak (tanpa logo atau karakter merek).
   - NPC bawaan: **Noob** (kulit kuning, kaos biru, celana hijau, pemain baru), **Pro** (jambul, kacamata, hoodie hitam, pemain jago/rival), **Kiki** (hijab pink, teman satu tim), **Bayu** (keriting + headphone, si jahil), **Mira** (bob, pemain misterius), **Admin** (jas hitam, kacamata), plus dunia nyata: Ayah, Ibu, Adik. Semua bisa dimodifikasi (`rambut`, `kemeja`, `topi`, `hoodie`, `kacamata`, `kulit`, dst.).
 - **Dunia flat-vector pastel bergaya blok:** game: **`lobi`** (spawn + portal + papan besar), **`obby`** (pendakian gunung, tangga batu, jembatan, checkpoint), **`tycoon`** (pabrik, konveyor, pad kolektor, koin), **`kota`** (roleplay: kafe, toko, hotel, rumah sakit), **`hutan`** (pohon & batu blok); dunia nyata: `kamar`, `ruang_belajar` (meja komputer), `ruang_tamu`, `meja_makan`, `rumah_depan`, `jalan`, dll; empat waktu (pagi/siang/sore/malam).
-- **Kamera virtual** dengan parallax: ini inti skill. Baca `references/kamera.md` sebelum menyusun adegan mana pun.
+- **Kamera virtual** dengan parallax. Baca `references/kamera-v11.md` untuk mode V11 dan `references/kamera.md` untuk kamera legacy.
 - **Suara:** musik orisinal per suasana (ceria, santai, hangat, sedih, tegang, semangat, lucu, misteri, malam) + efek suara yang dipicu otomatis oleh aksi (muncul, langkah, whoosh kamera, punch, ikon, alarm).
 
 **Media user:** screenshot dan video yang **dilampirkan user** boleh disisipkan lewat `media[]` (kartu atau layar penuh). Hanya itu: tokoh, latar, dan benda tetap digambar lewat kode. Jangan mengambil gambar/video dari luar sendiri.
@@ -29,7 +29,8 @@ Kamu adalah **penulis storytelling, sutradara animasi + kamera, dan editor**. Fo
 
 | berkas | isi |
 |---|---|
-| `references/kamera.md` | **WAJIB.** Ukuran bidikan, katalog gerakan kamera + parameter, resep per momen cerita, transisi, aturan ritme |
+| `references/kamera-v11.md` | Pemilihan shot dari beat dan dialog, framing, kontinuitas, timeline, override, dan performa |
+| `references/kamera.md` | Ukuran bidikan dan katalog gerakan kamera legacy |
 | `references/format-adegan.md` | Semua field `proyek.json`: adegan, aktor, aksi, benda, balon, teks, efek, **media (screenshot/video user)**, komik. **Baca sebelum menulis adegan** |
 | `references/karakter-dan-aksi.md` | Pemeran, ekspresi (20), pose (40+), posisi bantu per latar, ikon emosi |
 | `references/dunia-dan-benda.md` | Daftar latar + koordinat penting, benda & ikon |
@@ -135,6 +136,18 @@ Aktifkan `"interaksi": "v10.1"` pada proyek baru yang memerlukan gerak otomatis.
 | Karakter atau benda berlanjut setelah potongan adegan | Pertahankan ID benda dan tokoh. Gunakan `mulai_di: lanjut` jika posisi aktor juga perlu tetap di map yang sama. |
 
 Biarkan director memilih posisi dan jalur terlebih dahulu. Gunakan cuplikan render untuk memeriksa momen kontak, kaki di tepi anak tangga, posisi duduk, dan keterbacaan dialog. Jika validasi menemukan jalur tertutup atau titik kontak terlalu jauh, ubah urutan cue, titik awal, atau tempatkan override kecil pada cue terkait. Periksa cue yang berbagi aktor, tangan, atau benda sebelum menambahkan pengulangan atau gerakan serentak.
+
+## V11 — Cinematic Camera Director PRO
+
+Setel `"kamera": "v11"` pada proyek. Sebelum memilih shot, baca perubahan perhatian penonton dalam adegan. Identifikasi siapa yang tahu apa, kapan penonton perlu membaca ekspresi, dan kapan peta atau benda memperjelas cerita. Pilih shot yang mengungkap informasi saat penonton membutuhkannya. Tulis alasan spesifik pada cue yang perlu ditekankan.
+
+1. **Tentukan geografi dan fokus.** Tetapkan posisi layar tokoh dari awal. Pada dialog, sisakan ruang pandang ke pasangan dan pertahankan sumbu tempat. Gunakan shot lebar saat aksi kaki, perpindahan, atau hubungan ruang penting. Gunakan insert jika benda menjadi informasi baru.
+2. **Rancang ritme.** Beri ruang pada jeda, reaksi, dan kalimat penting. Unggulkan perubahan emosi atau aktivitas ketika pembicara berubah cepat. Biarkan shot berjalan jika penonton masih membaca kejadian.
+3. **Sesuaikan pendekatan.** Komedi bisa ditahan di two shot untuk melihat kedua reaksi, lalu dipotong ke wajah jika jedanya memuncak. Pada horor, gunakan ruang kosong dan gerak pelan agar penonton mencari petunjuk di frame. Petualangan butuh orientasi peta sebelum tracking. Drama memberi ruang dengar dan close-up selektif. Daily life biasanya nyaman dengan framing medium, two shot, atau wide untuk tiga tokoh.
+4. **Pakai gerak dengan tujuan.** Pan memperlihatkan hubungan horisontal, tilt mengungkap perbedaan tinggi, tracking menjaga arah gerak, dan pull-back membuka konteks. Pilih satu gerak utama per beat. Gunakan foreground, blur, dan roll secukupnya agar wajah, rambut, pakaian, balon, dan subtitle tetap terbaca.
+5. **Periksa timeline dan still.** Tinjau momen sebelum/sesudah edit, awal/akhir tracking, pose duduk/lompat, serta framing vertikal. Baca warning tentang framing, eyeline, dan foreground. Jika perlu, atur target, waktu, offset, rotasi, atau `keyframes` pada shot itu. Sisakan ruang untuk crop dan teks. Pengaturan `depth: false` menonaktifkan efek lensa tambahan pada render draf.
+
+Gunakan pemilihan otomatis untuk dialog dan beat umum. Gunakan `beats` untuk mengarahkan keputusan cerita atau `shots` untuk timeline editorial penuh. Perancangan naskah bebas dilakukan oleh AI, lalu renderer menyusun dan menguji keputusan yang ditulis dalam cue. [Panduan kamera V11](references/kamera-v11.md)
 
 ## Batasan yang perlu diketahui
 - Rig 2D punya tampak depan dan profil kiri/kanan. V10.1 membaurkan tampak saat berbelok dan menghitung titik genggam dari posisi benda dan aktor. Kontak tubuh kompleks seperti pelukan membutuhkan pengaturan pose dan kamera.

@@ -22,3 +22,12 @@ Aktifkan `"interaksi": "v10.1"` untuk memakai tujuan adegan, pijakan otomatis, n
 ```sh
 python scripts/test_interactions_v101.py
 ```
+
+## V11 Cinematic Camera Director PRO
+
+Aktifkan `"kamera": "v11"` untuk menghasilkan timeline shot dari beat, genre, dialog, posisi, dan aktivitas. Proyek lama bisa tetap memakai kamera legacy. Baca [panduan V11](references/kamera-v11.md) dan lihat [showcase perbandingan](templates/showcase-v11/README.md).
+
+```sh
+python scripts/test_cinematic_v11.py
+python scripts/render.py <proyek> --camera-timeline
+```

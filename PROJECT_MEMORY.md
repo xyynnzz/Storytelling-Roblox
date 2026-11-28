@@ -20,7 +20,17 @@ Checkpoint `9299870b884709a0ebb6711b1eeabd8d3693a69a` adalah dasar `main` saat p
 - Kompilasi Python, 10 tes V10.1, 9 tes V10, 306 pasangan gerak, dan 162 render side view lulus. Sebanyak 64 frame dan daftar cue audio dari tiga proyek V9.8/V10 identik terhadap main awal.
 - Showcase tujuh adegan berdurasi 51,5 detik pada 1920 × 1080, 30 FPS dan 1.545 frame. Dekode penuh H.264 dan AAC lulus. Frame kontak, pijakan, duduk, dan putaran diperiksa visual. Musik dan efek suara bawaan dipakai karena rekaman dialog tidak tersedia.
 - Batasan mencakup geometri 2D, rintangan statis, tangga tersambung, dan pemeriksaan tabrakan antaraktor saat kompilasi. Kendaraan dan NPC latar bergerak tidak direncanakan ulang. Panel komik tidak mempromosikan perubahan ledger. Interaksi kompleks dan kontak kustom masih bisa memakai override.
-- Tahap berikutnya adalah review showcase V10.1 dan persetujuan sebelum merge.
+- PR #2 sudah di-merge ke `main` pada `79d941fa9d1e1712ff82b6aaace1ba7f87726e2e`.
+
+## V11 Cinematic Camera Director PRO
+
+- Branch `dev/v11-cinematic-camera`, commit implementasi `e980b971ee5a17c3fbac2a5bf10fff4f7eba857a`. Checkpoint sebelum perubahan `checkpoint/v10.1-before-v11` menunjuk merge `79d941f`.
+- Aktifkan `kamera: v11` untuk 18 tipe shot, gerakan sinematik, framing adaptif, liputan dialog, strata depth, transisi, koreksi edit, dan ekspor timeline. Mode legacy tetap tersedia. Desain 16 karakter dan aset dunia dipertahankan.
+- Kompilasi Python, 13 tes V11, 10 tes V10.1, 9 tes V10, 306 pasangan gerak, dan 162 render tampak samping lulus. Dua rasio merender 26 map. Sampel 1080 × 1920 pada 30 FPS lolos dekode. Sebanyak 92 frame dan empat daftar cue audio proyek lama identik dengan checkpoint.
+- Showcase 70 detik, 23 shot, 2.100 frame 1080p30, H.264 dan AAC lolos dekode penuh. Contact sheet dan frame edit diperiksa visual. Musik dan efek suara bawaan dipakai bersama balon dialog.
+- Benchmark draf tiga pekerja mengukur V10.1 101.17 detik dan 1218.3 MiB, lalu V11 166.50 detik dan 1230.9 MiB. RSS adalah agregat puncak sampel proses renderer, pekerja, dan encoder.
+- Batasan meliputi estimasi siluet, depth dan sudut perspektif simulasi 2D, serta deteksi pembicara dari cue. Rencana V12 adalah menyatukan timestamp dialog dan narasi dengan track pembicara serta mixer audio per adegan.
+- Draft PR menunggu persetujuan showcase sebelum merge.
 
 ## Roadmap
 

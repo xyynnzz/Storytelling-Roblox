@@ -1,0 +1,571 @@
+{
+  "judul": "Storytelling Roblox V11 Cinematic Camera",
+  "ukuran": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "kamera": "v11",
+  "interaksi": "v10.1",
+  "vo": null,
+  "musik": "auto",
+  "vol_musik": 0.13,
+  "subtitle": false,
+  "sfx": true,
+  "fade_masuk": 0.5,
+  "fade_keluar": 0.65,
+  "tokoh": {
+    "dreams": "dreams",
+    "saka": "saka",
+    "key": "key",
+    "vi": "vi",
+    "vanesa": "vanesa",
+    "nuy": "nuy",
+    "mak": "mak"
+  },
+  "adegan": [
+    {
+      "latar": "lobi",
+      "durasi": 14,
+      "waktu": "siang",
+      "narasi": "Dreams berjanji membawa peta. Saka baru sadar terbalik melihatnya.",
+      "tokoh": [
+        {
+          "id": "dreams",
+          "x": -300,
+          "hadap": "kanan",
+          "ekspresi": "tenang",
+          "aksi": [
+            {
+              "t": 3.2,
+              "tangan": {
+                "kanan": "tunjuk"
+              }
+            },
+            {
+              "t": 6.7,
+              "tangan": {
+                "kanan": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "saka",
+          "x": 300,
+          "hadap": "kiri",
+          "ekspresi": "bangga",
+          "aksi": [
+            {
+              "t": 6.2,
+              "pose": "mikir"
+            },
+            {
+              "t": 9.25,
+              "pose": "garuk",
+              "ekspresi": "malu"
+            }
+          ]
+        }
+      ],
+      "interaksi": [
+        {
+          "t": 2.0,
+          "tokoh": "dreams",
+          "aksi": "bicara",
+          "durasi": 2.4,
+          "teks": "Lu yakin itu petanya?",
+          "ekspresi": "mikir"
+        },
+        {
+          "t": 5.15,
+          "tokoh": "saka",
+          "aksi": "bicara",
+          "durasi": 2.4,
+          "teks": "Iya. Gue hafal jalan pintas.",
+          "ekspresi": "bangga"
+        },
+        {
+          "t": 8.0,
+          "tokoh": "dreams",
+          "aksi": "bicara",
+          "durasi": 2.4,
+          "teks": "Saka… itu daftar menu.",
+          "ekspresi": "tenang"
+        },
+        {
+          "t": 11,
+          "tokoh": "saka",
+          "aksi": "bicara",
+          "durasi": 2.4,
+          "teks": "Pantes jalannya ke kentang goreng.",
+          "ekspresi": "malu"
+        }
+      ],
+      "benda": [],
+      "kamera": {
+        "mode": "v11",
+        "genre": "comedy",
+        "beats": [
+          {
+            "t": 8.0,
+            "kind": "punchline",
+            "targets": [
+              "saka"
+            ],
+            "reason": "Tahan reaksi Saka saat leluconnya terungkap."
+          }
+        ],
+        "auto_follow": false,
+        "hidup": false,
+        "awal": {
+          "x": 0,
+          "y": -245,
+          "z": 1.24
+        },
+        "atmosphere": 0.04
+      },
+      "musik": "lucu",
+      "transisi": "potong"
+    },
+    {
+      "latar": "obby",
+      "durasi": 14.5,
+      "waktu": "siang",
+      "narasi": "Key melihat puncak, memanjat anak tangga, dan bersorak setelah berhasil.",
+      "tokoh": [
+        {
+          "id": "key",
+          "x": 140,
+          "hadap": "kanan",
+          "aksi": [
+            {
+              "t": 10.5,
+              "pose": "sorak",
+              "ekspresi": "semangat"
+            }
+          ]
+        }
+      ],
+      "interaksi": [
+        {
+          "t": 2.25,
+          "tokoh": "key",
+          "aksi": "naik",
+          "ke": "tangga_6",
+          "durasi": 7.65,
+          "hadap": "kanan",
+          "hadap_akhir": "depan"
+        }
+      ],
+      "benda": [],
+      "kamera": {
+        "mode": "v11",
+        "genre": "adventure",
+        "beats": [
+          {
+            "t": 2.25,
+            "kind": "action",
+            "targets": [
+              "key"
+            ]
+          },
+          {
+            "t": 9.95,
+            "kind": "reveal",
+            "targets": [
+              "key"
+            ],
+            "reason": "Tarik kamera untuk memperlihatkan tangga yang sudah dilewati."
+          }
+        ],
+        "auto_follow": false,
+        "hidup": false,
+        "awal": {
+          "x": 580,
+          "y": -410,
+          "z": 1.02
+        },
+        "atmosphere": 0.03,
+        "scene_transition": {
+          "type": "foreground_wipe",
+          "duration": 0.65,
+          "color": [
+            71,
+            97,
+            107
+          ]
+        }
+      },
+      "musik": "semangat",
+      "transisi": "potong"
+    },
+    {
+      "latar": "cafe_game",
+      "durasi": 13.5,
+      "waktu": "sore",
+      "narasi": "Vanesa, Vi, dan Nuy membicarakan sore yang tenang. Minuman jadi jeda sebelum berjalan lagi.",
+      "tokoh": [
+        {
+          "id": "vanesa",
+          "x": -465,
+          "hadap": "kanan",
+          "ekspresi": "tenang"
+        },
+        {
+          "id": "vi",
+          "x": 125,
+          "hadap": "kiri",
+          "ekspresi": "tenang"
+        },
+        {
+          "id": "nuy",
+          "x": 420,
+          "hadap": "kiri",
+          "ekspresi": "tenang"
+        }
+      ],
+      "interaksi": [
+        {
+          "t": 2,
+          "tokoh": "vanesa",
+          "aksi": "bicara",
+          "durasi": 2.4,
+          "teks": "Akhirnya kita bisa istirahat.",
+          "ekspresi": "tenang"
+        },
+        {
+          "t": 5.2,
+          "tokoh": "vi",
+          "aksi": "bicara",
+          "durasi": 2.9,
+          "teks": "Kita duduk sebentar di sini?",
+          "ekspresi": "tenang"
+        },
+        {
+          "t": 7.95,
+          "tokoh": "vanesa",
+          "aksi": "ambil",
+          "benda": "minum_v11"
+        },
+        {
+          "t": 10.5,
+          "tokoh": "nuy",
+          "aksi": "bicara",
+          "durasi": 2.3,
+          "teks": "Iya. Aku masih mau menikmati sorenya.",
+          "ekspresi": "senang"
+        }
+      ],
+      "benda": [
+        {
+          "id": "meja_v11",
+          "jenis": "meja",
+          "x": -90,
+          "lapis": "belakang",
+          "tetap": true
+        },
+        {
+          "id": "minum_v11",
+          "jenis": "gelas",
+          "di_atas": "meja_v11",
+          "kelola": true,
+          "skala": 1.08
+        }
+      ],
+      "kamera": {
+        "mode": "v11",
+        "genre": "daily_life",
+        "beats": [
+          {
+            "t": 7.7,
+            "kind": "object",
+            "targets": [
+              "minum_v11"
+            ],
+            "until": 10.45,
+            "reason": "Gelas menjadi jeda visual di tengah obrolan."
+          }
+        ],
+        "auto_follow": false,
+        "hidup": false,
+        "awal": {
+          "x": 0,
+          "y": -245,
+          "z": 1.29
+        },
+        "atmosphere": 0.03
+      },
+      "musik": "santai",
+      "transisi": "potong"
+    },
+    {
+      "latar": "hutan",
+      "durasi": 14,
+      "waktu": "malam",
+      "narasi": "Malam. Di balik dedaunan ada kilau. Mak mendekati kompas yang bergerak sendiri.",
+      "tokoh": [
+        {
+          "id": "mak",
+          "x": -360,
+          "hadap": "kanan",
+          "ekspresi": "cemas",
+          "aksi": [
+            {
+              "t": 9.0,
+              "kepala": [
+                7,
+                -9
+              ],
+              "ekspresi": "terpana"
+            }
+          ]
+        }
+      ],
+      "interaksi": [
+        {
+          "t": 2.5,
+          "tokoh": "mak",
+          "aksi": "jalan",
+          "ke": [
+            70,
+            -18
+          ],
+          "durasi": 5.5
+        },
+        {
+          "t": 10.25,
+          "tokoh": "mak",
+          "aksi": "bicara",
+          "durasi": 2.8,
+          "teks": "Kenapa jarumnya bergerak sendiri?",
+          "ekspresi": "cemas"
+        }
+      ],
+      "benda": [
+        {
+          "id": "kompas_malam",
+          "jenis": "kompas",
+          "x": 235,
+          "y": -140,
+          "skala": 1.3,
+          "tetap": true
+        },
+        {
+          "id": "ranting",
+          "jenis": "custom_ranting",
+          "x": -640,
+          "y": 85,
+          "lapis": "depan",
+          "tetap": true,
+          "aset": [
+            {
+              "shape": "polygon",
+              "coords": [
+                -96,
+                0,
+                -61,
+                -365,
+                -120,
+                -495,
+                -14,
+                -395,
+                45,
+                -515,
+                30,
+                -315,
+                80,
+                -58
+              ],
+              "color": [
+                25,
+                44,
+                40
+              ]
+            },
+            {
+              "shape": "ellipse",
+              "coords": [
+                -16,
+                -455,
+                185,
+                129
+              ],
+              "color": [
+                37,
+                61,
+                52
+              ]
+            }
+          ]
+        }
+      ],
+      "kamera": {
+        "mode": "v11",
+        "genre": "horror",
+        "beats": [
+          {
+            "t": 2.5,
+            "kind": "suspense",
+            "targets": [
+              "mak"
+            ]
+          },
+          {
+            "t": 8.0,
+            "kind": "object",
+            "targets": [
+              "kompas_malam"
+            ],
+            "until": 10.55
+          },
+          {
+            "t": 10.55,
+            "kind": "emotion",
+            "targets": [
+              "mak"
+            ]
+          }
+        ],
+        "auto_follow": false,
+        "hidup": false,
+        "awal": {
+          "x": 0,
+          "y": -245,
+          "z": 1.22
+        },
+        "foreground": [
+          "ranting"
+        ],
+        "atmosphere": 0.14,
+        "negative_space": 0.12,
+        "scene_transition": {
+          "type": "dip_to_black",
+          "duration": 0.78
+        }
+      },
+      "musik": "misteri",
+      "transisi": "potong"
+    },
+    {
+      "latar": "kota",
+      "durasi": 14,
+      "waktu": "sore",
+      "narasi": "Nuy memandang teman lamanya. Vanesa mendengarkan, memberi ruang sebelum menjawab.",
+      "tokoh": [
+        {
+          "id": "nuy",
+          "x": -235,
+          "hadap": "kanan",
+          "ekspresi": "sedih",
+          "aksi": [
+            {
+              "t": 5.8,
+              "kepala": [
+                -6,
+                9
+              ]
+            },
+            {
+              "t": 10.5,
+              "kepala": [
+                0,
+                0
+              ],
+              "ekspresi": "lega"
+            }
+          ]
+        },
+        {
+          "id": "vanesa",
+          "x": 230,
+          "hadap": "kiri",
+          "ekspresi": "cemas",
+          "aksi": [
+            {
+              "t": 6.9,
+              "kepala": [
+                4,
+                -8
+              ],
+              "ekspresi": "tenang"
+            }
+          ]
+        }
+      ],
+      "interaksi": [
+        {
+          "t": 2.05,
+          "tokoh": "nuy",
+          "aksi": "bicara",
+          "durasi": 3.4,
+          "teks": "Aku sempat takut pulang sendirian.",
+          "ekspresi": "sedih",
+          "penting": true
+        },
+        {
+          "t": 7.0,
+          "tokoh": "vanesa",
+          "aksi": "bicara",
+          "durasi": 3.1,
+          "teks": "Kita bisa pulang bareng.",
+          "ekspresi": "tenang",
+          "penting": true
+        },
+        {
+          "t": 11.1,
+          "tokoh": "nuy",
+          "aksi": "bicara",
+          "durasi": 1.8,
+          "teks": "Aku mau. Terima kasih.",
+          "ekspresi": "lega"
+        }
+      ],
+      "benda": [],
+      "kamera": {
+        "mode": "v11",
+        "genre": "drama",
+        "beats": [
+          {
+            "t": 5.55,
+            "kind": "reaction",
+            "targets": [
+              "vanesa"
+            ],
+            "until": 6.95
+          },
+          {
+            "t": 10.15,
+            "kind": "reaction",
+            "targets": [
+              "nuy"
+            ],
+            "until": 12.35
+          },
+          {
+            "t": 12.35,
+            "kind": "reveal",
+            "targets": [
+              "nuy",
+              "vanesa"
+            ]
+          }
+        ],
+        "auto_follow": false,
+        "hidup": false,
+        "awal": {
+          "x": 0,
+          "y": -245,
+          "z": 1.22
+        },
+        "atmosphere": 0.04,
+        "scene_transition": {
+          "type": "cross_dissolve",
+          "duration": 0.68
+        }
+      },
+      "musik": "hangat",
+      "transisi": "potong"
+    }
+  ]
+}

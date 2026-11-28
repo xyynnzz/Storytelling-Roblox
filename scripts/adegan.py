@@ -11,6 +11,8 @@ from PIL import Image, ImageDraw, ImageFilter, ImageChops
 from stik import *
 import tokoh as TK
 from animation import Animation, contact_times, facing_track, travel
+from cinematic import CinematicCamera
+from camera_geometry import Box, actor_box, project, project_box
 from interactions import InteractionDirector
 from navigation import path_lengths, path_position
 import benda as BD
@@ -464,6 +466,13 @@ class Adegan:
         self.auto_follow = self.living and kam.get("auto_follow", not bool(kam.get("gerak")))
         self.follow_id = kam.get("follow_id", self.actors[0].id if self.actors else None)
         self._build_camera(kam)
+        mode = kam.get("mode", getattr(film, "proj", {}).get("kamera"))
+        try:
+            self.cinematic = CinematicCamera(self, kam) if mode == "v11" else None
+        except (KeyError, TypeError, ValueError) as error:
+            raise ValueError(f"adegan {idx + 1}, kamera V11: {error}") from error
+        if self.cinematic:
+            self.warn.extend(self.cinematic.flags)
         self.vign = None
 
     # ------------------------------------------------------------ media (screenshot / video user)
@@ -750,6 +759,8 @@ class Adegan:
                 pass
 
     def cam_at(self, t):
+        if self.cinematic:
+            return self.cinematic.sample(t).camera
         # dasar
         c = self.cam0.copy()
         for sg in self.cam_segs:
@@ -830,18 +841,29 @@ class Adegan:
     # ------------------------------------------------------------ render
     def render(self, t, absf=0):
         """Gambar frame pada waktu relatif t (boleh <0 atau >dur: ditahan)."""
+        if self.cinematic:
+            return self.cinematic.render(t, self._render_view)
+        return self._render_view(max(0.0,t))
+
+    def _render_view(self, tt, view=None):
         W, H = self.W, self.H
-        tt = max(0.0, t)
-        cam = self.cam_at(tt)
+        cam = view.camera if view else self.cam_at(tt)
         c = Canvas(W, H, self.ss, cam, self.u)
         o = self.opts
         if self.living: LW.background(self.world_name,c,tt,o)
         else: self.setb(c, tt, o)
+        if view and self.cinematic.atmosphere:
+            fog = Image.new("RGB",c.im.size,self.cinematic.fog_color())
+            c.im = Image.blend(c.im,fog,self.cinematic.atmosphere)
+            c.d = ImageDraw.Draw(c.im,"RGBA")
         c.set_depth(1.0)
         if self.living:
             wildlife.ambient(c, self.world_name, tt, o)
             crowd.draw(c, self.world_name, tt, o, [a.pos(tt)[:2] for a in self.actors])
-        # benda belakang
+        # Separate authored foreground from regular scene props.
+        blocked, near = self.cinematic.split_foreground(tt,cam) if view and self.cinematic.foreground else ([],[])
+        for name in blocked:
+            self._draw_prop(c,tt,self.cinematic.props[name])
         self._props(c, tt, "belakang")
         if self.director:
             self.director.props_to_draw(c, tt, {}, "belakang")
@@ -853,21 +875,32 @@ class Adegan:
         states = {}
         grips = {} if self.director else None
         for a in order:
+            if view and a.id == view.shot.foreground and view.shot.type in ("over_the_shoulder","point_of_view"):
+                continue
             st = a.draw(c, tt, lv, grips)
             if st:
                 states[a.id] = st
+                if view and view.focus and cam.blur > .8 and view.focus.get(a.id,0.) < .999:
+                    self._peripheral_softness(c,a,st,tt,view,min(1.25,cam.blur*.32)*(1-view.focus.get(a.id,0.)))
         self._props(c, tt, "depan")
         if self.director:
             self.director.props_to_draw(c, tt, grips, "depan")
         self._icons(c, tt, states)
         self.setf(c, tt, o)
+        if view:
+            c.set_depth(1.15)
+            for name in near:
+                self._draw_prop(c,tt,self.cinematic.props[name])
+            c.set_depth(1.0)
+            if view.shot.type == "over_the_shoulder" and view.shot.foreground:
+                self._shoulder(c,tt,view)
         img = c.finish()
         wa = self.whip_amount(tt)
         if wa > 0.02:
             img = motion_blur(img, int(wa * W * 0.05))
         img = self._media_draw(img, tt)
         # overlay layar
-        ov = self._overlay(tt, cam, states)
+        ov = self._overlay(tt, cam, states, view)
         if ov is not None:
             img = img.convert("RGBA")
             img.alpha_composite(ov)
@@ -875,33 +908,93 @@ class Adegan:
         img = self._fx(img, tt)
         return img
 
+    def _peripheral_softness(self,c,actor,st,t,view,radius):
+        # Keep the face, hair, and neckline sharp even for peripheral actors.
+        box = actor_box(actor,st)
+        face = actor_box(actor,st,"head")
+        top = face.bottom+85*st["s"]
+        if top >= box.bottom:
+            return
+        region = Box(box.left,top,box.right,box.bottom)
+        for name, weight in view.focus.items():
+            primary = self.by_id.get(name)
+            if primary and weight > .01 and region.overlaps(actor_box(primary,self.cinematic.state(name,t))):
+                return
+        x0,y0 = c.P(box.left,top)
+        x1,y1 = c.P(box.right,box.bottom)
+        width,height = c.im.size
+        rect = (max(0,int(x0)),max(0,int(y0)),min(width,int(x1)),min(height,int(y1)))
+        if rect[2]>rect[0]+4 and rect[3]>rect[1]+4:
+            crop = c.im.crop(rect).filter(ImageFilter.GaussianBlur(radius*self.ss))
+            c.im.paste(crop,rect[:2])
+
+    def _shoulder(self,c,t,view):
+        a = self.by_id[view.shot.foreground]
+        if not a.visible(t):
+            return
+        primary = next((n for n in view.shot.targets if n in self.by_id),None)
+        st = a.state(t)
+        reference = self.by_id[primary].pos(t)[0] if primary else c.cam.x
+        side = -1 if st["x"] < reference else 1
+        width,height = self.W/(self.u*c.cam.z),self.H/(self.u*c.cam.z)
+        scale = st["s"]*1.58
+        st = dict(st,x=c.cam.x+side*width*.48,y=c.cam.y+height*.37+245*scale,s=scale)
+        # Leave the center and upper face area free using a side strip matte.
+        original = c.im.copy()
+        a.tk.draw(c,st)
+        w,h = c.im.size
+        amount = int(w * (.19 if self.H>self.W else .235))
+        for box in self.cinematic.subjects(view.shot,t,crop="head").values():
+            face = project_box(c.cam,self.W,self.H,self.u,box)
+            clear = face.left if side<0 else self.W-face.right
+            amount = max(0,min(amount,int((clear-22)*self.ss)))
+        if amount <= 0:
+            c.im,c.d = original,ImageDraw.Draw(original,"RGBA")
+            return
+        region = (0,int(h*.27),amount,h) if side<0 else (w-amount,int(h*.27),w,h)
+        patch = c.im.crop(region)
+        if c.cam.blur>.45:
+            patch = patch.filter(ImageFilter.GaussianBlur(min(3.,c.cam.blur*.85)*self.ss))
+        c.im = original
+        c.im.paste(patch,region[:2])
+        c.d = ImageDraw.Draw(c.im,"RGBA")
+
     # ------------------------------------------------------------ benda & ikon
+    def prop_position(self,p,t):
+        t0 = self.when(p)
+        t1 = self.when_end(p, "sampai", 1e9)
+        if t < t0 or t > t1 or (t == t1 and p.get("akhir_eksklusif")):
+            return None
+        x, y = p.get("x", 0), p.get("y", 0)
+        anch = p.get("ikut")
+        if anch and anch in self.by_id:
+            a = self.by_id[anch]
+            hx, hy = a.head_world(t)
+            x, y = hx + p.get("dx", 0), hy + p.get("dy", 0)
+        q = 1.0 if p.get("tetap") else e_back((t - t0) / 0.35, 2.0)
+        if "ke_x" in p or "ke_y" in p:
+            u = max(0., min(1., (t-t0)/max(.001,float(p.get("durasi", 1)))))
+            u = u*u*(3-2*u)
+            x += (p.get("ke_x", x)-x)*u
+            y += (p.get("ke_y", y)-y)*u
+        s = p.get("skala", 1.0) * q
+        if p.get("melayang"):
+            y -= (t - t0) * float(p["melayang"])
+        if p.get("goyang"):
+            x += math.sin(t * 9) * float(p["goyang"])
+        return x,y,s,t-t0
+
+    def _draw_prop(self,c,t,p):
+        pos = self.prop_position(p,t)
+        if pos is not None:
+            x,y,s,elapsed = pos
+            BD.gambar(c,p["jenis"],x,y,s,p.get("rot",0),elapsed,
+                      **{k:v for k,v in p.items() if k in ("jam","warna","isi","buka","layar","on","alarm","pita","bergerak","aset")})
+
     def _props(self, c, t, lapis):
         for p in self.props:
-            if p.get("lapis", "depan") != lapis:
-                continue
-            t0 = self.when(p)
-            t1 = self.when_end(p, "sampai", 1e9)
-            if t < t0 or t > t1 or (t == t1 and p.get("akhir_eksklusif")):
-                continue
-            x, y = p.get("x", 0), p.get("y", 0)
-            anch = p.get("ikut")
-            if anch and anch in self.by_id:
-                a = self.by_id[anch]
-                hx, hy = a.head_world(t)
-                x, y = hx + p.get("dx", 0), hy + p.get("dy", 0)
-            q = 1.0 if p.get("tetap") else e_back((t - t0) / 0.35, 2.0)
-            if "ke_x" in p or "ke_y" in p:
-                u = max(0., min(1., (t-t0)/max(.001,float(p.get("durasi", 1)))))
-                u = u*u*(3-2*u)
-                x += (p.get("ke_x", x)-x)*u
-                y += (p.get("ke_y", y)-y)*u
-            s = p.get("skala", 1.0) * q
-            if p.get("melayang"):
-                y -= (t - t0) * float(p["melayang"])
-            if p.get("goyang"):
-                x += math.sin(t * 9) * float(p["goyang"])
-            BD.gambar(c, p["jenis"], x, y, s, p.get("rot", 0), t - t0, **{k: v for k, v in p.items() if k in ("jam", "warna", "isi", "buka", "layar", "on", "alarm", "pita", "bergerak", "aset")})
+            if p.get("lapis","depan") == lapis and not (self.cinematic and p.get("id") in self.cinematic.foreground):
+                self._draw_prop(c,t,p)
 
     def _icons(self, c, t, states):
         for a in self.actors:
@@ -934,7 +1027,7 @@ class Adegan:
         k = self.u * cam.z
         return (self.W / 2 + (x - cam.x) * k, self.H / 2 + (y - cam.y) * k)
 
-    def _overlay(self, t, cam, states):
+    def _overlay(self, t, cam, states, view=None):
         S = ScreenCanvas(self.W, self.H, self.ss)
         any_ = False
         # balon bicara
@@ -948,7 +1041,14 @@ class Adegan:
             if a is None:
                 continue
             hx, hy = a.head_world(t)
-            sx, sy = self._screen_pt(cam, hx, hy)
+            if view:
+                sx,sy = project(cam,self.W,self.H,self.u,hx,hy)
+                # When a reaction is held after the speaker is framed out,
+                # keep its line readable without a floating tail in the middle.
+                sx = clamp(sx,self.W*.13,self.W*.87)
+                sy = clamp(sy,self.H*.20,self.H*.79)
+            else:
+                sx, sy = self._screen_pt(cam, hx, hy)
             self._balon(S, b, sx, sy, q, t - t0, a)
             any_ = True
         for tk in self.teks:
