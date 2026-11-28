@@ -245,6 +245,13 @@ class Aktor:
                 elapsed = t - mv["t0"]
                 duration = mv["t1"] - mv["t0"]
                 st["hop"] = lerp(mv["y0"], mv["y1"], p) - y - .5 * mv["gravity"] * elapsed * (duration - elapsed)
+            if getattr(self.sc,"scale_mode",None) == "v13.1" and st["sit"] > 0 and self.sc.director:
+                for a,b,ground in self.sc.director.seat_floors.get(self.id, ()):
+                    if a <= t < b:
+                        actor_scale = scale * self.tk.p["skala"]
+                        offset = (ground - y) / actor_scale * st["sit"]
+                        st["feet"] = [(fx,fy+offset) for fx,fy in st["feet"]]
+                        break
             self._entrance(st, t)
             return st
         pose_name = d.get("pose", "diam")
@@ -448,6 +455,10 @@ class Aktor:
 # =================================================================== ADEGAN
 class Adegan:
     def __init__(self, spec, W, H, start, end, fps, film, idx=0):
+        self.scale_mode = spec.get("world_scale", getattr(film, "proj", {}).get("world_scale"))
+        if self.scale_mode == "v13.1":
+            from world_scale import scale_prop
+            spec = {**spec, "benda":[scale_prop(prop) for prop in spec.get("benda", [])]}
         self.s = spec
         self.W, self.H = W, H
         self.start, self.end = start, end
@@ -458,6 +469,8 @@ class Adegan:
         self.u = H / 1080.0 if W >= H else W / 1080.0 * 1.25
         self.ss = film.ss
         self.opts = dict(spec.get("opsi", {}))
+        if self.scale_mode == "v13.1":
+            self.opts["world_scale"] = self.scale_mode
         for k in ("waktu", "jam", "papan", "warna", "alarm", "papan_tulis", "selimut", "lampu_nyala", "meja_depan"):
             if k in spec:
                 self.opts[k] = spec[k]
@@ -933,10 +946,17 @@ class Adegan:
         for a in order:
             if view and a.id == view.shot.foreground and view.shot.type in ("over_the_shoulder","point_of_view"):
                 continue
+            aperture = self._cabin_aperture(c,a,tt) if self.scale_mode == "v13.1" else None
+            previous = c.im.copy() if aperture else None
             st = a.draw(c, tt, lv, grips)
+            if previous is not None:
+                mask = Image.new("L",c.im.size)
+                ImageDraw.Draw(mask).polygon(aperture,fill=255)
+                c.im = Image.composite(c.im,previous,mask)
+                c.d = ImageDraw.Draw(c.im,"RGBA")
             if st:
                 states[a.id] = st
-                if view and view.focus and cam.blur > .8 and view.focus.get(a.id,0.) < .999:
+                if not aperture and view and view.focus and cam.blur > .8 and view.focus.get(a.id,0.) < .999:
                     self._peripheral_softness(c,a,st,tt,view,min(1.25,cam.blur*.32)*(1-view.focus.get(a.id,0.)))
         self._props(c, tt, "depan")
         if self.director:
@@ -963,6 +983,23 @@ class Adegan:
             img = img.convert("RGB")
         img = self._fx(img, tt)
         return img
+
+    def _cabin_aperture(self, canvas, actor, t):
+        if not self.v13 or not self.director:
+            return None
+        for name, a, b, *_ in self.director.riders.get(actor.id, ()):
+            if not a <= t < b:
+                continue
+            prop = self.director.props[name]
+            if not prop.get("scale_vehicle") or prop["jenis"] in ("sepeda","motor"):
+                return None
+            pos = self.prop_position(prop,t)
+            if pos is None:
+                return None
+            from world_scale import vehicle_window
+            transform = BD._T(pos[0],pos[1],pos[2],prop.get("rot",0))
+            return [canvas.P(*transform(x,y)) for x,y in vehicle_window(prop["jenis"])]
+        return None
 
     def _peripheral_softness(self,c,actor,st,t,view,radius):
         # Keep the face, hair, and neckline sharp even for peripheral actors.
@@ -1049,20 +1086,29 @@ class Adegan:
         if pos is not None:
             x,y,s,elapsed = pos
             style = {k:v for k,v in p.items() if k in ("jam","warna","isi","buka","layar","on","alarm","pita","bergerak","aset")}
+            for field in ("stretch_x","scale_vehicle"):
+                if field in p:
+                    style[field] = p[field]
             angle = p.get("rot",0)
             if self.physics:
                 name = p.get("id")
                 if (point := self.physics.position(name,t)) is not None:
                     angle += point[2]
-                if name in self.director.doors:
-                    style["stretch_x"] = 1 - .9 * self.director.openness(name,t)
+                if name in self.director.doors and (self.scale_mode == "v13.1" or p["jenis"].startswith("custom_")):
+                    style["stretch_x"] = style.get("stretch_x",1) * (1 - .9 * self.director.openness(name,t))
                 if name in self.director.motion:
                     style["bergerak"] = any(start <= t < end for start,end,_,_ in self.director.motion[name])
             BD.gambar(c,p["jenis"],x,y,s,angle,elapsed,**style)
 
     def _props(self, c, t, lapis):
         for p in self.props:
-            if p.get("lapis","depan") == lapis and not (self.cinematic and p.get("id") in self.cinematic.foreground):
+            layer = p.get("lapis","depan")
+            if self.scale_mode == "v13.1" and self.v13 and self.director and p.get("scale_vehicle"):
+                active = any(name==p.get("id") and a<=t<b for records in self.director.riders.values()
+                             for name,a,b,*_ in records)
+                if active:
+                    layer = "belakang"
+            if layer == lapis and not (self.cinematic and p.get("id") in self.cinematic.foreground):
                 self._draw_prop(c,t,p)
 
     def _icons(self, c, t, states):

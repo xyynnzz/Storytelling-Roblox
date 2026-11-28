@@ -223,3 +223,7 @@ Baca `references/audio-v12.md` dan Voice Bible `assets/audio/voices.json`. AI me
 ## V13 Advanced Physics & Interaction Director PRO MAX
 
 Untuk adegan dengan benda bergerak, kontak, kendaraan, atau traversal yang memerlukan V13, baca `references/physics-v13.md`. Terapkan `physics_mode: v13` hanya pada adegan yang memerlukannya. Turunkan rute, desain blocking, target genggam, properti ber-ID, dan dependensi aksi dari maksud naskah. Untuk gerak yang melibatkan aktor lain, periksa lane, arah hadap, jarak dan kepemilikan tangan sebelum menyusun timing. Pastikan kamera memberi waktu agar penonton melihat akibat tindakan. Pakai batas fisika untuk menguji rencana dan sesuaikan staging jika target tidak terjangkau. Pakai peristiwa fisik untuk foley dan pertahankan handoff audio resmi V12.
+
+## Standar visual V13.1
+
+Baca `references/visual-quality-v13.1.md` sebelum mengatur skala aset interaksi. Gunakan tinggi avatar dewasa sebagai unit bersama untuk ukuran prop, ground contact, anchor, collider, dan framing. Bedakan NPC ambien pada layer belakang dari NPC pemeran di bidang interaksi. Uji kamera tetap dan contact sheet sebelum menilai kualitas animasi atau membangun film panjang. Terapkan perbaikan bertahap sesuai persetujuan fase.

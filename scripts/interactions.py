@@ -13,7 +13,7 @@ from tokoh import HIP_Y, SIT_DROP, casting
 SURFACES = {"meja": -140, "sofa": -85, "kursi": -90}
 BASE_OFFSETS = {"gelas": 34, "buku": 46, "bola": 38, "kado": 38, "kertas": 46, "pensil": 42}
 SEATS = {"sofa": "depan", "kursi": "kanan"}
-PROP_STYLE = ("isi", "warna", "buka", "layar", "on", "pita", "aset", "bergerak")
+PROP_STYLE = ("isi", "warna", "buka", "layar", "on", "pita", "aset", "bergerak", "stretch_x")
 
 
 @dataclass(frozen=True)
@@ -45,6 +45,8 @@ class InteractionDirector:
         self.scene = scene
         self.world = scene.world_name
         config = spec.get("sutradara", {})
+        if getattr(scene,"scale_mode",None) == "v13.1":
+            config = {**config,"world_scale":"v13.1"}
         self.navigation = Navigation(self.world, scene.living, spec.get("benda", []), config)
         props = [p for p in spec.get("benda", []) if "id" in p]
         self.props = {p["id"]: p for p in props}
@@ -57,6 +59,7 @@ class InteractionDirector:
         self.locations = {}
         self.busy = {}
         self.seated = {}
+        self.seat_floors = {}
         self.pending = []
         self.contacts = []
         self.foley = []
@@ -246,6 +249,8 @@ class InteractionDirector:
             if actor not in self.seated:
                 raise ValueError(f"{actor} belum duduk")
             seat = self.seated.pop(actor)
+            if actor in self.seat_floors:
+                self.seat_floors[actor][-1][1] = t + .55
             self.cue(actor, t, pose="berdiri", baur=.55)
             self.foley.append((t + .32, "stand", actor))
             self.busy[actor] = t + .55
@@ -271,6 +276,9 @@ class InteractionDirector:
         self.cue(actor, end, pose=cue.get("pose", "duduk_santai"), hadap=cue.get("hadap", facing), baur=.55)
         self.foley.append((end + .55, "sit", actor))
         self.seated[actor] = seat
+        prop = self.props.get(seat, {})
+        if "scale_dimensions" in prop:
+            self.seat_floors.setdefault(actor, []).append([end,float("inf"),prop.get("y",self.navigation.floor)])
         self.busy[actor] = end + .55
         return end + .55
 

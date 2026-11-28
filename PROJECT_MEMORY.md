@@ -56,6 +56,12 @@ Checkpoint `9299870b884709a0ebb6711b1eeabd8d3693a69a` adalah dasar `main` saat p
 - Mode V13 opt-in memakai 120 Hz untuk body benda, perencana aksi berdependensi, serta event pada jam audio 48 kHz. Aset dan renderer lama dipakai kembali.
 - Showcase V13 memakai audio demo lokal yang berstatus preview dan fallback energi. VO resmi tetap disediakan pengguna.
 
+## V13.1 Visual & Animation Quality Overhaul
+
+- Phase 1 dari `a8d12338`, checkpoint `checkpoint/v13-before-v13.1`. Draft PR #5 V13 masih terbuka.
+- Preview 12 detik memakai skala opt-in `world_scale: v13.1`, kamera tetap dan pementasan yang sama untuk setiap perbandingan. Standar dimensi, audit 14 frame dan pemeriksaan kabin tersimpan pada dokumentasi V13.1.
+- Phase 2 dan fase berikutnya menunggu persetujuan Phase 1. Kebijakan VO V12 berlaku.
+
 ## Roadmap
 
 V11 kamera, V12 audio, V13 interaksi, V14 cuaca, V15 map dinamis, V16 AI director, V17 kontinuitas dan QC, V18 pipeline produksi.

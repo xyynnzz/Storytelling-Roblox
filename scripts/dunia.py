@@ -597,12 +597,25 @@ def rumah_depan_b(c, t, o):
     pohon(c, 1250, .8, HIJAU)
     c.set_depth(1.0)
     rumput(c, warna=(150, 214, 126))
-    rumah(c, 0, 900, 380, (255, 236, 206), (232, 112, 92))
-    c.rect(-72, -250, 72, 0, (168, 112, 70), OW, OUT)
-    c.ell(46, -120, 7, 7, KUNING, 3, OUT)
-    c.rect(-380, -300, -230, -170, (178, 212, 250), OW, OUT)
-    c.rect(230, -300, 380, -170, (178, 212, 250), OW, OUT)
-    c.line([(-305, -300), (-305, -170)], OUT, 3.4); c.line([(305, -300), (305, -170)], OUT, 3.4)
+    if o.get("world_scale") == "v13.1":
+        from world_scale import H, REFERENCE
+        w,h = REFERENCE["house_width"],REFERENCE["house_wall"]
+        door = REFERENCE["door_width"]/2
+        window = REFERENCE["window_height"]
+        c.rect(-w/2,-h,w/2,0,(255,236,206),OW,OUT)
+        c.poly([(-w/2-40,-h),(w/2+40,-h),(w/2-45,-h-.31*H),(-w/2+45,-h-.31*H)],(232,112,92),OW,OUT)
+        c.rect(-door,-REFERENCE["door_height"],door,0,(168,112,70),OW,OUT)
+        c.ell(door*.68,-.52*H,10,10,KUNING,3,OUT)
+        for x in (-w*.30,w*.30):
+            c.rect(x-window*.59,-1.25*H,x+window*.59,-1.25*H+window,(178,212,250),OW,OUT)
+            c.line([(x,-1.25*H),(x,-1.25*H+window)],OUT,3.4)
+    else:
+        rumah(c, 0, 900, 380, (255, 236, 206), (232, 112, 92))
+        c.rect(-72, -250, 72, 0, (168, 112, 70), OW, OUT)
+        c.ell(46, -120, 7, 7, KUNING, 3, OUT)
+        c.rect(-380, -300, -230, -170, (178, 212, 250), OW, OUT)
+        c.rect(230, -300, 380, -170, (178, 212, 250), OW, OUT)
+        c.line([(-305, -300), (-305, -170)], OUT, 3.4); c.line([(305, -300), (305, -170)], OUT, 3.4)
     c.poly([(-120, 0), (120, 0), (260, 420), (-260, 420)], (238, 224, 196), OW, OUT)
     for i in range(-9, 10):
         if abs(i * 56) > 230 or True:

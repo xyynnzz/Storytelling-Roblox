@@ -8,3 +8,5 @@ output/
 
 **/input/voiceover/
 **/out/voice-cache/
+
+/templates/preview-v13.1/*/out/

@@ -8,6 +8,10 @@ def draw(kind,c,f,s,t,warna=None,on=True,**kw):
     def line(a,b,color=dark,w=5): c.line([f(*a),f(*b)],color,w*s,False)
     def disk(x,y,r,color): c.ell(*f(x,y),r*s,r*s,color,3*s,OUT)
     def poly(pts,color): c.poly([f(*p) for p in pts],color,3*s,OUT)
+    if kw.get("scale_vehicle"):
+        from world_scale import draw_vehicle
+        draw_vehicle(kind,c,f,s,t,warna,kw.get("bergerak",False))
+        return
     if kind in ('mobil','bus','truk','sepeda','motor'):
         if kind in ('sepeda','motor'):
             for x in (-105,105): disk(x,-40,40,dark); disk(x,-40,30,white)

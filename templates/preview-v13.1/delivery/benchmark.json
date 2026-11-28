@@ -1,0 +1,21 @@
+{
+  "seconds_of_content": 12,
+  "dimensions": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "workers": 3,
+  "quality": "draft",
+  "method": "Wall time and peak aggregate process-tree RSS, one fresh render in each mode.",
+  "legacy_v13": {
+    "seconds": 14.773,
+    "peak_rss_mib": 1028.0,
+    "exit_code": 0
+  },
+  "phase_1_v13_1": {
+    "seconds": 14.799,
+    "peak_rss_mib": 1029.36,
+    "exit_code": 0
+  }
+}

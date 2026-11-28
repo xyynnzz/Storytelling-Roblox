@@ -39,3 +39,7 @@ Mode opsional `audio_mode: v12` menyiapkan dialog bersuara dan menghubungkan tim
 ### Advanced Physics & Interaction Director PRO MAX V13
 
 Mode opt-in `physics_mode: v13` menambahkan simulasi body 2D, rencana aksi berdependensi, traversal Mountain Adventure, kursi dan kendaraan, audio material dan snapshot world state pada renderer Classic 2D. [Panduan V13](references/physics-v13.md) · [Showcase V13](templates/showcase-v13/README.md)
+
+### V13.1 Visual & Animation Quality Overhaul
+
+Phase 1 menyediakan standar skala dunia opt-in melalui `world_scale: v13.1`. [Preview 12 detik](templates/preview-v13.1/README.md) · [Standar visual dan audit](references/visual-quality-v13.1.md)

@@ -1,0 +1,40 @@
+# V13.1 Visual & Animation Quality Overhaul
+
+## Audit V13
+
+Baseline adalah commit `a8d12338a07fd09e8178db5323a6c92995187c35` dari Draft PR #5. Contact sheet diambil dari file MP4 yang dikirim pada V13, dengan dua frame per adegan. [Bukti frame audit](../templates/preview-v13.1/delivery/v13-audit-contact-sheet.jpg)
+
+| Prioritas | Temuan yang terlihat | Sumber di renderer |
+|---|---|---|
+| 1 | Mobil sekitar setengah tinggi badan dan penumpang tampak berada di depan kabin. Pintu rumah dan meja terlalu pendek. | Geometry kendaraan V96 memakai badan 320 × 195 unit untuk avatar 456 unit. Rumah depan memakai pintu 250 unit. Meja dan kursi memakai angka terpisah dari rig. Collider, anchor, dan box kamera mengikuti ukuran yang berbeda. |
+| 1 | Siluet NPC ambien tampak mini saat berada di dekat karakter. | `crowd.py` menggambar rig 265 unit dengan faktor .48–.72 pada depth 1. NPC yang memakai preset karakter penuh berasal dari `Aktor` dan mengikuti skala berbeda. |
+| 2 | Duduk tampak kaku dan kursi hampir hilang di balik badan. Gelas terlihat dekat ujung tangan, tetapi frame saja belum memastikan hold serta release. | `interactions.py` memetakan tinggi dudukan ke hip rig. `tokoh.py` dan `sideview.py` punya pose duduk terpisah. Kontak memakai solver jangkauan pada waktu tertentu. Kualitas transisi perlu ditinjau pada playback. |
+| 2 | Banyak frame menangkap mata tertutup. | `animation.blink` pada V10 menaikkan input ke easing setelah pusat kedipan. Nilai di-clamp ke 1 sehingga mata dapat tetap tertutup sampai siklus berikutnya. Disimpan untuk fase animasi setelah persetujuan Phase 1. |
+| 3 | Kelompok saling menutupi dan bidang gambar kadang memotong anggota badan, terutama close-up gelas. | Gambar aktor diurutkan berdasarkan layer dan y, sementara staging menempatkan beberapa subjek pada jalur layar sama. Kamera V11 membingkai dari siluet perkiraan dan insert properti. Physics/navigation mengatur footprint di koordinat dunia, sehingga lulus collider belum menjamin jarak pada layar. |
+| 3 | Lingkungan datar dan kedalaman bayangan terbatas. | Layer map V13 banyak memakai blok dengan panel berulang dan warna seragam. Kedalaman Canvas dan contact shadow sudah ada, namun arah cahaya, material, dan pemisahan layer belum ditata untuk setiap shot. |
+
+## Standar skala Phase 1
+
+`H` adalah 456 unit dari lantai ke puncak kepala dasar avatar dewasa, sebelum topi dan rambut. Preset, aksesori dan proporsi rig dipertahankan. Depth menggambarkan letak subjek dari kamera. Skala geometris menggambarkan ukuran aset di jalur interaksi.
+
+| Kategori | Referensi di bidang interaksi |
+|---|---|
+| Avatar / NPC | Avatar 1 H, NPC ambien dewasa sekitar .86–.95 H sebelum proyeksi depth. Preset anak tetap menggunakan skala desainnya. |
+| Pintu / jendela / rumah | Tinggi pintu 1,30 H, lebar .58 H, tinggi jendela .64 H, lebar rumah 3,65 H, tinggi dinding 1,67 H. Patokan gerbang gedung mengikuti ketinggian lantai sekitar 1,70 H. |
+| Meja / kursi / sofa | Permukaan meja .52 H. Kursi dudukan .25 H, sandaran .57 H, sofa dudukan .30 H, punggung .56 H. |
+| Kasur / lemari | Lebar kasur 1,80 H, kasur sekitar .41 H dari lantai pada prop stok. Lemari 1,40 H tinggi. |
+| Mobil / kendaraan lainnya | Mobil panjang 2,80 H dan tinggi .96 H. Bus, truk, sepeda motor dan sepeda memiliki profil tersendiri. Kendaraan tertutup memakai posisi kursi dan bukaan kaca yang terikat ke geometri kendaraan. |
+| Jalur / alam / Obby | Lebar jalan City Park 1,25 H pada bidang layar, trotoar sekitar .38 H, patokan pohon 1,65 H. Kenaikan tangga Mountain Adventure .155 H, panjang segmen jembatan .31 H, lebar batu .42 H. |
+| Benda pegang | Gunakan .18 H sebagai patokan diameter atau lebar barang kecil. Siluet, fungsi, dan jangkauan tangan menentukan ukuran akhir. |
+
+Gunakan `"world_scale":"v13.1"` pada proyek atau satu adegan. Prop standar memiliki rasio bersama untuk proyeksi, footprint navigasi dan box kamera. Bila definisi body fisika sudah tersedia, ukuran dan center body mengikuti profil yang sama. Aset kustom dapat mengisi `dimensions_h:[width,height]` dan `camera_box` dalam koordinat lokal asal untuk mendapatkan transform yang sama. Gunakan `world_scale:false` per prop untuk miniatur atau blocking manual. Offset grip aset yang dinormalisasi ditransformasi bersama titik asal. Kamera V11 memakai box lokal berskala. Kamera preview ini dikunci agar skala mudah dibandingkan.
+
+Kendaraan fase pertama memakai slot `seat:"driver"` atau `"passenger"` dan proyeksi bukaan kaca yang membatasi gambar penumpang pada kendaraan tertutup. Koordinat `seat:[x,y]` tetap merupakan override dalam satuan dunia. Chair dan sofa yang diskalakan memakai tinggi dudukan untuk posisi hip dan menjaga kaki dekat permukaan. Fase ini meninjau pose diam setelah duduk. Gerak turun ke kursi dan masuk kendaraan mendapat peninjauan tersendiri pada fase interaksi.
+
+Perubahan visual bawaan dipusatkan pada kendaraan stok, prop furnitur, fasad Rumah Depan, jalan City Park, meja latar kafe, dan NPC ambien. Standar skala kategori lain menjadi acuan authoring. Detail grafis seluruh arsitektur dan vegetasi masih mengikuti map yang ada. Penyesuaian model aset map, cahaya, interaksi dan kamera untuk seluruh scene mengikuti checkpoint masing-masing.
+
+## Pemeriksaan penerimaan
+
+- Pakai pementasan, kamera, durasi, dan rasio yang sama untuk perbandingan. Periksa siluet karakter, kaki terhadap lantai, kabin terhadap penumpang, top meja terhadap lengan, dan jarak antar subjek pada layar.
+- Bandingkan koordinat layar dengan anchor serta collider dunia. Periksa pose khusus dari depan dan samping bila cukup ruang render.
+- Pisahkan hasil pengujian otomatis dari penilaian visual. Preview 12 detik dan frame tambahan kabin dipakai untuk evaluasi Phase 1. Mata tertutup dan pose statis pada beberapa sampel dikonfirmasi sebagai pekerjaan fase animasi, dengan persetujuan sebagai prasyarat.

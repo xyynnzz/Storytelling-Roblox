@@ -76,7 +76,17 @@ def background(name,c,t,o):
                 for dx in (-190,0,190): d.blok(c,x+dx,-80,110,160,col); c.ell(x+dx,-285,43,43,(245,215,185),3,OUT)
                 d.papan_nama(c,x,-570,500,60,['OUTFIT','AVATAR','ACCESSORIES'][i%3],PUTIH,35)
             elif name=='cafe_game':
-                d.jendela(c,x,-600,350,300,o); d.blok(c,x,0,80,150,(130,90,70)); d.blok(c,x,-150,300,35,(235,190,140)); d.papan_nama(c,x,-680,350,55,'BLOCK CAFE',PUTIH,32)
+                d.jendela(c,x,-600,350,300,o)
+                if not o.get("furniture_backdrop",True):
+                    pass
+                elif o.get("world_scale") == "v13.1":
+                    from world_scale import H, FURNITURE
+                    width, height = FURNITURE["meja"][:2]
+                    d.blok(c,x,0,.23*H,height*H,(130,90,70))
+                    d.blok(c,x,-height*H,width*H,23,(235,190,140))
+                else:
+                    d.blok(c,x,0,80,150,(130,90,70)); d.blok(c,x,-150,300,35,(235,190,140))
+                d.papan_nama(c,x,-680,350,55,'BLOCK CAFE',PUTIH,32)
             else:
                 h=350+(i%4)*90; d.blok(c,x,0,620,h,col); c.rect(x-55,-150,x+55,0,(70,85,110),4,OUT)
                 for dx in (-210,0,210): c.rect(x+dx-40,-h+65,x+dx+40,-h+145,(230,245,255),3,OUT)

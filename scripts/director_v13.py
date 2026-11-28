@@ -279,7 +279,12 @@ class ActionDirector(InteractionDirector):
     def seat(self, action, actor, t, cue):
         if action == "duduk" and cue["ke"] in self.motion:
             x,y = self.position(cue["ke"], t)
-            cue = {**cue, "posisi":[x + cue.get("offset_x", 0), y + cue.get("offset_y", 42)]}
+            prop = self.props[cue["ke"]]
+            offset_y = 42
+            if "scale_dimensions" in prop:
+                from world_scale import SURFACES, HIP_Y, SIT_DROP
+                offset_y = -SURFACES[prop["jenis"]]*prop["skala"] - (HIP_Y+SIT_DROP)*self.scale(actor) + 1
+            cue = {**cue, "posisi":[x + cue.get("offset_x", 0), y + cue.get("offset_y", offset_y)]}
         return super().seat(action, actor, t, cue)
 
     def vehicle_seat(self, actor, t, row):
@@ -289,11 +294,18 @@ class ActionDirector(InteractionDirector):
             raise ValueError("Target bukan kendaraan")
         if action == "board":
             x,y = self.position(target,t) or (vehicle.get("x",0), vehicle.get("y",0))
-            offset = tuple(row.get("seat", (0, 34)))
+            if vehicle.get("scale_vehicle") and not isinstance(row.get("seat"),(list,tuple)):
+                from world_scale import vehicle_seat
+                offset = vehicle_seat(vehicle["jenis"],row.get("seat","driver"),vehicle.get("skala",1),self.scale(actor))
+            else:
+                offset = tuple(row.get("seat", (0, 34)))
             if any(r[0] == target and r[3] == offset and r[2] > t
                    for name, records in self.riders.items() if name != actor for r in records):
                 raise ValueError("Kursi kendaraan sudah terisi")
-            end = self.move(actor,t,(x+offset[0],y+offset[1]),"jalan",row,ignore=(target,))
+            cue = row
+            if vehicle.get("scale_vehicle") and "duration" in row:
+                cue = {**row, "durasi":row["duration"]}
+            end = self.move(actor,t,(x+offset[0],y+offset[1]),"jalan",cue,ignore=(target,))
             self.cue(actor,end,pose="duduk_santai",hadap="depan",baur=.25)
             self.riders.setdefault(actor, []).append([target,end,self.scene.dur+.1,offset,(x,y)])
             return end+.25
@@ -303,7 +315,10 @@ class ActionDirector(InteractionDirector):
         record = records[-1]
         record[2] = t
         x,y = self.position(target,t) or record[4]
-        goal = tuple(row.get("to", (x-225,y+50)))
+        if vehicle.get("scale_vehicle"):
+            goal = tuple(row.get("to",(x+record[3][0],y+vehicle["camera_box"][2]*.17*vehicle.get("skala",1)+65)))
+        else:
+            goal = tuple(row.get("to", (x-225,y+50)))
         self.cue(actor,t,pose="berdiri",ke_x=goal[0],ke_y=goal[1],durasi=.8,gaya="jalan",
                  _origin=(x+record[3][0],y+record[3][1]))
         self.pending.append((t+.8,actor,goal))
