@@ -211,11 +211,18 @@
       "tokoh": [
         {
           "id": "key",
-          "x": 140,
+          "x": -110,
           "hadap": "kanan",
           "aksi": [
             {
-              "t": 10.5,
+              "t": 10,
+              "ke_x": 1190,
+              "ke_y": -420,
+              "durasi": 0.85,
+              "gaya": "lompat"
+            },
+            {
+              "t": 11.0,
               "pose": "sorak",
               "ekspresi": "semangat"
             }
@@ -223,6 +230,17 @@
         }
       ],
       "interaksi": [
+        {
+          "t": 0.65,
+          "tokoh": "key",
+          "aksi": "lari",
+          "ke": [
+            140,
+            0
+          ],
+          "durasi": 1.42,
+          "hadap": "kanan"
+        },
         {
           "t": 2.25,
           "tokoh": "key",
@@ -285,20 +303,34 @@
           "x": 80,
           "hadap": "kanan",
           "ekspresi": "senang",
-          "aksi": []
+          "aksi": [
+            {
+              "t": 0.15,
+              "ke_x": 350,
+              "durasi": 3.7,
+              "gaya": "jalan"
+            }
+          ]
         },
         {
           "id": "key",
           "x": -210,
           "hadap": "kanan",
           "ekspresi": "senang",
-          "aksi": []
+          "aksi": [
+            {
+              "t": 0.25,
+              "ke_x": 50,
+              "durasi": 3.9,
+              "gaya": "jalan"
+            }
+          ]
         }
       ],
       "interaksi": [],
       "kamera": {
         "mode": "v11",
-        "genre": "adventure"
+        "genre": "horror"
       },
       "musik": "auto",
       "transisi": {

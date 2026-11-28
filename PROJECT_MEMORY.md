@@ -30,8 +30,6 @@ Checkpoint `9299870b884709a0ebb6711b1eeabd8d3693a69a` adalah dasar `main` saat p
 - Showcase 70 detik, 23 shot, 2.100 frame 1080p30, H.264 dan AAC lolos dekode penuh. Contact sheet dan frame edit diperiksa visual. Musik dan efek suara bawaan dipakai bersama balon dialog.
 - Benchmark draf tiga pekerja mengukur V10.1 101.17 detik dan 1218.3 MiB, lalu V11 166.50 detik dan 1230.9 MiB. RSS adalah agregat puncak sampel proses renderer, pekerja, dan encoder.
 - Batasan meliputi estimasi siluet, depth dan sudut perspektif simulasi 2D, serta deteksi pembicara dari cue. Rencana V12 adalah menyatukan timestamp dialog dan narasi dengan track pembicara serta mixer audio per adegan.
-- Draft PR menunggu persetujuan showcase sebelum merge.
-
 - PR #3 merged into main at `abf5139d2be8ed8c6ce317eddda2e1a2a137d2a9`. The `checkpoint/v11-before-v12` branch points to this commit.
 
 ## V12 Advanced Audio Director PRO

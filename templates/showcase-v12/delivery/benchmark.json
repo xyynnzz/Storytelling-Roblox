@@ -1,0 +1,29 @@
+{
+  "fps": 30,
+  "dimensions": [
+    1920,
+    1080
+  ],
+  "seconds_of_content": 100,
+  "jobs": 3,
+  "quality": "draft",
+  "footage_revision": "same project before the final Mountain Obby and forest blocking edits",
+  "rss_unit": "MiB, aggregate peak RSS sampled across process tree",
+  "v11": {
+    "seconds": 161.95,
+    "peak_rss_mib": 1192.13,
+    "exit_code": 0
+  },
+  "v12": {
+    "seconds": 185.21,
+    "peak_rss_mib": 1138.31,
+    "exit_code": 0
+  },
+  "render_seconds_change_pct": 14.36,
+  "render_peak_rss_change_pct": -4.51,
+  "final_v12_audio_mix_with_mux": {
+    "seconds": 20.53,
+    "peak_rss_mib": 532.59,
+    "exit_code": 0
+  }
+}

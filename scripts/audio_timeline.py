@@ -251,6 +251,11 @@ def apply_voices(windows, scenes, camera, timeline):
         options = dict(spec.get("kamera", {}))
         if options.get("mode", camera) != "v11" or options.get("audio_dialogue") is False:
             continue
+        story_genre = spec.get("genre", "daily_life")
+        options.setdefault("genre", {"daily life":"daily_life", "horror":"horror",
+                                     "suspense":"horror", "emotional":"drama", "drama":"drama",
+                                     "action":"adventure", "adventure":"adventure",
+                                     "comedy":"comedy"}.get(story_genre, "daily_life"))
         origin = samples(windows[idx][0])
         options["dialogue"] = [
             dict(start=(c["start"] - origin) / RATE, end=(c["end"] - origin) / RATE,

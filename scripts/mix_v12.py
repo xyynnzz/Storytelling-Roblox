@@ -144,7 +144,10 @@ def cues_for(film, args):
             mood = MOOD.get(spec.get("genre"), "santai") if music == "auto" else music
             if mood not in legacy.MOODS:
                 raise ValueError(f"Genre musik invalid: {mood}")
-            scope.append(dict(bus="music", kind=mood, start=0, end=scene.dur, gain=1))
+            sec_per_beat = 60 / legacy.MOODS[mood]["bpm"]
+            scope.append(dict(bus="music", kind=mood, start=0, end=scene.dur, gain=1,
+                              beat_markers=[samples(scene.start) + samples(i * sec_per_beat)
+                                            for i in range(int(np.ceil(scene.dur / sec_per_beat)))]))
         scope += spec.get("audio_cues", [])
         for row in scope:
             start = samples(scene.start) + samples(row["start"])
