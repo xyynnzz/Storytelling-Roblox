@@ -73,10 +73,13 @@ class Film:
         self.scenes = []
         self.interactive_items = {}
         self.interactive_actors = {}
+        self.v13_state = {}
         for i, (sc, (a, b)) in enumerate(zip(sp, self.ts)):
             cls = Komik if sc.get("tipe") == "komik" else Adegan
             scene = cls(dict(sc), self.W, self.H, a, b, self.fps, self, i)
             self.scenes.append(scene)
+            if getattr(scene,"physics",None):
+                self.v13_state[scene.world_name] = scene.physics.state_end
             if cls is Adegan and scene.director:
                 self.interactive_items = scene.director.persistent
                 for actor in scene.actors:

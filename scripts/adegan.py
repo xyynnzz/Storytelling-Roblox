@@ -130,12 +130,14 @@ class Aktor:
                 self.keys.append(st)
             if "ke_x" in a or "ke_y" in a or "ke_x_rel" in a:
                 # posisi awal gerak = posisi terakhir (hasil gerak sebelumnya)
-                px, py = self._pos_end(cur)
+                px, py = a.get("_origin", self._pos_end(cur))
                 tx = a["ke_x"] if "ke_x" in a else (px + a["ke_x_rel"] if "ke_x_rel" in a else px)
                 ty = a.get("ke_y", py)
                 dur = float(a.get("durasi", max(0.4, abs(tx - px) / 300.0)))
                 gaya = a.get("gaya", "jalan" if abs(tx - px) > 20 else "geser")
                 move = dict(t0=t, t1=t + dur, x0=px, y0=py, x1=tx, y1=ty, gaya=gaya)
+                if "_gravity" in a:
+                    move["gravity"] = a["_gravity"]
                 if "_rute" in a:
                     move["route"] = a["_rute"]
                     move["lengths"] = path_lengths(move["route"])
@@ -186,6 +188,12 @@ class Aktor:
         return d
 
     def pos(self, t):
+        if getattr(self.sc, "v13", False) and self.sc.director:
+            director = self.sc.director
+            for name, start, end, offset, base in director.riders.get(self.id, ()):
+                if start <= t < end:
+                    x,y = director.position(name,t) or base
+                    return x+offset[0],y+offset[1],None,0.,None
         x, y = self.x0, self.y0
         gaya, p, mv = None, 0.0, None
         for m in self.moves:
@@ -233,6 +241,10 @@ class Aktor:
                       talk=talk, squash=(1.0, 1.0), ransel=d.get("ransel"),
                       tali_ransel=d.get("tali_ransel", d.get("ransel")), bawa=d.get("bawa"))
             self.animation.sample(st, t, mv, p, scale * self.tk.p["skala"])
+            if mv and "gravity" in mv:
+                elapsed = t - mv["t0"]
+                duration = mv["t1"] - mv["t0"]
+                st["hop"] = lerp(mv["y0"], mv["y1"], p) - y - .5 * mv["gravity"] * elapsed * (duration - elapsed)
             self._entrance(st, t)
             return st
         pose_name = d.get("pose", "diam")
@@ -455,15 +467,25 @@ class Adegan:
         self.world_name = DN.ALIAS.get(spec.get("latar", DN.DEFAULT_SET), spec.get("latar", DN.DEFAULT_SET))
         self.living = self.world_name in LW.MAPS and self.opts.get("living_world", True)
         self.director = None
-        enabled = spec.get("interaksi") is not None or getattr(film, "proj", {}).get("interaksi") == "v10.1"
+        self.physics = None
+        self.v13 = spec.get("physics_mode", getattr(film, "proj", {}).get("physics_mode")) == "v13"
+        enabled = self.v13 or spec.get("interaksi") is not None or getattr(film, "proj", {}).get("interaksi") == "v10.1"
         if enabled and spec.get("sutradara") is not False:
-            self.director = InteractionDirector(self, spec, getattr(film, "interactive_items", {}))
+            if self.v13:
+                from director_v13 import ActionDirector
+                self.director = ActionDirector(self, spec, getattr(film, "interactive_items", {}))
+            else:
+                self.director = InteractionDirector(self, spec, getattr(film, "interactive_items", {}))
         cast = self.director.actors.values() if self.director else spec.get("tokoh", [])
         self.actors = [Aktor(self, a, film.cast) for a in cast]
         self.by_id = {a.id: a for a in self.actors}
         self.props = [p for p in spec.get("benda", []) if not (self.director and p.get("kelola"))]
         if self.director:
             self.director.validate(self.by_id)
+        if self.v13 and self.director:
+            from director_v13 import PhysicsScene
+            prior = getattr(film, "v13_state", {})
+            self.physics = PhysicsScene(self, prior.get(self.world_name, {}))
         self.balon = spec.get("balon", []) + (self.director.dialogues if self.director else [])
         if getattr(film, "audio_v12", None) is not None:
             self.balon = []
@@ -479,6 +501,24 @@ class Adegan:
         self.efek = spec.get("efek", [])
         self.media = self._muat_media(spec.get("media", []))
         kam = spec.get("kamera", {})
+        if self.physics and kam.get("physics_beats", True) and "shots" not in kam:
+            kam = dict(kam)
+            beats = list(kam.get("beats", []))
+            last = -5.
+            for action in self.director.actions:
+                if action["action"] not in ("drive","obby","jump","open","handoff","high_five"):
+                    continue
+                time = action["start_sample"] / 48000
+                if time < .8 or time-last < 3. or time > self.dur-.9:
+                    continue
+                target = action.get("target")
+                if target in self.director.props or target in self.director.items:
+                    targets, kind = [target], "object"
+                else:
+                    targets, kind = [action["actor"]], "action"
+                beats.append(dict(start=time,kind=kind,targets=targets))
+                last = time
+            kam["beats"] = beats
         self.auto_follow = self.living and kam.get("auto_follow", not bool(kam.get("gerak")))
         self.follow_id = kam.get("follow_id", self.actors[0].id if self.actors else None)
         self._build_camera(kam)
@@ -981,6 +1021,10 @@ class Adegan:
         t1 = self.when_end(p, "sampai", 1e9)
         if t < t0 or t > t1 or (t == t1 and p.get("akhir_eksklusif")):
             return None
+        if self.physics and (point := self.physics.position(p.get("id"), t)) is not None:
+            return point[0],point[1],p.get("skala",1.0),t-t0
+        if self.physics and (point := self.director.position(p.get("id"), t)) is not None:
+            return point[0],point[1],p.get("skala",1.0),t-t0
         x, y = p.get("x", 0), p.get("y", 0)
         anch = p.get("ikut")
         if anch and anch in self.by_id:
@@ -1004,8 +1048,17 @@ class Adegan:
         pos = self.prop_position(p,t)
         if pos is not None:
             x,y,s,elapsed = pos
-            BD.gambar(c,p["jenis"],x,y,s,p.get("rot",0),elapsed,
-                      **{k:v for k,v in p.items() if k in ("jam","warna","isi","buka","layar","on","alarm","pita","bergerak","aset")})
+            style = {k:v for k,v in p.items() if k in ("jam","warna","isi","buka","layar","on","alarm","pita","bergerak","aset")}
+            angle = p.get("rot",0)
+            if self.physics:
+                name = p.get("id")
+                if (point := self.physics.position(name,t)) is not None:
+                    angle += point[2]
+                if name in self.director.doors:
+                    style["stretch_x"] = 1 - .9 * self.director.openness(name,t)
+                if name in self.director.motion:
+                    style["bergerak"] = any(start <= t < end for start,end,_,_ in self.director.motion[name])
+            BD.gambar(c,p["jenis"],x,y,s,angle,elapsed,**style)
 
     def _props(self, c, t, lapis):
         for p in self.props:
@@ -1226,7 +1279,7 @@ class Adegan:
             if a.t_in is not None and a.in_style:
                 g = a.in_style[0]
                 ev.append((self.start + a.t_in, "pop" if g == "pop" else ("boing" if g in ("jatuh", "lompat") else "step_a"), 0.8))
-            for m in a.moves:
+            for m in (() if self.physics else a.moves):
                 if a.animation and m["gaya"] in ("jalan", "lari"):
                     scale = a.s * a.tk.p["skala"] * a.disc(m["t0"]).get("skala", 1)
                     ev.extend((self.start + tt, "langkah", 0.5) for tt in contact_times(m, scale))

@@ -18,6 +18,9 @@ Read only the task row, then relevant callers and tests; expand when dependencie
 | V12 voice identity, providers and performance | assets/audio/voices.json, scripts/voice_v12.py, references/audio-v12.md |
 | V12 sample clock, lips and subtitles | scripts/audio_timeline.py, subtitles_v12.py, film.py (actor_mouth and caption), adegan.py (Aktor.draw), references/audio-master-timeline-v12.schema.json |
 | V12 sound design, mixing and delivery | scripts/mix_v12.py, audio.py, render.py, test_audio_v12.py, templates/showcase-v12/ |
+| V13 fixed timestep, collision, materials and replay | scripts/physics_v13.py, scripts/test_physics_v13.py, references/physics-v13.md |
+| V13 action, navigation, vehicle and physical events | scripts/director_v13.py, scripts/interactions.py, scripts/adegan.py (Aktor.pos and prop_position), scripts/quality_v13.py |
+| V13 camera, audio and showcase | scripts/adegan.py (physics beats), scripts/mix_v12.py (physical events), templates/showcase-v13/ |
 | Audio | scripts/audio.py, timing.py, film.py |
 | Render | scripts/render.py, film.py, media.py |
 | Script schema | references/format-adegan.md, templates/ |

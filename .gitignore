@@ -4,6 +4,7 @@ output/
 .env
 
 /templates/showcase-v12/out/
+/templates/showcase-v13/out/
 
 **/input/voiceover/
 **/out/voice-cache/

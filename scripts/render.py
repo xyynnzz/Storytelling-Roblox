@@ -76,6 +76,8 @@ def main():
     out = os.path.join(projdir, "out")
     os.makedirs(out, exist_ok=True)
     F = Film(projdir, ss=1 if a.draft else 2)
+    from director_v13 import export_physics
+    export_physics(F, out)
     for w in F.warnings:
         print("[PERIKSA]", w)
     timeline = F.camera_timeline()
@@ -120,6 +122,9 @@ def main():
     wd = os.path.join(out, "work")
     if F.audio_v12 is not None:
         wd = os.path.join(wd, F.visual_signature()[:16])
+    elif any(getattr(scene,"physics",None) for scene in F.scenes):
+        from voice_v12 import object_hash
+        wd = os.path.join(wd, object_hash([13,F.proj,F.ss])[:16])
     first, last = 0, F.N
     if a.scene is not None:
         if not 1 <= a.scene <= len(F.scenes):

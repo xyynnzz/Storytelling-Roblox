@@ -1,0 +1,917 @@
+{
+  "judul": "Storytelling Roblox V13",
+  "ukuran": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "kamera": "v11",
+  "animasi": "v10",
+  "physics_mode": "v13",
+  "audio_mode": "v12",
+  "audio_v12": {
+    "voiceover_mode": "preview",
+    "provider": "local",
+    "subtitle": {
+      "size": 38
+    }
+  },
+  "subtitle": true,
+  "musik": "auto",
+  "sfx": true,
+  "tokoh": {
+    "saka": "saka",
+    "dreams": "dreams",
+    "vanesa": "vanesa",
+    "vi": "vi",
+    "nuy": "nuy",
+    "mak": "mak",
+    "key": "key",
+    "bayu": "bayu",
+    "kiki": "kiki"
+  },
+  "adegan": [
+    {
+      "id": "lobi",
+      "latar": "lobi",
+      "durasi": 18,
+      "genre": "comedy",
+      "tokoh": [
+        {
+          "id": "saka"
+        },
+        {
+          "id": "nuy",
+          "x": -740,
+          "y": 195
+        },
+        {
+          "id": "bayu",
+          "x": 570,
+          "y": 170,
+          "npc": {
+            "start": 4,
+            "route": [
+              [
+                240,
+                170
+              ],
+              [
+                550,
+                170
+              ]
+            ]
+          }
+        },
+        {
+          "id": "kiki",
+          "x": 780,
+          "y": 0,
+          "npc": {
+            "start": 2,
+            "route": [
+              [
+                960,
+                0
+              ],
+              [
+                710,
+                0
+              ]
+            ]
+          }
+        }
+      ],
+      "actions": [
+        {
+          "id": "avoid",
+          "actor": "saka",
+          "action": "walk",
+          "start": 0.7,
+          "to": "akhir",
+          "duration": 4.5
+        },
+        {
+          "id": "beside",
+          "actor": "nuy",
+          "action": "walk",
+          "start": 1.2,
+          "to": [
+            680,
+            200
+          ],
+          "duration": 5.8
+        },
+        {
+          "id": "face",
+          "actor": "saka",
+          "action": "face",
+          "start": 7,
+          "to": "kiri"
+        }
+      ],
+      "benda": [
+        {
+          "id": "tumpukan",
+          "jenis": "kardus",
+          "x": -205,
+          "tetap": true
+        }
+      ],
+      "musik": "auto",
+      "transisi": {
+        "jenis": "potong"
+      },
+      "sutradara": {
+        "jalur_y": [
+          0,
+          250
+        ]
+      },
+      "dialogue": [
+        {
+          "id": "directions",
+          "speaker": "saka",
+          "start": 1.2,
+          "text": "Nuy, lewat samping peti. Gua duluan ya!",
+          "emotion": "excited"
+        },
+        {
+          "id": "reply",
+          "speaker": "nuy",
+          "start": 7.7,
+          "text": "Kau duluan aja. Aku tunggu jalurnya lega.",
+          "emotion": "happy"
+        }
+      ]
+    },
+    {
+      "id": "kafe",
+      "latar": "cafe_game",
+      "durasi": 18,
+      "genre": "comedy",
+      "tokoh": [
+        {
+          "id": "dreams"
+        },
+        {
+          "id": "saka"
+        }
+      ],
+      "actions": [
+        {
+          "id": "pull",
+          "actor": "saka",
+          "action": "pull",
+          "start": 0.1,
+          "target": "kursi_demo",
+          "to": [
+            690,
+            80
+          ],
+          "duration": 0.75
+        },
+        {
+          "id": "pickup",
+          "actor": "dreams",
+          "action": "pickup",
+          "start": 0.95,
+          "target": "minum",
+          "override": {
+            "t": 0.45,
+            "tokoh": "dreams",
+            "aksi": "ambil",
+            "benda": "minum"
+          }
+        },
+        {
+          "id": "use",
+          "actor": "dreams",
+          "action": "use",
+          "start": 3.9,
+          "target": "minum",
+          "duration": 0.85,
+          "after": [
+            "pickup"
+          ]
+        },
+        {
+          "id": "serve",
+          "actor": "dreams",
+          "action": "handoff",
+          "start": 5.1,
+          "target": "minum",
+          "to": "saka",
+          "override": {
+            "t": 3.25,
+            "tokoh": "dreams",
+            "aksi": "serahkan",
+            "benda": "minum",
+            "ke": "saka"
+          }
+        },
+        {
+          "id": "chair",
+          "actor": "saka",
+          "action": "sit",
+          "start": 10.1,
+          "target": "kursi_demo",
+          "override": {
+            "offset_y": 59,
+            "hadap": "kanan",
+            "durasi": 1.8
+          }
+        },
+        {
+          "id": "stand",
+          "actor": "saka",
+          "action": "stand",
+          "start": 14.5,
+          "after": [
+            "chair"
+          ]
+        }
+      ],
+      "benda": [
+        {
+          "id": "meja_saji",
+          "jenis": "meja",
+          "x": -130,
+          "lapis": "belakang",
+          "tetap": true
+        },
+        {
+          "id": "minum",
+          "jenis": "gelas",
+          "di_atas": "meja_saji",
+          "kelola": true,
+          "skala": 1.15
+        },
+        {
+          "id": "kursi_demo",
+          "jenis": "kursi",
+          "x": 755,
+          "y": 80,
+          "tetap": true,
+          "physics": {
+            "kind": "kinematic",
+            "material": "wood",
+            "half_size": [
+              46,
+              34
+            ],
+            "center": [
+              0,
+              -35
+            ]
+          }
+        }
+      ],
+      "musik": "auto",
+      "transisi": {
+        "jenis": "potong"
+      },
+      "dialogue": [
+        {
+          "id": "offer",
+          "speaker": "dreams",
+          "start": 4.1,
+          "text": "Gelasnya buat kamu, Saka.",
+          "emotion": "neutral"
+        },
+        {
+          "id": "thanks",
+          "speaker": "saka",
+          "start": 12.8,
+          "text": "Mantap. Kursinya juga pas.",
+          "emotion": "happy"
+        }
+      ]
+    },
+    {
+      "id": "gunung",
+      "latar": "obby",
+      "durasi": 18,
+      "genre": "adventure",
+      "tokoh": [
+        {
+          "id": "key",
+          "x": 140,
+          "y": 0
+        }
+      ],
+      "actions": [
+        {
+          "id": "cross",
+          "actor": "key",
+          "action": "obby",
+          "start": 0.9,
+          "to": [
+            2890,
+            -570
+          ]
+        },
+        {
+          "id": "look",
+          "actor": "key",
+          "action": "face",
+          "start": 14,
+          "to": "depan",
+          "after": [
+            "cross"
+          ]
+        }
+      ],
+      "benda": [],
+      "musik": "auto",
+      "transisi": {
+        "jenis": "potong"
+      },
+      "dialogue": [
+        {
+          "id": "steps",
+          "speaker": "key",
+          "start": 1.3,
+          "text": "Key naik pelan dulu. Batunya licin!",
+          "emotion": "nervous"
+        },
+        {
+          "id": "bridge",
+          "speaker": "key",
+          "start": 14.3,
+          "text": "Jembatannya kelihatan, nih!",
+          "emotion": "excited"
+        }
+      ]
+    },
+    {
+      "id": "mobil",
+      "latar": "kota",
+      "durasi": 18,
+      "genre": "adventure",
+      "tokoh": [
+        {
+          "id": "vanesa",
+          "x": -525,
+          "y": 115
+        },
+        {
+          "id": "vi",
+          "x": -685,
+          "y": 195
+        }
+      ],
+      "actions": [
+        {
+          "id": "board",
+          "actor": "vanesa",
+          "action": "board",
+          "start": 1,
+          "target": "car",
+          "duration": 1.6,
+          "seat": [
+            30,
+            35
+          ]
+        },
+        {
+          "id": "passenger",
+          "actor": "vi",
+          "action": "board",
+          "start": 3.1,
+          "target": "car",
+          "duration": 1.9,
+          "seat": [
+            -75,
+            38
+          ]
+        },
+        {
+          "id": "drive",
+          "actor": "vanesa",
+          "action": "drive",
+          "start": 5.6,
+          "target": "car",
+          "to": [
+            675,
+            0
+          ],
+          "duration": 6,
+          "after": [
+            "board",
+            "passenger"
+          ]
+        },
+        {
+          "id": "out",
+          "actor": "vanesa",
+          "action": "exit",
+          "start": 12.2,
+          "target": "car",
+          "to": [
+            890,
+            125
+          ],
+          "after": [
+            "drive"
+          ]
+        },
+        {
+          "id": "out2",
+          "actor": "vi",
+          "action": "exit",
+          "start": 13.6,
+          "target": "car",
+          "to": [
+            450,
+            115
+          ],
+          "after": [
+            "drive"
+          ]
+        }
+      ],
+      "benda": [
+        {
+          "id": "car",
+          "jenis": "mobil",
+          "x": -220,
+          "y": 0,
+          "skala": 0.9,
+          "lapis": "belakang",
+          "tetap": true,
+          "physics": {
+            "kind": "kinematic",
+            "material": "metal",
+            "half_size": [
+              144,
+              53
+            ],
+            "center": [
+              0,
+              -54
+            ]
+          }
+        }
+      ],
+      "musik": "auto",
+      "transisi": {
+        "jenis": "potong"
+      },
+      "sutradara": {
+        "jalur_y": [
+          0,
+          240
+        ]
+      },
+      "dialogue": [
+        {
+          "id": "ride",
+          "speaker": "vanesa",
+          "start": 6.2,
+          "text": "Pegangan, Vi. Kita jalan.",
+          "emotion": "neutral"
+        },
+        {
+          "id": "stop",
+          "speaker": "vi",
+          "start": 12.5,
+          "text": "Sampai.",
+          "emotion": "neutral"
+        }
+      ],
+      "kamera": {
+        "shots": [
+          {
+            "start": 0,
+            "end": 5.6,
+            "type": "wide",
+            "targets": [
+              "vanesa",
+              "vi",
+              "car"
+            ],
+            "movement": "hold"
+          },
+          {
+            "start": 5.6,
+            "end": 12.2,
+            "type": "wide",
+            "targets": [
+              "vanesa",
+              "vi",
+              "car"
+            ],
+            "movement": "group_tracking"
+          },
+          {
+            "start": 12.2,
+            "end": 18,
+            "type": "wide",
+            "targets": [
+              "vanesa",
+              "vi",
+              "car"
+            ],
+            "movement": "hold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bola",
+      "latar": "kota",
+      "durasi": 18,
+      "genre": "comedy",
+      "tokoh": [
+        {
+          "id": "mak",
+          "x": 320,
+          "y": 190
+        }
+      ],
+      "actions": [
+        {
+          "id": "release",
+          "actor": "mak",
+          "action": "drop",
+          "start": 1.8,
+          "target": "bola_cerita",
+          "velocity": [
+            370,
+            0
+          ]
+        },
+        {
+          "id": "reaction",
+          "actor": "mak",
+          "action": "pose",
+          "start": 4.6,
+          "pose": "mikir",
+          "duration": 1.4
+        }
+      ],
+      "benda": [
+        {
+          "id": "bola_cerita",
+          "jenis": "bola",
+          "x": -480,
+          "y": -470,
+          "skala": 0.72,
+          "tetap": true,
+          "physics": {
+            "kind": "dynamic",
+            "material": "rubber",
+            "half_size": [
+              27.36,
+              27.36
+            ],
+            "roll": true
+          }
+        }
+      ],
+      "musik": "auto",
+      "transisi": {
+        "jenis": "potong"
+      },
+      "physics": {
+        "material": "wood"
+      },
+      "dialogue": [
+        {
+          "id": "bounce",
+          "speaker": "mak",
+          "start": 6.1,
+          "text": "Lihat. Gua bilang juga bolanya bakal mantul.",
+          "emotion": "happy"
+        }
+      ]
+    },
+    {
+      "id": "rumah",
+      "latar": "ruang_tamu",
+      "durasi": 18,
+      "genre": "drama",
+      "tokoh": [
+        {
+          "id": "vanesa"
+        }
+      ],
+      "actions": [
+        {
+          "id": "door",
+          "actor": "vanesa",
+          "action": "open",
+          "start": 0.9,
+          "target": "pintu_demo",
+          "duration": 0.8
+        },
+        {
+          "id": "enter",
+          "actor": "vanesa",
+          "action": "walk",
+          "start": 1.9,
+          "to": [
+            -370,
+            125
+          ],
+          "duration": 1.4
+        },
+        {
+          "id": "book",
+          "actor": "vanesa",
+          "action": "pickup",
+          "start": 3.55,
+          "target": "buku_rak",
+          "override": {
+            "durasi": 0.75
+          },
+          "after": [
+            "enter"
+          ]
+        },
+        {
+          "id": "seat",
+          "actor": "vanesa",
+          "action": "sit",
+          "start": 4.4,
+          "target": "sofa_bawaan",
+          "after": [
+            "book"
+          ]
+        },
+        {
+          "id": "rise",
+          "actor": "vanesa",
+          "action": "stand",
+          "start": 11.5,
+          "after": [
+            "seat"
+          ]
+        },
+        {
+          "id": "close",
+          "actor": "vanesa",
+          "action": "close",
+          "start": 14,
+          "target": "pintu_demo",
+          "duration": 0.8
+        }
+      ],
+      "benda": [
+        {
+          "id": "pintu_demo",
+          "jenis": "custom_pintu",
+          "x": -495,
+          "y": 0,
+          "tetap": true,
+          "lapis": "belakang",
+          "aset": [
+            {
+              "shape": "box",
+              "coords": [
+                0,
+                -305,
+                105,
+                305
+              ],
+              "color": [
+                148,
+                104,
+                72
+              ]
+            },
+            {
+              "shape": "box",
+              "coords": [
+                10,
+                -289,
+                85,
+                150
+              ],
+              "color": [
+                171,
+                123,
+                82
+              ]
+            },
+            {
+              "shape": "ellipse",
+              "coords": [
+                83,
+                -125,
+                8,
+                8
+              ],
+              "color": [
+                225,
+                176,
+                90
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rak_demo",
+          "jenis": "custom_rak",
+          "x": -260,
+          "y": 0,
+          "tetap": true,
+          "lapis": "belakang",
+          "aset": [
+            {
+              "shape": "box",
+              "coords": [
+                -52,
+                -230,
+                104,
+                230
+              ],
+              "color": [
+                172,
+                128,
+                89
+              ]
+            },
+            {
+              "shape": "box",
+              "coords": [
+                -42,
+                -207,
+                84,
+                67
+              ],
+              "color": [
+                102,
+                72,
+                53
+              ]
+            },
+            {
+              "shape": "box",
+              "coords": [
+                -42,
+                -121,
+                84,
+                64
+              ],
+              "color": [
+                102,
+                72,
+                53
+              ]
+            }
+          ]
+        },
+        {
+          "id": "buku_rak",
+          "jenis": "buku",
+          "x": -252,
+          "y": -113,
+          "kelola": true,
+          "skala": 0.55
+        }
+      ],
+      "musik": "auto",
+      "transisi": {
+        "jenis": "potong"
+      },
+      "dialogue": [
+        {
+          "id": "house",
+          "speaker": "vanesa",
+          "start": 7.6,
+          "text": "Akhirnya bisa duduk sebentar.",
+          "emotion": "happy"
+        }
+      ]
+    },
+    {
+      "id": "akhir",
+      "latar": "kota",
+      "durasi": 18,
+      "genre": "comedy",
+      "tokoh": [
+        {
+          "id": "dreams",
+          "x": -580,
+          "y": 120
+        },
+        {
+          "id": "saka",
+          "x": -352,
+          "y": 120
+        },
+        {
+          "id": "mak",
+          "x": 310,
+          "y": 200
+        },
+        {
+          "id": "key",
+          "x": 544,
+          "y": 200
+        },
+        {
+          "id": "nuy",
+          "x": 810,
+          "y": 200
+        }
+      ],
+      "actions": [
+        {
+          "id": "look",
+          "actor": "dreams",
+          "action": "face",
+          "start": 1.3,
+          "to": "kanan"
+        },
+        {
+          "id": "gesture",
+          "actor": "saka",
+          "action": "pose",
+          "start": 3.5,
+          "pose": "tunjuk",
+          "duration": 1.3
+        },
+        {
+          "id": "follow",
+          "actor": "key",
+          "action": "follow",
+          "start": 4.0,
+          "target": "mak",
+          "offset": [
+            -190,
+            -100
+          ],
+          "duration": 2.8
+        },
+        {
+          "id": "wave",
+          "actor": "nuy",
+          "action": "pose",
+          "start": 9,
+          "pose": "lambai",
+          "duration": 1.4
+        }
+      ],
+      "benda": [
+        {
+          "id": "bola_cerita",
+          "jenis": "bola",
+          "x": -480,
+          "y": -470,
+          "skala": 0.72,
+          "tetap": true,
+          "physics": {
+            "kind": "dynamic",
+            "material": "rubber",
+            "half_size": [
+              27.36,
+              27.36
+            ],
+            "roll": true
+          },
+          "continue_physics": true
+        }
+      ],
+      "musik": "auto",
+      "transisi": {
+        "jenis": "potong"
+      },
+      "physics": {
+        "material": "wood"
+      },
+      "dialogue": [
+        {
+          "id": "found",
+          "speaker": "dreams",
+          "start": 0.8,
+          "text": "Bolanya masih di tempat tadi.",
+          "emotion": "neutral"
+        },
+        {
+          "id": "return",
+          "speaker": "saka",
+          "start": 4.6,
+          "text": "Gua kira udah sampai ujung kota.",
+          "emotion": "neutral"
+        },
+        {
+          "id": "key",
+          "speaker": "key",
+          "start": 8.1,
+          "text": "Bang Saka, Key lihat bolanya dari sini.",
+          "emotion": "happy"
+        },
+        {
+          "id": "bye",
+          "speaker": "nuy",
+          "start": 12.1,
+          "text": "Kau ambil nanti, ya. Aku tunggu di sini.",
+          "emotion": "happy"
+        }
+      ]
+    }
+  ]
+}

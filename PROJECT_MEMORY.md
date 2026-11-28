@@ -50,6 +50,12 @@ Checkpoint `9299870b884709a0ebb6711b1eeabd8d3693a69a` adalah dasar `main` saat p
 - Buat atau pilih aset sesuai naskah, genre, lokasi, emosi, dan kejadian. Catat sumber dan lisensi aset eksternal. Jika aset belum tersedia, gunakan audio prosedural atau generator yang tersedia dan diizinkan. Susun soundtrack per film dengan variasi yang sesuai cerita.
 - Mixer V12 memakai variasi aransemen deterministik dari cerita, mengikuti cuaca pada adegan, dan mencatat fallback prosedural untuk berkas cue yang hilang atau tanpa lisensi. Jalur VO resmi, preview, dan legacy tetap tersedia.
 
+## V13 Advanced Physics & Interaction Director PRO MAX
+
+- PR #4 V12 merged ke main pada `4b1d43dc41e3aee15a640c0e81cb45f05b5e1776`. Branch `checkpoint/v12-before-v13` menunjuk commit tersebut.
+- Mode V13 opt-in memakai 120 Hz untuk body benda, perencana aksi berdependensi, serta event pada jam audio 48 kHz. Aset dan renderer lama dipakai kembali.
+- Showcase V13 memakai audio demo lokal yang berstatus preview dan fallback energi. VO resmi tetap disediakan pengguna.
+
 ## Roadmap
 
 V11 kamera, V12 audio, V13 interaksi, V14 cuaca, V15 map dinamis, V16 AI director, V17 kontinuitas dan QC, V18 pipeline produksi.

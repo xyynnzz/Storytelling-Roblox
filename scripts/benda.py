@@ -11,11 +11,12 @@ from stik import *
 OW = 4.0
 
 
-def _T(x, y, s, rot):
+def _T(x, y, s, rot, stretch_x=1.):
     a = math.radians(rot)
     ca, sa = math.cos(a), math.sin(a)
 
     def f(lx, ly):
+        lx *= stretch_x
         return (x + s * (lx * ca - ly * sa), y + s * (lx * sa + ly * ca))
     return f
 
@@ -243,7 +244,7 @@ IKON = {"tanda_seru": tanda_seru, "seru": tanda_seru, "tanya": tanya, "hati": ha
 def gambar(c, jenis, x, y, s=1.0, rot=0.0, t=0.0, **opsi):
     if jenis.startswith("custom_"):
         from custom_assets import draw
-        draw(c, _T(x, y, s, rot), s, t, opsi.get("aset"))
+        draw(c, _T(x, y, s, rot, opsi.get("stretch_x", 1.)), s, t, opsi.get("aset"))
         return True
     fn = BENDA.get(jenis) or IKON.get(jenis)
     if fn is None:

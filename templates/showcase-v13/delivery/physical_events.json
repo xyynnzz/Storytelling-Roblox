@@ -1,0 +1,2139 @@
+{
+  "version": 13,
+  "sample_rate": 48000,
+  "events": [
+    {
+      "type": "footstep",
+      "sample": 67142,
+      "actor": "saka",
+      "object": null,
+      "position": [
+        -397.1033692333718,
+        23.086763293162356
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 1
+    },
+    {
+      "type": "footstep",
+      "sample": 79942,
+      "actor": "saka",
+      "object": null,
+      "position": [
+        -334.2064319389147,
+        46.17363910006896
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 1
+    },
+    {
+      "type": "footstep",
+      "sample": 92313,
+      "actor": "saka",
+      "object": null,
+      "position": [
+        -269.01077989518916,
+        57.65711212235708
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 1
+    },
+    {
+      "type": "footstep",
+      "sample": 93881,
+      "actor": "nuy",
+      "object": null,
+      "position": [
+        -673.0208158544815,
+        196.6681190700486
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 1
+    },
+    {
+      "type": "footstep",
+      "sample": 104684,
+      "actor": "saka",
+      "object": null,
+      "position": [
+        -202.0629896731885,
+        60.295448682830006
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 1
+    },
+    {
+      "type": "footstep",
+      "sample": 106099,
+      "actor": "nuy",
+      "object": null,
+      "position": [
+        -606.0415602614446,
+        198.3362399195003
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 1
+    },
+    {
+      "type": "footstep",
+      "sample": 116597,
+      "actor": "nuy",
+      "object": null,
+      "position": [
+        -539.062104882108,
+        200.00436574463717
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 1
+    },
+    {
+      "type": "footstep",
+      "sample": 117054,
+      "actor": "saka",
+      "object": null,
+      "position": [
+        -135.11492075521096,
+        62.93379622639562
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 1
+    },
+    {
+      "type": "footstep",
+      "sample": 119702,
+      "actor": "kiki",
+      "object": null,
+      "position": [
+        846.9999772310257,
+        0.0
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 1
+    },
+    {
+      "type": "footstep",
+      "sample": 126982,
+      "actor": "nuy",
+      "object": null,
+      "position": [
+        -472.08296347121643,
+        201.6724837503783
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 1
+    },
+    {
+      "type": "footstep",
+      "sample": 129425,
+      "actor": "saka",
+      "object": null,
+      "position": [
+        -68.1390371395047,
+        64.16
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 1
+    },
+    {
+      "type": "footstep",
+      "sample": 137367,
+      "actor": "nuy",
+      "object": null,
+      "position": [
+        -405.103822060325,
+        203.3406017561194
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 1
+    },
+    {
+      "type": "footstep",
+      "sample": 137446,
+      "actor": "kiki",
+      "object": null,
+      "position": [
+        914.0000027418137,
+        0.0
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 1
+    },
+    {
+      "type": "footstep",
+      "sample": 141796,
+      "actor": "saka",
+      "object": null,
+      "position": [
+        -1.1390012469253747,
+        64.16
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 1
+    },
+    {
+      "type": "footstep",
+      "sample": 147753,
+      "actor": "nuy",
+      "object": null,
+      "position": [
+        -338.1246806494335,
+        205.0087197618605
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 1
+    },
+    {
+      "type": "footstep",
+      "sample": 154167,
+      "actor": "saka",
+      "object": null,
+      "position": [
+        65.86103464565394,
+        64.16
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 1
+    },
+    {
+      "type": "footstep",
+      "sample": 158138,
+      "actor": "nuy",
+      "object": null,
+      "position": [
+        -271.14553923854197,
+        206.67683776760163
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 1
+    },
+    {
+      "type": "footstep",
+      "sample": 166538,
+      "actor": "saka",
+      "object": null,
+      "position": [
+        132.4034708147659,
+        59.04099245091185
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 1
+    },
+    {
+      "type": "footstep",
+      "sample": 168524,
+      "actor": "nuy",
+      "object": null,
+      "position": [
+        -204.1659697501799,
+        208.34496643462805
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 1
+    },
+    {
+      "type": "footstep",
+      "sample": 178909,
+      "actor": "nuy",
+      "object": null,
+      "position": [
+        -137.18682833928847,
+        210.01308444036917
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 1
+    },
+    {
+      "type": "footstep",
+      "sample": 178909,
+      "actor": "saka",
+      "object": null,
+      "position": [
+        198.3412038431414,
+        47.157383037707994
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 1
+    },
+    {
+      "type": "footstep",
+      "sample": 189295,
+      "actor": "nuy",
+      "object": null,
+      "position": [
+        -70.20768692839704,
+        211.68120244611026
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 1
+    },
+    {
+      "type": "footstep",
+      "sample": 191280,
+      "actor": "saka",
+      "object": null,
+      "position": [
+        264.2786623814349,
+        35.27382309440207
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 1
+    },
+    {
+      "type": "footstep",
+      "sample": 199680,
+      "actor": "nuy",
+      "object": null,
+      "position": [
+        -3.228545517505495,
+        213.34932045185138
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 1
+    },
+    {
+      "type": "footstep",
+      "sample": 203651,
+      "actor": "saka",
+      "object": null,
+      "position": [
+        330.2163954098104,
+        23.39021368119821
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 1
+    },
+    {
+      "type": "footstep",
+      "sample": 210066,
+      "actor": "nuy",
+      "object": null,
+      "position": [
+        63.750595893385935,
+        215.0174384575925
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 1
+    },
+    {
+      "type": "footstep",
+      "sample": 216511,
+      "actor": "saka",
+      "object": null,
+      "position": [
+        396.15425632269904,
+        11.506581220043905
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 1
+    },
+    {
+      "type": "footstep",
+      "sample": 220451,
+      "actor": "nuy",
+      "object": null,
+      "position": [
+        130.73016538174784,
+        216.68556712461893
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 1
+    },
+    {
+      "type": "footstep",
+      "sample": 220668,
+      "actor": "bayu",
+      "object": null,
+      "position": [
+        502.99995571374893,
+        170.0
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 1
+    },
+    {
+      "type": "footstep",
+      "sample": 230837,
+      "actor": "nuy",
+      "object": null,
+      "position": [
+        197.70930679263938,
+        218.35368513036002
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 1
+    },
+    {
+      "type": "footstep",
+      "sample": 238411,
+      "actor": "bayu",
+      "object": null,
+      "position": [
+        436.00001960992813,
+        170.0
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 1
+    },
+    {
+      "type": "footstep",
+      "sample": 238682,
+      "actor": "kiki",
+      "object": null,
+      "position": [
+        892.9999759793283,
+        0.0
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 1
+    },
+    {
+      "type": "footstep",
+      "sample": 241222,
+      "actor": "nuy",
+      "object": null,
+      "position": [
+        264.6884482035308,
+        220.02180313610114
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 1
+    },
+    {
+      "type": "interaction_complete",
+      "sample": 249600,
+      "actor": "saka",
+      "object": null,
+      "position": [
+        -460,
+        0
+      ],
+      "material": "stone",
+      "intensity": 0,
+      "scene": 1
+    },
+    {
+      "type": "footstep",
+      "sample": 251608,
+      "actor": "nuy",
+      "object": null,
+      "position": [
+        331.66758961442247,
+        221.68992114184226
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 1
+    },
+    {
+      "type": "footstep",
+      "sample": 256154,
+      "actor": "bayu",
+      "object": null,
+      "position": [
+        368.99998515844345,
+        170.0
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 1
+    },
+    {
+      "type": "footstep",
+      "sample": 256425,
+      "actor": "kiki",
+      "object": null,
+      "position": [
+        826.0000339150429,
+        0.0
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 1
+    },
+    {
+      "type": "footstep",
+      "sample": 261993,
+      "actor": "nuy",
+      "object": null,
+      "position": [
+        398.646731025314,
+        223.35803914758338
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 1
+    },
+    {
+      "type": "footstep",
+      "sample": 272379,
+      "actor": "nuy",
+      "object": null,
+      "position": [
+        465.6263005136757,
+        225.02616781460978
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 1
+    },
+    {
+      "type": "footstep",
+      "sample": 273898,
+      "actor": "bayu",
+      "object": null,
+      "position": [
+        302.0000490546226,
+        170.0
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 1
+    },
+    {
+      "type": "footstep",
+      "sample": 274169,
+      "actor": "kiki",
+      "object": null,
+      "position": [
+        759.0000173449517,
+        0.0
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 1
+    },
+    {
+      "type": "footstep",
+      "sample": 282769,
+      "actor": "nuy",
+      "object": null,
+      "position": [
+        532.6246264956458,
+        225.16
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 1
+    },
+    {
+      "type": "footstep",
+      "sample": 293852,
+      "actor": "nuy",
+      "object": null,
+      "position": [
+        599.6243904861435,
+        225.16
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 1
+    },
+    {
+      "type": "footstep",
+      "sample": 309392,
+      "actor": "nuy",
+      "object": null,
+      "position": [
+        666.6244381438846,
+        225.16
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 1
+    },
+    {
+      "type": "interaction_complete",
+      "sample": 336000,
+      "actor": "nuy",
+      "object": null,
+      "position": [
+        -740,
+        195
+      ],
+      "material": "stone",
+      "intensity": 0,
+      "scene": 1
+    },
+    {
+      "type": "interaction_complete",
+      "sample": 336000,
+      "actor": "saka",
+      "object": null,
+      "position": [
+        460,
+        0
+      ],
+      "material": "stone",
+      "intensity": 0,
+      "scene": 1
+    },
+    {
+      "type": "footstep",
+      "sample": 401124,
+      "actor": "bayu",
+      "object": null,
+      "position": [
+        307.0000377297401,
+        170.0
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 1
+    },
+    {
+      "type": "footstep",
+      "sample": 418868,
+      "actor": "bayu",
+      "object": null,
+      "position": [
+        373.99997383356106,
+        170.0
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 1
+    },
+    {
+      "type": "footstep",
+      "sample": 436611,
+      "actor": "bayu",
+      "object": null,
+      "position": [
+        441.00000232458115,
+        170.0
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 1
+    },
+    {
+      "type": "footstep",
+      "sample": 454355,
+      "actor": "bayu",
+      "object": null,
+      "position": [
+        508.0000308156015,
+        170.0
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 1
+    },
+    {
+      "type": "chair_movement",
+      "sample": 868800,
+      "actor": "saka",
+      "object": "kursi_demo",
+      "position": [
+        460,
+        0
+      ],
+      "material": "wood",
+      "intensity": 0.5,
+      "scene": 2
+    },
+    {
+      "type": "interaction_complete",
+      "sample": 904800,
+      "actor": "saka",
+      "object": "kursi_demo",
+      "position": [
+        460,
+        0
+      ],
+      "material": "wood",
+      "intensity": 0,
+      "scene": 2
+    },
+    {
+      "type": "footstep",
+      "sample": 926107,
+      "actor": "dreams",
+      "object": null,
+      "position": [
+        -398.05287758245936,
+        25.525608798898933
+      ],
+      "material": "wood",
+      "intensity": 0.5,
+      "scene": 2
+    },
+    {
+      "type": "footstep",
+      "sample": 937293,
+      "actor": "dreams",
+      "object": null,
+      "position": [
+        -336.1057621901456,
+        51.05121470301947
+      ],
+      "material": "wood",
+      "intensity": 0.5,
+      "scene": 2
+    },
+    {
+      "type": "footstep",
+      "sample": 948479,
+      "actor": "dreams",
+      "object": null,
+      "position": [
+        -270.9295408793493,
+        61.492076055277856
+      ],
+      "material": "wood",
+      "intensity": 0.5,
+      "scene": 2
+    },
+    {
+      "type": "object_pickup",
+      "sample": 982968,
+      "actor": "dreams",
+      "object": "minum",
+      "position": [
+        -460,
+        0
+      ],
+      "material": "wood",
+      "intensity": 0.5,
+      "scene": 2
+    },
+    {
+      "type": "interaction_complete",
+      "sample": 1009368,
+      "actor": "dreams",
+      "object": "minum",
+      "position": [
+        -460,
+        0
+      ],
+      "material": "wood",
+      "intensity": 0,
+      "scene": 2
+    },
+    {
+      "type": "interaction_complete",
+      "sample": 1092000,
+      "actor": "dreams",
+      "object": "minum",
+      "position": [
+        -217.0,
+        63.16
+      ],
+      "material": "wood",
+      "intensity": 0,
+      "scene": 2
+    },
+    {
+      "type": "footstep",
+      "sample": 1130081,
+      "actor": "dreams",
+      "object": null,
+      "position": [
+        -150.0040907242648,
+        62.418347867796285
+      ],
+      "material": "wood",
+      "intensity": 0.5,
+      "scene": 2
+    },
+    {
+      "type": "footstep",
+      "sample": 1141267,
+      "actor": "dreams",
+      "object": null,
+      "position": [
+        -83.00819586309967,
+        61.67669589516346
+      ],
+      "material": "wood",
+      "intensity": 0.5,
+      "scene": 2
+    },
+    {
+      "type": "footstep",
+      "sample": 1152453,
+      "actor": "dreams",
+      "object": null,
+      "position": [
+        -16.012301001934503,
+        60.93504392253064
+      ],
+      "material": "wood",
+      "intensity": 0.5,
+      "scene": 2
+    },
+    {
+      "type": "footstep",
+      "sample": 1163639,
+      "actor": "dreams",
+      "object": null,
+      "position": [
+        50.983593859230666,
+        60.193391949897816
+      ],
+      "material": "wood",
+      "intensity": 0.5,
+      "scene": 2
+    },
+    {
+      "type": "footstep",
+      "sample": 1174825,
+      "actor": "dreams",
+      "object": null,
+      "position": [
+        115.37042933036481,
+        42.06174005630025
+      ],
+      "material": "wood",
+      "intensity": 0.5,
+      "scene": 2
+    },
+    {
+      "type": "footstep",
+      "sample": 1186011,
+      "actor": "dreams",
+      "object": null,
+      "position": [
+        179.6342568981364,
+        23.11021129905938
+      ],
+      "material": "wood",
+      "intensity": 0.5,
+      "scene": 2
+    },
+    {
+      "type": "footstep",
+      "sample": 1198609,
+      "actor": "dreams",
+      "object": null,
+      "position": [
+        243.89806687806993,
+        4.158687728506443
+      ],
+      "material": "wood",
+      "intensity": 0.5,
+      "scene": 2
+    },
+    {
+      "type": "object_transfer",
+      "sample": 1229907,
+      "actor": "dreams",
+      "object": "minum",
+      "position": [
+        -217.0,
+        63.16
+      ],
+      "material": "wood",
+      "intensity": 0.5,
+      "scene": 2
+    },
+    {
+      "type": "interaction_complete",
+      "sample": 1256307,
+      "actor": "dreams",
+      "object": "minum",
+      "position": [
+        -217.0,
+        63.16
+      ],
+      "material": "wood",
+      "intensity": 0,
+      "scene": 2
+    },
+    {
+      "type": "footstep",
+      "sample": 1374672,
+      "actor": "saka",
+      "object": null,
+      "position": [
+        517.3417493700981,
+        34.65436157584188
+      ],
+      "material": "wood",
+      "intensity": 0.5,
+      "scene": 2
+    },
+    {
+      "type": "footstep",
+      "sample": 1391905,
+      "actor": "saka",
+      "object": null,
+      "position": [
+        574.6834918856621,
+        69.30871900916101
+      ],
+      "material": "wood",
+      "intensity": 0.5,
+      "scene": 2
+    },
+    {
+      "type": "footstep",
+      "sample": 1409137,
+      "actor": "saka",
+      "object": null,
+      "position": [
+        632.025234401226,
+        103.9630764424801
+      ],
+      "material": "wood",
+      "intensity": 0.5,
+      "scene": 2
+    },
+    {
+      "type": "footstep",
+      "sample": 1431195,
+      "actor": "saka",
+      "object": null,
+      "position": [
+        689.3669712268455,
+        138.6174304370936
+      ],
+      "material": "wood",
+      "intensity": 0.5,
+      "scene": 2
+    },
+    {
+      "type": "interaction_complete",
+      "sample": 1461600,
+      "actor": "saka",
+      "object": "kursi_demo",
+      "position": [
+        460,
+        0
+      ],
+      "material": "wood",
+      "intensity": 0,
+      "scene": 2
+    },
+    {
+      "type": "sit",
+      "sample": 1461600,
+      "actor": "saka",
+      "object": "kursi_demo",
+      "position": [
+        460,
+        0
+      ],
+      "material": "wood",
+      "intensity": 0.5,
+      "scene": 2
+    },
+    {
+      "type": "stand",
+      "sample": 1575360,
+      "actor": "saka",
+      "object": null,
+      "position": [
+        690.0,
+        139.0
+      ],
+      "material": "wood",
+      "intensity": 0.5,
+      "scene": 2
+    },
+    {
+      "type": "interaction_complete",
+      "sample": 1586400,
+      "actor": "saka",
+      "object": null,
+      "position": [
+        690.0,
+        139.0
+      ],
+      "material": "wood",
+      "intensity": 0,
+      "scene": 2
+    },
+    {
+      "type": "footstep",
+      "sample": 1784253,
+      "actor": "key",
+      "object": null,
+      "position": [
+        207.0000164742837,
+        0.0
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 3
+    },
+    {
+      "type": "footstep",
+      "sample": 1792772,
+      "actor": "key",
+      "object": null,
+      "position": [
+        274.0000244446687,
+        0.0
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 3
+    },
+    {
+      "type": "footstep",
+      "sample": 1801290,
+      "actor": "key",
+      "object": null,
+      "position": [
+        326.97741231757516,
+        -38.73117693131266
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 3
+    },
+    {
+      "type": "footstep",
+      "sample": 1809971,
+      "actor": "key",
+      "object": null,
+      "position": [
+        382.65652142330686,
+        -70.0
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 3
+    },
+    {
+      "type": "footstep",
+      "sample": 1827926,
+      "actor": "key",
+      "object": null,
+      "position": [
+        459.6989891566293,
+        -90.16582429719107
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 3
+    },
+    {
+      "type": "footstep",
+      "sample": 1836440,
+      "actor": "key",
+      "object": null,
+      "position": [
+        511.1697883207977,
+        -133.05815693399808
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 3
+    },
+    {
+      "type": "footstep",
+      "sample": 1856570,
+      "actor": "key",
+      "object": null,
+      "position": [
+        614.6989891566293,
+        -160.16582429719108
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 3
+    },
+    {
+      "type": "footstep",
+      "sample": 1865084,
+      "actor": "key",
+      "object": null,
+      "position": [
+        666.1697883207977,
+        -203.05815693399808
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 3
+    },
+    {
+      "type": "footstep",
+      "sample": 1885214,
+      "actor": "key",
+      "object": null,
+      "position": [
+        769.6989891566293,
+        -230.16582429719108
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 3
+    },
+    {
+      "type": "footstep",
+      "sample": 1893728,
+      "actor": "key",
+      "object": null,
+      "position": [
+        821.1697883207977,
+        -273.0581569339981
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 3
+    },
+    {
+      "type": "footstep",
+      "sample": 1913858,
+      "actor": "key",
+      "object": null,
+      "position": [
+        924.6989891566293,
+        -300.1658242971911
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 3
+    },
+    {
+      "type": "footstep",
+      "sample": 1922372,
+      "actor": "key",
+      "object": null,
+      "position": [
+        976.1697883207977,
+        -343.0581569339981
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 3
+    },
+    {
+      "type": "footstep",
+      "sample": 1942502,
+      "actor": "key",
+      "object": null,
+      "position": [
+        1079.6989891566293,
+        -370.1658242971911
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 3
+    },
+    {
+      "type": "footstep",
+      "sample": 1951016,
+      "actor": "key",
+      "object": null,
+      "position": [
+        1131.1697883207978,
+        -413.0581569339981
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 3
+    },
+    {
+      "type": "footstep",
+      "sample": 1971146,
+      "actor": "key",
+      "object": null,
+      "position": [
+        1234.6989891566293,
+        -440.1658242971911
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 3
+    },
+    {
+      "type": "footstep",
+      "sample": 1979660,
+      "actor": "key",
+      "object": null,
+      "position": [
+        1286.1697883207978,
+        -483.0581569339981
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 3
+    },
+    {
+      "type": "jump",
+      "sample": 1988413,
+      "actor": "key",
+      "object": null,
+      "position": [
+        1330,
+        -490
+      ],
+      "material": "stone",
+      "intensity": 0.48,
+      "scene": 3
+    },
+    {
+      "type": "jump",
+      "sample": 2026248,
+      "actor": "key",
+      "object": null,
+      "position": [
+        1650,
+        -490
+      ],
+      "material": "stone",
+      "intensity": 0.48,
+      "scene": 3
+    },
+    {
+      "type": "landing",
+      "sample": 2026248,
+      "actor": "key",
+      "object": null,
+      "position": [
+        1650,
+        -490
+      ],
+      "material": "stone",
+      "intensity": 0.75,
+      "scene": 3
+    },
+    {
+      "type": "jump",
+      "sample": 2061383,
+      "actor": "key",
+      "object": null,
+      "position": [
+        1950,
+        -525
+      ],
+      "material": "stone",
+      "intensity": 0.48,
+      "scene": 3
+    },
+    {
+      "type": "landing",
+      "sample": 2061383,
+      "actor": "key",
+      "object": null,
+      "position": [
+        1950,
+        -525
+      ],
+      "material": "stone",
+      "intensity": 0.75,
+      "scene": 3
+    },
+    {
+      "type": "jump",
+      "sample": 2101578,
+      "actor": "key",
+      "object": null,
+      "position": [
+        2250,
+        -490
+      ],
+      "material": "stone",
+      "intensity": 0.48,
+      "scene": 3
+    },
+    {
+      "type": "landing",
+      "sample": 2101578,
+      "actor": "key",
+      "object": null,
+      "position": [
+        2250,
+        -490
+      ],
+      "material": "stone",
+      "intensity": 0.75,
+      "scene": 3
+    },
+    {
+      "type": "jump",
+      "sample": 2136714,
+      "actor": "key",
+      "object": null,
+      "position": [
+        2550,
+        -525
+      ],
+      "material": "stone",
+      "intensity": 0.48,
+      "scene": 3
+    },
+    {
+      "type": "landing",
+      "sample": 2136714,
+      "actor": "key",
+      "object": null,
+      "position": [
+        2550,
+        -525
+      ],
+      "material": "stone",
+      "intensity": 0.75,
+      "scene": 3
+    },
+    {
+      "type": "landing",
+      "sample": 2170990,
+      "actor": "key",
+      "object": null,
+      "position": [
+        2750,
+        -570
+      ],
+      "material": "wood",
+      "intensity": 0.75,
+      "scene": 3
+    },
+    {
+      "type": "footstep",
+      "sample": 2182376,
+      "actor": "key",
+      "object": null,
+      "position": [
+        2816.9999939203267,
+        -570.0
+      ],
+      "material": "wood",
+      "intensity": 0.5,
+      "scene": 3
+    },
+    {
+      "type": "footstep",
+      "sample": 2191597,
+      "actor": "key",
+      "object": null,
+      "position": [
+        2883.9999874726914,
+        -570.0
+      ],
+      "material": "wood",
+      "intensity": 0.5,
+      "scene": 3
+    },
+    {
+      "type": "interaction_complete",
+      "sample": 2194569,
+      "actor": "key",
+      "object": null,
+      "position": [
+        2750,
+        -570
+      ],
+      "material": "stone",
+      "intensity": 0,
+      "scene": 3
+    },
+    {
+      "type": "interaction_complete",
+      "sample": 2400000,
+      "actor": "key",
+      "object": null,
+      "position": [
+        2890,
+        -570
+      ],
+      "material": "stone",
+      "intensity": 0,
+      "scene": 3
+    },
+    {
+      "type": "footstep",
+      "sample": 2658374,
+      "actor": "vanesa",
+      "object": null,
+      "position": [
+        -459.83247652649874,
+        99.43760633468627
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 4
+    },
+    {
+      "type": "footstep",
+      "sample": 2669560,
+      "actor": "vanesa",
+      "object": null,
+      "position": [
+        -394.6648631989956,
+        83.87519121170044
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 4
+    },
+    {
+      "type": "footstep",
+      "sample": 2680746,
+      "actor": "vanesa",
+      "object": null,
+      "position": [
+        -329.4973497092724,
+        68.31279993057251
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 4
+    },
+    {
+      "type": "footstep",
+      "sample": 2691932,
+      "actor": "vanesa",
+      "object": null,
+      "position": [
+        -264.3297363817691,
+        52.75038480758666
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 4
+    },
+    {
+      "type": "footstep",
+      "sample": 2704260,
+      "actor": "vanesa",
+      "object": null,
+      "position": [
+        -199.16214873975497,
+        37.18797581844895
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 4
+    },
+    {
+      "type": "interaction_complete",
+      "sample": 2723879,
+      "actor": "vanesa",
+      "object": "car",
+      "position": [
+        -525,
+        115
+      ],
+      "material": "stone",
+      "intensity": 0,
+      "scene": 4
+    },
+    {
+      "type": "footstep",
+      "sample": 2760760,
+      "actor": "vi",
+      "object": null,
+      "position": [
+        -622.8471973538399,
+        169.97951278090477
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 4
+    },
+    {
+      "type": "footstep",
+      "sample": 2771946,
+      "actor": "vi",
+      "object": null,
+      "position": [
+        -560.6942901015282,
+        144.958983451128
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 4
+    },
+    {
+      "type": "footstep",
+      "sample": 2783132,
+      "actor": "vi",
+      "object": null,
+      "position": [
+        -498.5414990782738,
+        119.93850091099739
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 4
+    },
+    {
+      "type": "footstep",
+      "sample": 2794318,
+      "actor": "vi",
+      "object": null,
+      "position": [
+        -436.3887080550194,
+        94.91801837086678
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 4
+    },
+    {
+      "type": "footstep",
+      "sample": 2805504,
+      "actor": "vi",
+      "object": null,
+      "position": [
+        -374.2358008027078,
+        69.89748904109004
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 4
+    },
+    {
+      "type": "footstep",
+      "sample": 2817385,
+      "actor": "vi",
+      "object": null,
+      "position": [
+        -312.0829995881321,
+        44.87700239829934
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 4
+    },
+    {
+      "type": "interaction_complete",
+      "sample": 2840539,
+      "actor": "vi",
+      "object": "car",
+      "position": [
+        -685,
+        195
+      ],
+      "material": "stone",
+      "intensity": 0,
+      "scene": 4
+    },
+    {
+      "type": "vehicle_start",
+      "sample": 2860800,
+      "actor": "vanesa",
+      "object": "car",
+      "position": [
+        -190,
+        35
+      ],
+      "material": "metal",
+      "intensity": 0.5,
+      "until_sample": 3148800,
+      "scene": 4
+    },
+    {
+      "type": "interaction_complete",
+      "sample": 3148800,
+      "actor": "vanesa",
+      "object": "car",
+      "position": [
+        -190,
+        35
+      ],
+      "material": "stone",
+      "intensity": 0,
+      "scene": 4
+    },
+    {
+      "type": "vehicle_stop",
+      "sample": 3148800,
+      "actor": "vanesa",
+      "object": "car",
+      "position": [
+        -190,
+        35
+      ],
+      "material": "metal",
+      "intensity": 0.5,
+      "scene": 4
+    },
+    {
+      "type": "footstep",
+      "sample": 3192566,
+      "actor": "vanesa",
+      "object": null,
+      "position": [
+        771.9999743998051,
+        67.59458214044572
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 4
+    },
+    {
+      "type": "footstep",
+      "sample": 3203691,
+      "actor": "vanesa",
+      "object": null,
+      "position": [
+        838.9999984204769,
+        100.18918842077254
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 4
+    },
+    {
+      "type": "interaction_complete",
+      "sample": 3216000,
+      "actor": "vanesa",
+      "object": "car",
+      "position": [
+        -190,
+        35
+      ],
+      "material": "stone",
+      "intensity": 0,
+      "scene": 4
+    },
+    {
+      "type": "footstep",
+      "sample": 3262362,
+      "actor": "vi",
+      "object": null,
+      "position": [
+        532.9999789595606,
+        72.39334413409225
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 4
+    },
+    {
+      "type": "footstep",
+      "sample": 3276086,
+      "actor": "vi",
+      "object": null,
+      "position": [
+        465.99999307625217,
+        106.78667022085723
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 4
+    },
+    {
+      "type": "interaction_complete",
+      "sample": 3283200,
+      "actor": "vi",
+      "object": "car",
+      "position": [
+        -295,
+        38
+      ],
+      "material": "stone",
+      "intensity": 0,
+      "scene": 4
+    },
+    {
+      "type": "object_release",
+      "sample": 3542400,
+      "actor": "mak",
+      "object": "bola_cerita",
+      "position": [
+        320,
+        190
+      ],
+      "material": "rubber",
+      "intensity": 0.5,
+      "scene": 5
+    },
+    {
+      "type": "contact_begin",
+      "sample": 3577200,
+      "actor": "bola_cerita",
+      "object": "@ground",
+      "position": [
+        -212.67829389227077,
+        -29.586399999999962
+      ],
+      "material": "wood",
+      "intensity": 0.0,
+      "scene": 5
+    },
+    {
+      "type": "object_impact",
+      "sample": 3577200,
+      "actor": "bola_cerita",
+      "object": "@ground",
+      "position": [
+        -214.53488167680985,
+        -27.36
+      ],
+      "material": "wood",
+      "intensity": 1.0,
+      "scene": 5
+    },
+    {
+      "type": "contact_end",
+      "sample": 3577600,
+      "actor": "@ground",
+      "object": "bola_cerita",
+      "position": [
+        0,
+        60
+      ],
+      "material": "rubber",
+      "intensity": 0.0,
+      "scene": 5
+    },
+    {
+      "type": "interaction_complete",
+      "sample": 3590400,
+      "actor": "mak",
+      "object": "bola_cerita",
+      "position": [
+        320,
+        190
+      ],
+      "material": "wood",
+      "intensity": 0,
+      "scene": 5
+    },
+    {
+      "type": "contact_begin",
+      "sample": 3594000,
+      "actor": "bola_cerita",
+      "object": "@ground",
+      "position": [
+        -126.34496055893796,
+        -27.563464000000018
+      ],
+      "material": "wood",
+      "intensity": 0.0,
+      "scene": 5
+    },
+    {
+      "type": "object_impact",
+      "sample": 3594000,
+      "actor": "bola_cerita",
+      "object": "@ground",
+      "position": [
+        -127.04387692851613,
+        -27.360000000000007
+      ],
+      "material": "wood",
+      "intensity": 0.33244444444444443,
+      "scene": 5
+    },
+    {
+      "type": "contact_end",
+      "sample": 3594400,
+      "actor": "@ground",
+      "object": "bola_cerita",
+      "position": [
+        0,
+        60
+      ],
+      "material": "rubber",
+      "intensity": 0.0,
+      "scene": 5
+    },
+    {
+      "type": "contact_begin",
+      "sample": 3598000,
+      "actor": "bola_cerita",
+      "object": "@ground",
+      "position": [
+        -105.78940500338238,
+        -27.359999999999996
+      ],
+      "material": "wood",
+      "intensity": 0.0,
+      "scene": 5
+    },
+    {
+      "type": "interaction_complete",
+      "sample": 3744000,
+      "actor": "mak",
+      "object": null,
+      "position": [
+        320,
+        190
+      ],
+      "material": "wood",
+      "intensity": 0,
+      "scene": 5
+    },
+    {
+      "type": "door_open",
+      "sample": 4401600,
+      "actor": "vanesa",
+      "object": "pintu_demo",
+      "position": [
+        -460,
+        0
+      ],
+      "material": "wood",
+      "intensity": 0.5,
+      "scene": 6
+    },
+    {
+      "type": "interaction_complete",
+      "sample": 4401600,
+      "actor": "vanesa",
+      "object": "pintu_demo",
+      "position": [
+        -460,
+        0
+      ],
+      "material": "stone",
+      "intensity": 0,
+      "scene": 6
+    },
+    {
+      "type": "footstep",
+      "sample": 4441305,
+      "actor": "vanesa",
+      "object": null,
+      "position": [
+        -420.851574242115,
+        54.372813552618
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 6
+    },
+    {
+      "type": "footstep",
+      "sample": 4464689,
+      "actor": "vanesa",
+      "object": null,
+      "position": [
+        -381.7031779885292,
+        108.74558612704277
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 6
+    },
+    {
+      "type": "interaction_complete",
+      "sample": 4478400,
+      "actor": "vanesa",
+      "object": null,
+      "position": [
+        -460,
+        0
+      ],
+      "material": "stone",
+      "intensity": 0,
+      "scene": 6
+    },
+    {
+      "type": "footstep",
+      "sample": 4508212,
+      "actor": "vanesa",
+      "object": null,
+      "position": [
+        -343.8458286821842,
+        63.31563368439674
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 6
+    },
+    {
+      "type": "footstep",
+      "sample": 4523500,
+      "actor": "vanesa",
+      "object": null,
+      "position": [
+        -317.6916654828678,
+        1.631286516197676
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 6
+    },
+    {
+      "type": "object_pickup",
+      "sample": 4546560,
+      "actor": "vanesa",
+      "object": "buku_rak",
+      "position": [
+        -370,
+        125
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 6
+    },
+    {
+      "type": "interaction_complete",
+      "sample": 4572960,
+      "actor": "vanesa",
+      "object": "buku_rak",
+      "position": [
+        -370,
+        125
+      ],
+      "material": "stone",
+      "intensity": 0,
+      "scene": 6
+    },
+    {
+      "type": "footstep",
+      "sample": 4586620,
+      "actor": "vanesa",
+      "object": null,
+      "position": [
+        -250.86634865403164,
+        -10.739652782678625
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 6
+    },
+    {
+      "type": "interaction_complete",
+      "sample": 4624097,
+      "actor": "vanesa",
+      "object": "sofa_bawaan",
+      "position": [
+        -317.0,
+        0
+      ],
+      "material": "stone",
+      "intensity": 0,
+      "scene": 6
+    },
+    {
+      "type": "sit",
+      "sample": 4624097,
+      "actor": "vanesa",
+      "object": "sofa_bawaan",
+      "position": [
+        -317.0,
+        0
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 6
+    },
+    {
+      "type": "stand",
+      "sample": 4887360,
+      "actor": "vanesa",
+      "object": null,
+      "position": [
+        -200,
+        -19.0
+      ],
+      "material": "stone",
+      "intensity": 0.5,
+      "scene": 6
+    },
+    {
+      "type": "interaction_complete",
+      "sample": 4898400,
+      "actor": "vanesa",
+      "object": null,
+      "position": [
+        -200,
+        -19.0
+      ],
+      "material": "stone",
+      "intensity": 0,
+      "scene": 6
+    },
+    {
+      "type": "door_close",
+      "sample": 5030400,
+      "actor": "vanesa",
+      "object": "pintu_demo",
+      "position": [
+        -200,
+        -19.0
+      ],
+      "material": "wood",
+      "intensity": 0.5,
+      "scene": 6
+    },
+    {
+      "type": "interaction_complete",
+      "sample": 5030400,
+      "actor": "vanesa",
+      "object": "pintu_demo",
+      "position": [
+        -200,
+        -19.0
+      ],
+      "material": "stone",
+      "intensity": 0,
+      "scene": 6
+    },
+    {
+      "type": "contact_begin",
+      "sample": 5184400,
+      "actor": "bola_cerita",
+      "object": "@ground",
+      "position": [
+        -18.96004121890362,
+        -27.359999999999996
+      ],
+      "material": "wood",
+      "intensity": 0.0,
+      "scene": 7
+    },
+    {
+      "type": "interaction_complete",
+      "sample": 5246400,
+      "actor": "dreams",
+      "object": null,
+      "position": [
+        -580,
+        120
+      ],
+      "material": "wood",
+      "intensity": 0,
+      "scene": 7
+    },
+    {
+      "type": "footstep",
+      "sample": 5396333,
+      "actor": "key",
+      "object": null,
+      "position": [
+        481.97756885909826,
+        174.65809406124342
+      ],
+      "material": "wood",
+      "intensity": 0.5,
+      "scene": 7
+    },
+    {
+      "type": "footstep",
+      "sample": 5407519,
+      "actor": "key",
+      "object": null,
+      "position": [
+        419.95502889272177,
+        149.31614365720395
+      ],
+      "material": "wood",
+      "intensity": 0.5,
+      "scene": 7
+    },
+    {
+      "type": "interaction_complete",
+      "sample": 5414400,
+      "actor": "saka",
+      "object": null,
+      "position": [
+        -352,
+        120
+      ],
+      "material": "wood",
+      "intensity": 0,
+      "scene": 7
+    },
+    {
+      "type": "footstep",
+      "sample": 5418705,
+      "actor": "key",
+      "object": null,
+      "position": [
+        354.4865236952195,
+        136.38192291520292
+      ],
+      "material": "wood",
+      "intensity": 0.5,
+      "scene": 7
+    },
+    {
+      "type": "footstep",
+      "sample": 5429891,
+      "actor": "key",
+      "object": null,
+      "position": [
+        288.27863148728727,
+        126.1093904356054
+      ],
+      "material": "wood",
+      "intensity": 0.5,
+      "scene": 7
+    },
+    {
+      "type": "footstep",
+      "sample": 5441077,
+      "actor": "key",
+      "object": null,
+      "position": [
+        222.07086835618026,
+        115.83687798301426
+      ],
+      "material": "wood",
+      "intensity": 0.5,
+      "scene": 7
+    },
+    {
+      "type": "footstep",
+      "sample": 5452351,
+      "actor": "key",
+      "object": null,
+      "position": [
+        155.86299648784316,
+        105.56434865922105
+      ],
+      "material": "wood",
+      "intensity": 0.5,
+      "scene": 7
+    },
+    {
+      "type": "interaction_complete",
+      "sample": 5467470,
+      "actor": "key",
+      "object": "mak",
+      "position": [
+        544,
+        200
+      ],
+      "material": "wood",
+      "intensity": 0,
+      "scene": 7
+    },
+    {
+      "type": "interaction_complete",
+      "sample": 5683200,
+      "actor": "nuy",
+      "object": null,
+      "position": [
+        810,
+        200
+      ],
+      "material": "wood",
+      "intensity": 0,
+      "scene": 7
+    }
+  ]
+}

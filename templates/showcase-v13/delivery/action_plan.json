@@ -1,0 +1,632 @@
+{
+  "version": 13,
+  "sample_rate": 48000,
+  "actions": [
+    {
+      "id": "avoid",
+      "actor": "saka",
+      "action": "walk",
+      "start": 0.7,
+      "to": "akhir",
+      "duration": 4.5,
+      "start_sample": 33600,
+      "end_sample": 249600,
+      "status": "compiled",
+      "requirements": {
+        "after": [],
+        "pose": null,
+        "navigation": true
+      },
+      "completion": "authored action interval resolved",
+      "recovery": "report invalid action",
+      "scene": 1
+    },
+    {
+      "id": "beside",
+      "actor": "nuy",
+      "action": "walk",
+      "start": 1.2,
+      "to": [
+        680,
+        200
+      ],
+      "duration": 5.8,
+      "start_sample": 57600,
+      "end_sample": 336000,
+      "status": "compiled",
+      "requirements": {
+        "after": [],
+        "pose": null,
+        "navigation": true
+      },
+      "completion": "authored action interval resolved",
+      "recovery": "report invalid action",
+      "scene": 1
+    },
+    {
+      "id": "face",
+      "actor": "saka",
+      "action": "face",
+      "start": 7,
+      "to": "kiri",
+      "start_sample": 336000,
+      "end_sample": 336000,
+      "status": "compiled",
+      "requirements": {
+        "after": [],
+        "pose": null,
+        "navigation": false
+      },
+      "completion": "authored action interval resolved",
+      "recovery": "report invalid action",
+      "scene": 1
+    },
+    {
+      "id": "pull",
+      "actor": "saka",
+      "action": "pull",
+      "start": 0.1,
+      "target": "kursi_demo",
+      "to": [
+        690,
+        80
+      ],
+      "duration": 0.75,
+      "start_sample": 868800,
+      "end_sample": 904800,
+      "status": "compiled",
+      "requirements": {
+        "after": [],
+        "pose": null,
+        "navigation": false
+      },
+      "completion": "authored action interval resolved",
+      "recovery": "report invalid action",
+      "scene": 2
+    },
+    {
+      "id": "pickup",
+      "actor": "dreams",
+      "action": "pickup",
+      "start": 0.95,
+      "target": "minum",
+      "override": {
+        "t": 0.45,
+        "tokoh": "dreams",
+        "aksi": "ambil",
+        "benda": "minum"
+      },
+      "start_sample": 909600,
+      "end_sample": 1009368,
+      "status": "compiled",
+      "requirements": {
+        "after": [],
+        "pose": null,
+        "navigation": false
+      },
+      "completion": "authored action interval resolved",
+      "recovery": "report invalid action",
+      "scene": 2
+    },
+    {
+      "id": "use",
+      "actor": "dreams",
+      "action": "use",
+      "start": 3.9,
+      "target": "minum",
+      "duration": 0.85,
+      "after": [
+        "pickup"
+      ],
+      "start_sample": 1051200,
+      "end_sample": 1092000,
+      "status": "compiled",
+      "requirements": {
+        "after": [
+          "pickup"
+        ],
+        "pose": null,
+        "navigation": false
+      },
+      "completion": "authored action interval resolved",
+      "recovery": "report invalid action",
+      "scene": 2
+    },
+    {
+      "id": "serve",
+      "actor": "dreams",
+      "action": "handoff",
+      "start": 5.1,
+      "target": "minum",
+      "to": "saka",
+      "override": {
+        "t": 3.25,
+        "tokoh": "dreams",
+        "aksi": "serahkan",
+        "benda": "minum",
+        "ke": "saka"
+      },
+      "start_sample": 1108800,
+      "end_sample": 1256307,
+      "status": "compiled",
+      "requirements": {
+        "after": [],
+        "pose": null,
+        "navigation": false
+      },
+      "completion": "authored action interval resolved",
+      "recovery": "report invalid action",
+      "scene": 2
+    },
+    {
+      "id": "chair",
+      "actor": "saka",
+      "action": "sit",
+      "start": 10.1,
+      "target": "kursi_demo",
+      "override": {
+        "offset_y": 59,
+        "hadap": "kanan",
+        "durasi": 1.8
+      },
+      "start_sample": 1348800,
+      "end_sample": 1461600,
+      "status": "compiled",
+      "requirements": {
+        "after": [],
+        "pose": null,
+        "navigation": false
+      },
+      "completion": "authored action interval resolved",
+      "recovery": "report invalid action",
+      "scene": 2
+    },
+    {
+      "id": "stand",
+      "actor": "saka",
+      "action": "stand",
+      "start": 14.5,
+      "after": [
+        "chair"
+      ],
+      "start_sample": 1560000,
+      "end_sample": 1586400,
+      "status": "compiled",
+      "requirements": {
+        "after": [
+          "chair"
+        ],
+        "pose": null,
+        "navigation": false
+      },
+      "completion": "authored action interval resolved",
+      "recovery": "report invalid action",
+      "scene": 2
+    },
+    {
+      "id": "cross",
+      "actor": "key",
+      "action": "obby",
+      "start": 0.9,
+      "to": [
+        2890,
+        -570
+      ],
+      "start_sample": 1771200,
+      "end_sample": 2194569,
+      "status": "compiled",
+      "requirements": {
+        "after": [],
+        "pose": null,
+        "navigation": true
+      },
+      "completion": "authored action interval resolved",
+      "recovery": "report invalid action",
+      "scene": 3
+    },
+    {
+      "id": "look",
+      "actor": "key",
+      "action": "face",
+      "start": 14,
+      "to": "depan",
+      "after": [
+        "cross"
+      ],
+      "start_sample": 2400000,
+      "end_sample": 2400000,
+      "status": "compiled",
+      "requirements": {
+        "after": [
+          "cross"
+        ],
+        "pose": null,
+        "navigation": false
+      },
+      "completion": "authored action interval resolved",
+      "recovery": "report invalid action",
+      "scene": 3
+    },
+    {
+      "id": "board",
+      "actor": "vanesa",
+      "action": "board",
+      "start": 1,
+      "target": "car",
+      "duration": 1.6,
+      "seat": [
+        30,
+        35
+      ],
+      "start_sample": 2640000,
+      "end_sample": 2723879,
+      "status": "compiled",
+      "requirements": {
+        "after": [],
+        "pose": null,
+        "navigation": true
+      },
+      "completion": "authored action interval resolved",
+      "recovery": "report invalid action",
+      "scene": 4
+    },
+    {
+      "id": "passenger",
+      "actor": "vi",
+      "action": "board",
+      "start": 3.1,
+      "target": "car",
+      "duration": 1.9,
+      "seat": [
+        -75,
+        38
+      ],
+      "start_sample": 2740800,
+      "end_sample": 2840539,
+      "status": "compiled",
+      "requirements": {
+        "after": [],
+        "pose": null,
+        "navigation": true
+      },
+      "completion": "authored action interval resolved",
+      "recovery": "report invalid action",
+      "scene": 4
+    },
+    {
+      "id": "drive",
+      "actor": "vanesa",
+      "action": "drive",
+      "start": 5.6,
+      "target": "car",
+      "to": [
+        675,
+        0
+      ],
+      "duration": 6,
+      "after": [
+        "board",
+        "passenger"
+      ],
+      "start_sample": 2860800,
+      "end_sample": 3148800,
+      "status": "compiled",
+      "requirements": {
+        "after": [
+          "board",
+          "passenger"
+        ],
+        "pose": null,
+        "navigation": false
+      },
+      "completion": "authored action interval resolved",
+      "recovery": "report invalid action",
+      "scene": 4
+    },
+    {
+      "id": "out",
+      "actor": "vanesa",
+      "action": "exit",
+      "start": 12.2,
+      "target": "car",
+      "to": [
+        890,
+        125
+      ],
+      "after": [
+        "drive"
+      ],
+      "start_sample": 3177600,
+      "end_sample": 3216000,
+      "status": "compiled",
+      "requirements": {
+        "after": [
+          "drive"
+        ],
+        "pose": null,
+        "navigation": false
+      },
+      "completion": "authored action interval resolved",
+      "recovery": "report invalid action",
+      "scene": 4
+    },
+    {
+      "id": "out2",
+      "actor": "vi",
+      "action": "exit",
+      "start": 13.6,
+      "target": "car",
+      "to": [
+        450,
+        115
+      ],
+      "after": [
+        "drive"
+      ],
+      "start_sample": 3244800,
+      "end_sample": 3283200,
+      "status": "compiled",
+      "requirements": {
+        "after": [
+          "drive"
+        ],
+        "pose": null,
+        "navigation": false
+      },
+      "completion": "authored action interval resolved",
+      "recovery": "report invalid action",
+      "scene": 4
+    },
+    {
+      "id": "release",
+      "actor": "mak",
+      "action": "drop",
+      "start": 1.8,
+      "target": "bola_cerita",
+      "velocity": [
+        370,
+        0
+      ],
+      "start_sample": 3542400,
+      "end_sample": 3590400,
+      "status": "compiled",
+      "requirements": {
+        "after": [],
+        "pose": null,
+        "navigation": false
+      },
+      "completion": "authored action interval resolved",
+      "recovery": "report invalid action",
+      "scene": 5
+    },
+    {
+      "id": "reaction",
+      "actor": "mak",
+      "action": "pose",
+      "start": 4.6,
+      "pose": "mikir",
+      "duration": 1.4,
+      "start_sample": 3676800,
+      "end_sample": 3744000,
+      "status": "compiled",
+      "requirements": {
+        "after": [],
+        "pose": "mikir",
+        "navigation": false
+      },
+      "completion": "authored action interval resolved",
+      "recovery": "report invalid action",
+      "scene": 5
+    },
+    {
+      "id": "door",
+      "actor": "vanesa",
+      "action": "open",
+      "start": 0.9,
+      "target": "pintu_demo",
+      "duration": 0.8,
+      "start_sample": 4363200,
+      "end_sample": 4401600,
+      "status": "compiled",
+      "requirements": {
+        "after": [],
+        "pose": null,
+        "navigation": false
+      },
+      "completion": "authored action interval resolved",
+      "recovery": "report invalid action",
+      "scene": 6
+    },
+    {
+      "id": "enter",
+      "actor": "vanesa",
+      "action": "walk",
+      "start": 1.9,
+      "to": [
+        -370,
+        125
+      ],
+      "duration": 1.4,
+      "start_sample": 4411200,
+      "end_sample": 4478400,
+      "status": "compiled",
+      "requirements": {
+        "after": [],
+        "pose": null,
+        "navigation": true
+      },
+      "completion": "authored action interval resolved",
+      "recovery": "report invalid action",
+      "scene": 6
+    },
+    {
+      "id": "book",
+      "actor": "vanesa",
+      "action": "pickup",
+      "start": 3.55,
+      "target": "buku_rak",
+      "override": {
+        "durasi": 0.75
+      },
+      "after": [
+        "enter"
+      ],
+      "start_sample": 4490400,
+      "end_sample": 4572960,
+      "status": "compiled",
+      "requirements": {
+        "after": [
+          "enter"
+        ],
+        "pose": null,
+        "navigation": false
+      },
+      "completion": "authored action interval resolved",
+      "recovery": "report invalid action",
+      "scene": 6
+    },
+    {
+      "id": "seat",
+      "actor": "vanesa",
+      "action": "sit",
+      "start": 4.4,
+      "target": "sofa_bawaan",
+      "after": [
+        "book"
+      ],
+      "start_sample": 4572960,
+      "end_sample": 4624097,
+      "status": "compiled",
+      "requirements": {
+        "after": [
+          "book"
+        ],
+        "pose": null,
+        "navigation": false
+      },
+      "completion": "authored action interval resolved",
+      "recovery": "report invalid action",
+      "scene": 6
+    },
+    {
+      "id": "rise",
+      "actor": "vanesa",
+      "action": "stand",
+      "start": 11.5,
+      "after": [
+        "seat"
+      ],
+      "start_sample": 4872000,
+      "end_sample": 4898400,
+      "status": "compiled",
+      "requirements": {
+        "after": [
+          "seat"
+        ],
+        "pose": null,
+        "navigation": false
+      },
+      "completion": "authored action interval resolved",
+      "recovery": "report invalid action",
+      "scene": 6
+    },
+    {
+      "id": "close",
+      "actor": "vanesa",
+      "action": "close",
+      "start": 14,
+      "target": "pintu_demo",
+      "duration": 0.8,
+      "start_sample": 4992000,
+      "end_sample": 5030400,
+      "status": "compiled",
+      "requirements": {
+        "after": [],
+        "pose": null,
+        "navigation": false
+      },
+      "completion": "authored action interval resolved",
+      "recovery": "report invalid action",
+      "scene": 6
+    },
+    {
+      "id": "look",
+      "actor": "dreams",
+      "action": "face",
+      "start": 1.3,
+      "to": "kanan",
+      "start_sample": 5246400,
+      "end_sample": 5246400,
+      "status": "compiled",
+      "requirements": {
+        "after": [],
+        "pose": null,
+        "navigation": false
+      },
+      "completion": "authored action interval resolved",
+      "recovery": "report invalid action",
+      "scene": 7
+    },
+    {
+      "id": "gesture",
+      "actor": "saka",
+      "action": "pose",
+      "start": 3.5,
+      "pose": "tunjuk",
+      "duration": 1.3,
+      "start_sample": 5352000,
+      "end_sample": 5414400,
+      "status": "compiled",
+      "requirements": {
+        "after": [],
+        "pose": "tunjuk",
+        "navigation": false
+      },
+      "completion": "authored action interval resolved",
+      "recovery": "report invalid action",
+      "scene": 7
+    },
+    {
+      "id": "follow",
+      "actor": "key",
+      "action": "follow",
+      "start": 4.0,
+      "target": "mak",
+      "offset": [
+        -190,
+        -100
+      ],
+      "duration": 2.8,
+      "start_sample": 5376000,
+      "end_sample": 5467470,
+      "status": "compiled",
+      "requirements": {
+        "after": [],
+        "pose": null,
+        "navigation": false
+      },
+      "completion": "authored action interval resolved",
+      "recovery": "report invalid action",
+      "scene": 7
+    },
+    {
+      "id": "wave",
+      "actor": "nuy",
+      "action": "pose",
+      "start": 9,
+      "pose": "lambai",
+      "duration": 1.4,
+      "start_sample": 5616000,
+      "end_sample": 5683200,
+      "status": "compiled",
+      "requirements": {
+        "after": [],
+        "pose": "lambai",
+        "navigation": false
+      },
+      "completion": "authored action interval resolved",
+      "recovery": "report invalid action",
+      "scene": 7
+    }
+  ]
+}

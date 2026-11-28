@@ -35,3 +35,7 @@ python scripts/render.py <proyek> --camera-timeline
 ### Advanced Audio Director PRO V12
 
 Mode opsional `audio_mode: v12` menyiapkan dialog bersuara dan menghubungkan timeline 48 kHz dengan mulut, kamera V11, subtitle, foley dan mixing multibus. Produksi resmi memakai take pengguna dan Dialogue Production Sheet. eSpeak NG tersedia pada mode preview sementara. Lihat [panduan V12](references/audio-v12.md) dan [showcase V12](templates/showcase-v12/README.md).
+
+### Advanced Physics & Interaction Director PRO MAX V13
+
+Mode opt-in `physics_mode: v13` menambahkan simulasi body 2D, rencana aksi berdependensi, traversal Mountain Adventure, kursi dan kendaraan, audio material dan snapshot world state pada renderer Classic 2D. [Panduan V13](references/physics-v13.md) · [Showcase V13](templates/showcase-v13/README.md)
