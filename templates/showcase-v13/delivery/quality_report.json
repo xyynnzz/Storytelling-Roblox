@@ -62,7 +62,7 @@
   "plausible_grips": 4,
   "regression_tests": {
     "unit_tests_by_version": {
-      "v13": 7,
+      "v13": 8,
       "v12": 13,
       "v11": 13,
       "v10_1": 10,

@@ -78,6 +78,25 @@ class PhysicsTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"Dependency"):
             action_graph({"actions":[dict(id="a",after=["b"]),dict(id="b",after=["a"])]})
 
+    def test_replanner_waits_for_moving_footprint(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            project = dict(physics_mode="v13",tokoh={"saka":"saka","vi":"vi"},
+                           adegan=[dict(latar="polos",durasi=6,
+                               tokoh=[dict(id="saka",x=590,y=180),
+                                      dict(id="vi",x=-200,y=0)],
+                               sutradara={"jalur_y":[0,0]},
+                               benda=[dict(id="cart",jenis="kardus",x=0,y=-115,halang=[42,20])],
+                               actions=[dict(id="move_cart",actor="saka",action="push",target="cart",
+                                             to=[0,155],duration=1.2),
+                                        dict(id="cross",actor="vi",action="walk",start=.1,
+                                             to=[210,0],duration=1,replan=True)])])
+            (root/"proyek.json").write_text(json.dumps(project))
+            scene = Film(root,ss=1).scenes[0]
+            cross = next(row for row in scene.director.actions if row["id"]=="cross")
+            self.assertGreater(cross["end_sample"],1.1*RATE)
+            self.assertEqual(scene.by_id["vi"].pos(5)[:2],(210,0))
+
     def test_render_action_audio_and_world_continuation(self):
         with TemporaryDirectory() as directory:
             root = Path(directory)

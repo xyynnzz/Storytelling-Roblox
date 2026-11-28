@@ -25,7 +25,7 @@ Setel `"physics_mode":"v13"` pada proyek atau adegan. Renderer Classic 2D memaka
 | `pickup`, `place`, `handoff`, `use` | Ledger V10.1 menjaga pemilik, tangan, dan posisi. `use` menahan gestur pegang selama interval. Gunakan properti `kelola:true` dan titik `kontak` untuk aset khusus. |
 | `handshake`, `high_five`, `point` | Mengarahkan tangan ke satu titik, diuji dengan solver dua ruas rig yang sudah ada. Gunakan `point` dunia untuk target yang membutuhkan pengarahan khusus. |
 | `push`, `pull`, `drop` | Props kinematik berpindah ke `to:[x,y]`. `drop` melepaskan body dinamik dengan `velocity:[vx,vy]` awal opsional. |
-| `open`, `close` | Untuk prop `custom_`, lebar visual diproyeksikan terhadap bukaan. Collider navigasi dilepas setelah buka penuh. Pilih geometri dengan origin di engsel. |
+| `open`, `close` | Untuk prop `custom_`, lebar visual diproyeksikan terhadap bukaan. Collider navigasi dilepas setelah buka penuh. Isi `point:[x,y]` pada aksi prop untuk menempatkan genggaman sebelum gerak dimulai. Pilih geometri dengan origin di engsel. |
 | `board`, `drive`, `exit` | Kendaraan stok dengan body kinematik. `board` menerima `seat:[dx,dy]`. `drive` menerima `to:[x,y]`; penumpang mengikuti anchor dan roda bergerak saat kendaraan berjalan. `exit` menerima tujuan turun. |
 | `pose`, `face`, `wait` | Kontrol blok aksi dan pose. Gunakan `pose` dengan nama pose rig yang sudah tersedia. |
 
@@ -43,7 +43,7 @@ Kontak, kaki, pendaratan, properti, pintu, kursi dan kendaraan menghasilkan peri
 
 ## Batas cakupan dan QC
 
-Rute karakter direncanakan saat kompilasi. Engine mempertimbangkan footprint bergerak pada awal aksi, dengan validasi lintasan antartokoh V10.1. Steering dinamis kontinu, platform bergerak untuk penumpang manusia, dan fisika rotasi collider belum tersedia. Penerapan moving platform saat ini diuji untuk body benda. Kaki memakai koreksi pijakan V10 dan lengan memakai solver dua ruas. IK kaki dua ruas umum, balance dinamis, dan koreksi setiap sendi masih terbatas. Pintu adalah proyeksi engsel layar. Kendaraan menggunakan jalur posisi kinematik tanpa suspensi, pintu kendaraan terartikulasi, atau model belok fisik.
+Rute karakter direncanakan saat kompilasi. Engine mempertimbangkan footprint bergerak pada awal aksi, dengan validasi lintasan antartokoh V10.1. `replan:true` pada aksi walk atau konfigurasi fisika memeriksa lintasan terhadap gerak prop yang sudah terjadwal, memakai sapuan relatif pada interval 24 Hz. Perencana dapat menunda mulai hingga 1,4 detik, lalu melaporkan jalur tertutup bila rute tetap terhalang. Steering dinamis kontinu, platform bergerak untuk penumpang manusia, dan fisika rotasi collider belum tersedia. Penerapan moving platform saat ini diuji untuk body benda. Kaki memakai koreksi pijakan V10 dan lengan memakai solver dua ruas. IK kaki dua ruas umum, balance dinamis, dan koreksi setiap sendi masih terbatas. Pintu adalah proyeksi engsel layar. Kendaraan menggunakan jalur posisi kinematik tanpa suspensi, pintu kendaraan terartikulasi, atau model belok fisik.
 
 Aksi `use` menyediakan gestur pegang; animasi spesifik per fungsi, furniture anchor generatif, jendela atau laci berartikulasi, dan otomatisasi NPC seperti antre atau percakapan belum tersedia. Snapshot bisa dilanjutkan pada body dan ledger pilihan. Replay snapshot lengkap seluruh sutradara dan cache simulasi antarrender belum tersedia. Cache potongan render V12 dan render adegan selektif tetap dipakai.
 

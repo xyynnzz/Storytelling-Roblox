@@ -91,6 +91,9 @@
     },
     "override": {
       "type": "object"
+    },
+    "replan": {
+      "type": "boolean"
     }
   },
   "required": [

@@ -6,7 +6,8 @@ import random
 from pathlib import Path
 from time import perf_counter
 
-from animation import contact_times
+from animation import contact_times, travel
+from navigation import Obstacle, SOLID, path_lengths, path_position
 from audio_timeline import RATE, samples, write_json
 from interactions import InteractionDirector
 from mountain import ROUTE
@@ -147,12 +148,7 @@ class ActionDirector(InteractionDirector):
                 t = self.move(actor, t, point, "jalan", {"durasi":max(.26, dist(start, point)/285)})
         return t
 
-    def move(self, actor, t, goal, style, cue, ignore=(), arrive=None):
-        # Snapshot marked moving props at the planned departure time.
-        from navigation import SOLID, Obstacle
-        original = self.navigation.obstacles
-        updated = [body for body in original if body.id not in self.motion]
-        updated = [body for body in updated if self.openness(body.id,t) < .9]
+    def moving_obstacles(self, t):
         for name in self.motion:
             p = self.props[name]
             footprint = p.get("halang", SOLID.get(p["jenis"]))
@@ -160,8 +156,66 @@ class ActionDirector(InteractionDirector):
                 continue
             x,y = self.position(name, t)
             w,d = (size * p.get("skala",1) for size in footprint)
-            updated.append(Obstacle(name,x-w,y-d,x+w,y+d))
-        self.navigation.obstacles = updated
+            yield Obstacle(name,x-w,y-d,x+w,y+d)
+
+    def route_clear(self, route, start, duration, padding, ignore=()):
+        """Check reservations against time-varying footprints on the baked path."""
+        lengths = path_lengths(route)
+        steps = max(1,ceil(duration * 24))
+        previous = route[0]
+        footprints = {body.id:body for body in self.moving_obstacles(start)}
+        for step in range(1,steps+1):
+            position = path_position(route,lengths,travel(step/steps)*lengths[-1])
+            time = start + duration*step/steps
+            current = {body.id:body for body in self.moving_obstacles(time)}
+            for name,body in current.items():
+                before = footprints[name]
+                relative_start = (previous[0]+body.left-before.left,previous[1]+body.top-before.top)
+                if name not in ignore and body.expand(padding).blocks(relative_start,position):
+                    return False
+            previous = position
+            footprints = current
+        return True
+
+    def move(self, actor, t, goal, style, cue, ignore=(), arrive=None):
+        # Replan at departure, then check the known motion reservations. A
+        # bounded delay changes timing without changing the destination.
+        original = self.navigation.obstacles
+        updated = [body for body in original if body.id not in self.motion and self.openness(body.id,t) < .9]
+        replan = cue.get("replan", self.config.get("replan", False))
+        candidates = (0.,.35,.7,1.05,1.4) if replan and self.motion and arrive is None else (0.,)
+        latest_error = None
+        start = self.locations[actor]
+        padding = cue.get("jarak_aman",52*self.scale(actor))
+        if candidates != (0.,):
+            for delay in candidates:
+                when = t+delay
+                extra = [body for body in self.moving_obstacles(when) if body.id not in ignore]
+                self.navigation.obstacles = updated
+                try:
+                    # Include stationary occupants for route choice. Super's
+                    # move still applies the rig and updates its ownership ledger.
+                    others = [Obstacle(f"tokoh:{name}",x-45*self.scale(name),y-23,x+45*self.scale(name),y+23)
+                              for name,(x,y) in self.locations.items()
+                              if name != actor and self.busy[name] <= when and self.actors[name].get("tabrakan",True)]
+                    if "jalur" in cue:
+                        route = [start,*(self.navigation.point(point) for point in cue["jalur"]),tuple(goal)]
+                    else:
+                        route = self.navigation.path(start,goal,padding,ignore,[*extra,*others])
+                    if len(route) == 1:
+                        return when
+                    duration = cue.get("durasi",max(.45,path_lengths(route)[-1]/(420 if style=="lari" else 230)))
+                    if when+duration > self.scene.dur or not self.route_clear(route,when,duration,padding,ignore):
+                        continue
+                    route_cue = {**cue,"durasi":duration,"jalur":route[1:-1]}
+                    return super().move(actor,when,goal,style,route_cue,ignore,arrive)
+                except ValueError as error:
+                    latest_error = error
+                finally:
+                    self.navigation.obstacles = original
+            self.effect("navigation_blocked",t,actor)
+            raise ValueError(f"Jalur dinamis tertutup untuk {actor} hingga 1,4 detik") from latest_error
+        self.navigation.obstacles = [*updated,*self.moving_obstacles(t)]
         try:
             return super().move(actor,t,goal,style,cue,ignore,arrive)
         finally:
@@ -173,6 +227,10 @@ class ActionDirector(InteractionDirector):
         material = prop.get("physics", {}).get("material", "wood")
         position = self.position(target, t) or (prop.get("x",0), prop.get("y",self.navigation.floor))
         duration = float(row.get("duration", 1.))
+        if row.get("point") is not None:
+            facing = "kanan" if position[0] >= self.locations[actor][0] else "kiri"
+            self.contact_arm(actor,t,"kanan",row["point"],facing)
+            t += .42
         when = t + duration
         if action in ("push", "pull", "drive"):
             if action == "drive":
@@ -263,6 +321,8 @@ class ActionDirector(InteractionDirector):
             cue = {**row.get("override", {}), "aksi":V101[action], "tokoh":actor}
             if "duration" in row:
                 cue["durasi"] = duration
+            if "replan" in row:
+                cue["replan"] = row["replan"]
             if "to" in row or target is not None:
                 cue["ke"] = row.get("to", target)
             if action in ("pickup","place","handoff"):
