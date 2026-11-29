@@ -12,6 +12,7 @@ from stik import *
 import tokoh as TK
 from animation_polish import MODE as POLISH_MODE, PolishedAnimation, progress as polished_progress
 from animation import Animation, contact_times, facing_track, travel
+from arm_rig import MODE as ARM_MODE, draw_debug as arm_debug
 from interaction_polish import apply as apply_interactions, cabin_panel
 from world_scale import REVISION_2, SCALE_MODES
 from cinematic import CinematicCamera
@@ -88,6 +89,11 @@ class Aktor:
         state_keys = ("pose", "ekspresi", "hadap", "bawa", "ransel", "bicara", "lihat", "skala", "tali_ransel")
         project = getattr(getattr(sc,"film",None),"proj",{})
         mode = spec.get("animasi",getattr(sc,"s",{}).get("animasi",project.get("animasi")))
+        quality = getattr(sc,"s",{}).get("interaction_quality",project.get("interaction_quality"))
+        arm_mode = spec.get("arm_rig",getattr(sc,"s",{}).get("arm_rig",project.get("arm_rig")))
+        self.arm_r2 = arm_mode == ARM_MODE or (arm_mode is None and quality == POLISH_MODE)
+        if self.arm_r2:
+            mode = POLISH_MODE
         self.polished = mode == POLISH_MODE
         use_v10 = mode in ("v10",POLISH_MODE)
         if use_v10:
@@ -253,6 +259,7 @@ class Aktor:
             st = dict(x=x, y=y, s=scale, hadap=hadap, flip=-1 if hadap == "kiri" else 1,
                       talk=talk, squash=(1.0, 1.0), ransel=d.get("ransel"),
                       tali_ransel=d.get("tali_ransel", d.get("ransel")), bawa=d.get("bawa"))
+            st["arm_r2"] = self.arm_r2
             self.animation.sample(st, t, mv, p, scale * self.tk.p["skala"])
             if self.polished:
                 self._perform_dialogue(st,t,d.get("lihat") is not None)
@@ -412,7 +419,12 @@ class Aktor:
             facing,weight = max(weights,key=lambda row:row[1])
             if st.get("polished") and len(weights)>1:
                 sx,sy = st["squash"]
-                st = dict(st,squash=(sx*(.85+.15*abs(2*weight-1)),sy))
+                # Weight spread is continuous even if a third view is present.
+                squeeze = .85+.15*max(0.,2*weight-1) if self.arm_r2 else .85+.15*abs(2*weight-1)
+                st = dict(st,squash=(sx*squeeze,sy))
+                if self.arm_r2:
+                    total = sum(amount for _,amount in weights)
+                    st["arm_views"] = [(view,amount/total) for view,amount in weights]
             hands = self.tk.draw(c,self.view_state(st,facing))
             for side, angle in st.get("held_angles", {}).items():
                 hands[side]["object_angle"] = angle
@@ -1025,7 +1037,8 @@ class Adegan:
             return actor.layer, y
         order = sorted(self.actors, key=depth)
         states = {}
-        grips = {} if self.director else None
+        debug_arms = self.s.get("arm_debug",self.film.proj.get("arm_debug",False))
+        grips = {} if self.director or debug_arms else None
         furniture = []
         if polished:
             furniture = sorted(
@@ -1071,6 +1084,9 @@ class Adegan:
             c.set_depth(1.0)
             if view.shot.type == "over_the_shoulder" and view.shot.foreground:
                 self._shoulder(c,tt,view)
+        if debug_arms:
+            for hands in grips.values():
+                arm_debug(c,hands)
         img = c.finish()
         wa = self.whip_amount(tt)
         if wa > 0.02:

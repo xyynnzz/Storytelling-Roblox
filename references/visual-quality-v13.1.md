@@ -76,3 +76,15 @@ Gunakan `interaction_quality: v13.1` pada proyek atau adegan. Opsinya mengaktifk
 `lapis: interaksi` pada furnitur mengurutkannya bersama aktor pada bidang tanah. `depth_layer` mengatur urutan tambahan bila pementasan memerlukan penyesuaian. Benda di tangan mengikuti layer pemegang. Transisi pintu dan kabin memakai proyeksi bidang layar 2D dan memerlukan blocking yang terbaca dari kamera adegan.
 
 [Preview dan metrik Phase 3](../templates/preview-v13.1-phase3/README.md)
+
+## Phase 3 R2
+
+Audit dari `c60227a` menemukan bahwa pemecah IK profil selalu memakai pole `-1` walaupun sumbu X lokal menunjuk ke depan. Tanda itu menempatkan siku pada sisi berlawanan dari fleksi profil. Forward kinematics lama juga memakai sudut siku bertanda, sedangkan pembauran IK menginterpolasi dua arah ruas secara terpisah. Kombinasi ini bisa melewati pose siku terbalik. Mirror kiri membalik tanda tekukan di layar, sehingga audit arah harus memakai koordinat lokal. Pergantian siluet dominan juga dapat memindahkan pivot tangan pada tengah putaran.
+
+`arm_rig: v13.1-r2` mengaktifkan hierarki bahu–siku–pergelangan bersama. Profil memakai arah depan tubuh sebagai pole. Tampak depan memakai arah luar masing-masing lengan. Proyeksi menerapkan mirror setelah pose lokal dihitung. Solver membaurkan arah bahu dan besar fleksi pada sisi engsel yang sama. Fleksi dibatasi 0–145° dan IK penuh menyisakan minimal 0,5° saat menjulur. Panjang ruas lokal tetap mengikuti rig asli. Di target dekat pivot atau posisi belakang-atas bahu, bobot IK berkurang untuk menghindari lompatan sudut. Posisikan kontak penting dalam jangkauan dari arah badan yang dipilih.
+
+Proyek dengan `interaction_quality: v13.1` memakai rig ini secara default. Aktifkan `arm_rig: v13.1-r2` untuk produksi Phase 2 yang hanya memakai animasi. `arm_rig: legacy` menyediakan pembanding Phase 3. Gunakan `arm_debug: true` di proyek atau adegan untuk melihat sendi, derajat fleksi, dan target.
+
+Saat berputar, kedua pose diproyeksikan ke layar dari sudut pandang yang sedang dibaurkan. Tulang yang diproyeksikan dapat terlihat lebih pendek dari ukuran lokalnya. Kontak kritis sebaiknya ditempatkan setelah orientasi badan stabil. Gunakan kamera tetap dan periksa gerakan pada interval subframe untuk membedakan tekukan yang salah dari perubahan proyeksi.
+
+[Video diagnostik dan pengukuran](../templates/preview-v13.1-phase3-r2/README.md)

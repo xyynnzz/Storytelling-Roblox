@@ -1,0 +1,20 @@
+{
+  "sample_hz": 120,
+  "before": {
+    "profile_contact_samples": 1123,
+    "reversed_profile_contacts": 1123,
+    "maximum_contact_error_world": 0.0
+  },
+  "after": {
+    "profile_contact_samples": 1123,
+    "reversed_profile_contacts": 0,
+    "maximum_bone_error_local": 0.0,
+    "maximum_contact_error_world": 0.0,
+    "arm_samples": 10080,
+    "maximum_world_joint_displacement_per_120hz": 23.6067,
+    "displayed_flex_deg": [
+      0.0032,
+      106.371
+    ]
+  }
+}

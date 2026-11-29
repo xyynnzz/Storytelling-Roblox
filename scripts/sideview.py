@@ -5,6 +5,7 @@ from stik import *
 def draw_profile(c, p, st):
     from tokoh import SIT_DROP, eks, expression, warna, kulit_of, _rr, _quad, _star, _ellpts, _head_shape
     s=st['s']*p['skala']; fl=-1 if st.get('hadap')=='kiri' else 1; x=st['x']; y=st['y']+st.get('hop',0)
+    arm_state = st if st.get("arm_r2") else None
     if st.get("seat_constraint"):
         from interaction_polish import align_seat
         st = align_seat(st,-150,s)
@@ -104,7 +105,11 @@ def draw_profile(c, p, st):
         target = st.get("reach",{}).get("R" if i else "L")
         shift = 0 if target else st.get("shoulder_sway",0)*(2*i-1)
         sh=(0,-265+shift); el=(math.sin(a)*65,sh[1]+math.cos(a)*65); b=a+elbow; h=(el[0]+math.sin(b)*63,el[1]+math.cos(b)*63)
-        if v10:
+        if arm_state is not None:
+            from arm_rig import projected_arm
+            rig = projected_arm(arm_state,s,"R" if i else "L")
+            sh,el,h = (inverse(*rig[key]) for key in ("shoulder","elbow","tip"))
+        elif v10:
             from animation import reach_arm
             el, h = reach_arm(sh, el, h, 65, 63, st["reach"]["R" if i else "L"], inverse, -1)
         col=gelap(shirt,.18) if i==0 else shirt
@@ -112,7 +117,11 @@ def draw_profile(c, p, st):
         if stripe and not p.get('tanpa_lengan'):
             for u in (.25,.65):
                 v=(sh[0]+(el[0]-sh[0])*u,sh[1]+(el[1]-sh[1])*u); box(*v,35,9,stripe,1)
-        ell(*h,18,17,skin,1); hands['R' if i else 'L']={'pos':T(*h),'ang':math.atan2((h[1]-el[1]),fl*(h[0]-el[0])),'elbow':T(*el)}
+        ell(*h,18,17,skin,1)
+        if arm_state is not None:
+            hands["R" if i else "L"] = rig
+            return
+        hands['R' if i else 'L']={'pos':T(*h),'ang':math.atan2((h[1]-el[1]),fl*(h[0]-el[0])),'elbow':T(*el)}
     leg(0); arm(0); leg(1)
     box(0,-221,91,145,shirt,8)
     if stripe:

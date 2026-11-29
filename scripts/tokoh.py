@@ -352,6 +352,7 @@ class Tokoh:
             from sideview import draw_profile
             return draw_profile(c, p, st)
         s = st["s"] * p["skala"]
+        arm_state = st if st.get("arm_r2") else None
         if st.get("seat_constraint"):
             from interaction_polish import align_seat
             st = align_seat(st,HIP_Y-6,s)
@@ -597,7 +598,8 @@ class Tokoh:
         for side, key in (("L", -1), ("R", 1)):
             a, e, hk = arms[side]
             hands[side] = self._arm(c, T, s, key, a, e, hk, warna(p.get("lengan_warna"), kemeja),
-                                    ow, st.get("reach", {}).get(side), inverse, st.get("v10", False))
+                                    ow, st.get("reach", {}).get(side), inverse, st.get("v10", False),
+                                    arm_state)
 
         # ---- kepala
         self._head(c, st, T, s, fl, ow)
@@ -708,27 +710,15 @@ class Tokoh:
         return feet, knees, hips
 
     # ------------------------------------------------------------ lengan
-    def _arm(self, c, T, s, sgn, a, e, hk, sleeve, ow, target, inverse, v10):
+    def _arm(self, c, T, s, sgn, a, e, hk, sleeve, ow, target, inverse, v10, arm_state=None):
         ctx = self._ctx
         skin, kemeja2 = ctx["skin"], ctx["kemeja2"]
-        if v10:
-            weight = e_io((max(a, abs(e)) - 14) / 20)
-            a, e = a * lerp(.35, 1, weight), e * lerp(.35, 1, weight)
-        elif 0 <= a <= 24 and abs(e) <= 24:      # lengan balok menggantung hampir lurus (tidak mengembang)
-            a, e = a * 0.35, e * 0.35
-        ar, br = math.radians(a), math.radians(a + e)
-        shift = 0 if target else ctx.get("shoulder_sway",0)*sgn
-        sh = (sgn * SHOULDER_X, SHOULDER_Y + 20 + shift)
-        el = (sh[0] + sgn * math.sin(ar) * UP_ARM, sh[1] + math.cos(ar) * UP_ARM)
-        hd = (el[0] + sgn * math.sin(br) * FORE_ARM, el[1] + math.cos(br) * FORE_ARM)
-        if target and target[2]:
-            from animation import reach_arm
-            grip = (hd[0] - sgn * math.sin(br) * 12, hd[1] - math.cos(br) * 12)
-            el, grip = reach_arm(sh, el, grip, UP_ARM, FORE_ARM - 12, target, inverse, sgn)
-            length = math.dist(el, grip)
-            if length > 1e-6:
-                hd = tuple(g + (g - j) * 12 / length for j, g in zip(el, grip))
-        S, E, H = T(*sh), T(*el), T(*hd)
+        if arm_state is not None:
+            from arm_rig import projected_arm
+            rig = projected_arm(arm_state,s,"L" if sgn < 0 else "R")
+            S,E,H = (rig[key] for key in ("shoulder","elbow","tip"))
+        else:
+            S,E,H,grip = self._legacy_arm_points(T,sgn,a,e,target,inverse,v10)
         w = ARM_W * s
         panjang = self.p.get("lengan", "pendek" if not kemeja2 else "panjang") == "panjang"
         # lengan atas
@@ -757,10 +747,34 @@ class Tokoh:
         if hk == "t":
             c.poly(_cham(_quad((H[0], H[1] - 6 * s), (H[0] + sgn * 2 * s, H[1] - 26 * s), 15 * s), 3 * s), skin, ow * .8, OUT)
         # titik pegang = tengah blok tangan
+        if arm_state is not None:
+            return rig
         hc = (H[0] - math.cos(ang) * 12 * s, H[1] - math.sin(ang) * 12 * s)
         if ctx["contact_accurate"] and target and target[2]:
             hc = T(*grip)
         return {"pos": hc, "ang": ang, "elbow": E}
+
+    def _legacy_arm_points(self, T, sgn, a, e, target, inverse, v10):
+        ctx = self._ctx
+        grip = None
+        if v10:
+            weight = e_io((max(a, abs(e)) - 14) / 20)
+            a, e = a * lerp(.35, 1, weight), e * lerp(.35, 1, weight)
+        elif 0 <= a <= 24 and abs(e) <= 24:      # lengan balok menggantung hampir lurus (tidak mengembang)
+            a, e = a * 0.35, e * 0.35
+        ar, br = math.radians(a), math.radians(a + e)
+        shift = 0 if target else ctx.get("shoulder_sway",0)*sgn
+        sh = (sgn * SHOULDER_X, SHOULDER_Y + 20 + shift)
+        el = (sh[0] + sgn * math.sin(ar) * UP_ARM, sh[1] + math.cos(ar) * UP_ARM)
+        hd = (el[0] + sgn * math.sin(br) * FORE_ARM, el[1] + math.cos(br) * FORE_ARM)
+        if target and target[2]:
+            from animation import reach_arm
+            grip = (hd[0] - sgn * math.sin(br) * 12, hd[1] - math.cos(br) * 12)
+            el, grip = reach_arm(sh, el, grip, UP_ARM, FORE_ARM - 12, target, inverse, sgn)
+            length = math.dist(el, grip)
+            if length > 1e-6:
+                hd = tuple(g + (g - j) * 12 / length for j, g in zip(el, grip))
+        return T(*sh), T(*el), T(*hd), grip
 
     def _belang(self, c, p0, p1, w, col, ext0=0.0, ext1=0.0, n=5, hingga=1.0):
         """Belang melintang pada balok lengan (n pita, selang-seling)."""
