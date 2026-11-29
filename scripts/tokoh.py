@@ -352,6 +352,9 @@ class Tokoh:
             from sideview import draw_profile
             return draw_profile(c, p, st)
         s = st["s"] * p["skala"]
+        if st.get("seat_constraint"):
+            from interaction_polish import align_seat
+            st = align_seat(st,HIP_Y-6,s)
         fl = st["flip"]
         sx, sy = st.get("squash", (1.0, 1.0))
         lean = math.radians(st.get("lean", 0))
@@ -388,6 +391,7 @@ class Tokoh:
         skin = kulit_of(p)
         skin_t = gelap(skin, 0.14)
         self._ctx = dict(T=T, TT=TT, s=s, fl=fl, ow=ow, skin=skin, kemeja=kemeja, kemeja2=kemeja2, bawah_c=bawah_c, sepatu=sepatu)
+        self._ctx["contact_accurate"] = st.get("polished_interactions", False)
         if st.get("polished"):
             self._ctx["shoulder_sway"] = st["shoulder_sway"]
         c.bayang(st["x"], st["y"] + 3 * s, 92 * s, 14 * s, a=70)
@@ -437,6 +441,9 @@ class Tokoh:
 
         # ---- kaki
         feet, knees, hip = self._legs(st, T, sit)
+        if "interaction_geometry" in st:
+            st["interaction_geometry"].update(hip_y=sum(v[1] for v in hip)/2,
+                                               foot_y=[v[1]+7*s for v in feet])
         skirt = p.get("bawah") == "rok"
         for i in (0, 1):
             ax, ay = hip[i]
@@ -689,6 +696,9 @@ class Tokoh:
                 f_stand = (st["x"] + dx * st["flip"] * scale * sx, foot_y)
                 f_sit = (st["x"] + (hx + 96) * st["flip"] * scale * sx, foot_y)
             foot = (lerp(f_stand[0], f_sit[0], sit), lerp(f_stand[1], f_sit[1], sit))
+            if "seat_feet" in st:
+                sx, sy = st["seat_feet"][int(sgn > 0)]
+                foot = (sx, sy - 7 * st["s"] * self.p["skala"])
             mid = ((hipw[0] + foot[0]) / 2, (hipw[1] + foot[1]) / 2)
             k_sit = T(hx + 88, HIP_Y + SIT_DROP - 4, True)
             knee = (lerp(mid[0], k_sit[0], sit), lerp(mid[1], k_sit[1], sit))
@@ -748,6 +758,8 @@ class Tokoh:
             c.poly(_cham(_quad((H[0], H[1] - 6 * s), (H[0] + sgn * 2 * s, H[1] - 26 * s), 15 * s), 3 * s), skin, ow * .8, OUT)
         # titik pegang = tengah blok tangan
         hc = (H[0] - math.cos(ang) * 12 * s, H[1] - math.sin(ang) * 12 * s)
+        if ctx["contact_accurate"] and target and target[2]:
+            hc = T(*grip)
         return {"pos": hc, "ang": ang, "elbow": E}
 
     def _belang(self, c, p0, p1, w, col, ext0=0.0, ext1=0.0, n=5, hingga=1.0):

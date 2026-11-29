@@ -62,7 +62,8 @@ Checkpoint `9299870b884709a0ebb6711b1eeabd8d3693a69a` adalah dasar `main` saat p
 - Preview 12 detik memakai skala opt-in `world_scale: v13.1`, kamera tetap dan pementasan yang sama untuk setiap perbandingan. Standar dimensi, audit 14 frame dan pemeriksaan kabin tersimpan pada dokumentasi V13.1.
 - Phase 1 R2 berangkat dari `4dfed52`. Mode `world_scale: v13.1-r2` memakai dua jalur perspektif NPC, profil pagar/bangku/pohon, serta anchor lantai dan kabin. Perbandingan V13, R1 dan R2 tersedia di `templates/preview-v13.1-r2/`.
 - Phase 1 R2 disetujui pada checkpoint `da0ef2f`. Phase 2 menambahkan mode opt-in `animasi: v13.1` dengan tapak kaki terkunci selama fase tumpu, transisi gait, serta ekspresi pembicara dan pendengar. Preview dan hasil pengukuran ada di `templates/preview-v13.1-phase2/`.
-- Phase 3 menunggu persetujuan preview Phase 2. Kebijakan VO V12 berlaku. Lima klip demo Phase 2 memakai eSpeak NG dan alignment energi.
+- Phase 2 disetujui pada checkpoint `5ac881b`. Lima klip demo Phase 2 memakai eSpeak NG dan alignment energi.
+- Phase 3 memakai `interaction_quality: v13.1` untuk pose kontak, duduk, interaksi gelas, penarikan furnitur, engsel dan akses kabin. Preview cafe, pintu dan mobil serta metrik rig ada di `templates/preview-v13.1-phase3/`. Kebijakan VO V12 tetap berlaku. Phase 4 menunggu persetujuan preview Phase 3.
 
 ## Roadmap
 

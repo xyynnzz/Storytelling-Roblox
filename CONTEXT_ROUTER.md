@@ -23,6 +23,7 @@ Read only the task row, then relevant callers and tests; expand when dependencie
 | V13 camera, audio and showcase | scripts/adegan.py (physics beats), scripts/mix_v12.py (physical events), templates/showcase-v13/ |
 | V13.1 Phase 1 scale and visual audit | references/visual-quality-v13.1.md, scripts/world_scale.py, scripts/adegan.py (scale_mode and cabin aperture), scripts/test_world_scale.py, templates/preview-v13.1/, templates/preview-v13.1-r2/ |
 | V13.1 Phase 2 movement, gaze and acting | references/visual-quality-v13.1.md (Phase 2), scripts/animation_polish.py, scripts/adegan.py (_animation_polish), scripts/test_animation_polish.py, templates/preview-v13.1-phase2/ |
+| V13.1 Phase 3 grip, seating and handoffs | references/visual-quality-v13.1.md (Phase 3), scripts/interaction_polish.py, scripts/interactions.py (seat and object_action), scripts/director_v13.py (contact_prop, drink and vehicle_transfer), scripts/test_interaction_polish.py, templates/preview-v13.1-phase3/ |
 | Audio | scripts/audio.py, timing.py, film.py |
 | Render | scripts/render.py, film.py, media.py |
 | Script schema | references/format-adegan.md, templates/ |

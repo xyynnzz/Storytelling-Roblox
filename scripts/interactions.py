@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from math import ceil, dist
 
 import benda
+import interaction_polish as polish
 from navigation import Navigation, Obstacle, path_lengths
 from stik import Cam, Canvas
 from tokoh import HIP_Y, SIT_DROP, casting
@@ -62,6 +63,9 @@ class InteractionDirector:
         self.seat_floors = {}
         self.pending = []
         self.contacts = []
+        self.polished_interactions = spec.get("interaction_quality", scene.film.proj.get("interaction_quality")) == polish.MODE
+        self.reaches = {}
+        self.seat_constraints = {}
         self.foley = []
         self.dialogues = []
         for i, raw in enumerate(spec.get("tokoh", [])):
@@ -86,7 +90,7 @@ class InteractionDirector:
             actor["x"], actor["y"] = x, actor.get("y", y)
             actor.setdefault("aksi", [])
             mode = spec.get("animasi",getattr(scene.film,"proj",{}).get("animasi"))
-            if actor.get("animasi",mode) == "v13.1":
+            if self.polished_interactions or actor.get("animasi", mode) == "v13.1":
                 actor["animasi"] = "v13.1"
             else:
                 actor["animasi"] = "v10"
@@ -134,6 +138,9 @@ class InteractionDirector:
     def scale(self, actor):
         raw = self.actors[actor]
         base = self.scene.film.cast.get(actor, raw.get("dasar", actor))
+        if self.polished_interactions and "skala_dasar" in raw:
+            base = {"dasar":base} if isinstance(base,str) else dict(base)
+            base["skala_dasar"] = raw["skala_dasar"]
         return raw.get("skala", 1) * casting(base)["skala"]
 
     def cue(self, actor, t, **fields):
@@ -201,7 +208,20 @@ class InteractionDirector:
             return self.navigation.point(prop.get("x", 0), prop.get("y", lane))
         return self.navigation.point(target, lane)
 
+    def reach(self, actor, hand, start, contact, release, end, target, check=None, angle=0.):
+        self.reaches.setdefault(actor, []).append(polish.Reach(start, contact, release, end, hand, target, angle))
+        if check is not None:
+            self.contacts.append((contact, actor, hand, check))
+
     def contact_arm(self, actor, t, hand, point, facing, low=False):
+        if self.polished_interactions:
+            self.cue(actor, t, hadap=facing, baur=.18)
+            if low and actor not in self.seated:
+                self.cue(actor, t, pose="meraih_bawah", baur=.36)
+                self.cue(actor, t+polish.RELEASE, pose="berdiri", baur=.35)
+            self.reach(actor, hand, t+.08, t+polish.CONTACT, t+polish.RELEASE,
+                       t+polish.RECOVER, lambda _a,_s,_t: point, point)
+            return
         before = {"pose": "meraih_bawah"} if low else {}
         after = {"pose": "berdiri"} if low else {}
         self.cue(actor, t, hadap=facing, jangkau={hand: list(point)}, baur=.32, **before)
@@ -253,6 +273,21 @@ class InteractionDirector:
             if actor not in self.seated:
                 raise ValueError(f"{actor} belum duduk")
             seat = self.seated.pop(actor)
+            if self.polished_interactions and self.seat_constraints.get(actor):
+                span = self.seat_constraints[actor][-1]
+                span.stand, span.end = t+.15, t+.75
+                x,_ = self.locations[actor]
+                if span.facing != "depan":
+                    x += (-43 if span.facing == "kiri" else 43)*self.scale(actor)
+                self.cue(actor, span.stand, pose="berdiri", baur=.6, ke_x=x,
+                         ke_y=span.floor, durasi=.6, gaya="geser")
+                self.pending.append((span.end, actor, (x,span.floor)))
+                self.foley.append((span.end, "stand", actor))
+                self.busy[actor] = span.end
+                if "ke" in cue:
+                    self.flush(span.end)
+                    return self.move(actor, span.end, self.point(cue["ke"]), "jalan", cue, (seat,))
+                return span.end
             if actor in self.seat_floors:
                 self.seat_floors[actor][-1][1] = t + .55
             if getattr(self.scene,"scale_mode",None) == "v13.1-r2" and actor in self.seat_floors:
@@ -280,14 +315,29 @@ class InteractionDirector:
         else:
             prop = self.props[seat]
             kind = prop["jenis"]
-            facing = SEATS[kind]
+            facing = SEATS.get(kind,prop.get("seat_facing","depan")) if self.polished_interactions else SEATS[kind]
             if "seat_anchor" in prop:
                 dx,dy = prop["seat_anchor"]
             else:
-                dx,dy = 0,SURFACES[kind]*prop.get("skala",1)
+                dx,dy = 0,SURFACES.get(kind,-90)*prop.get("skala",1)
             x = prop.get("x", 0) + dx * (-1 if cue.get("hadap", facing)=="kiri" else 1)
             y = prop.get("y", self.navigation.floor) + dy + hip_offset
         goal = tuple(cue.get("posisi", (x, y)))
+        if self.polished_interactions:
+            ground = cue.get("_seat_floor", self.props.get(seat, {}).get("y", self.navigation.floor))
+            face = cue.get("hadap", facing)
+            end = self.move(actor, t, (goal[0],ground), "jalan", cue, (seat,))
+            lower, settle = end+.22, end+.90
+            self.cue(actor, end, hadap=face, baur=.2)
+            self.cue(actor, lower, pose=cue.get("pose","duduk_santai"), ke_x=goal[0],
+                     ke_y=goal[1], durasi=settle-lower, gaya="geser", baur=settle-lower)
+            seat_point = (goal[0], goal[1] - hip_offset)
+            span = polish.Seat(end, lower, settle, float("inf"), float("inf"), seat_point, ground, face)
+            self.seat_constraints.setdefault(actor, []).append(span)
+            self.pending.append((settle,actor,goal))
+            self.foley.append((settle, "sit", actor))
+            self.seated[actor], self.busy[actor] = seat, settle
+            return settle
         prop = self.props.get(seat, {})
         grounded = getattr(self.scene,"scale_mode",None) == "v13.1-r2" and "seat_anchor" in prop
         ground = prop.get("y",self.navigation.floor)
@@ -328,8 +378,19 @@ class InteractionDirector:
             distance = 101 * (self.scale(actor) + self.scale(receiver))
             goal = tuple(cue.get("posisi", (rx - side * distance, ry)))
             tx = (goal[0] * self.scale(receiver) + rx * self.scale(actor)) / (self.scale(actor) + self.scale(receiver))
-            target = tuple(cue.get("kontak", (tx, ry - 235 * min(self.scale(actor), self.scale(receiver)))))
-            end = self.move(actor, t, goal, "jalan", cue, (f"tokoh:{receiver}",))
+            default_contact = (tx, ry - 235 * min(self.scale(actor), self.scale(receiver)))
+            if self.polished_interactions:
+                source = self.locations[actor] if actor in self.seated else goal
+                a_scale,b_scale = self.scale(actor),self.scale(receiver)
+                tx = (source[0]*b_scale + rx*a_scale) / (a_scale+b_scale)
+                spans = self.seat_constraints
+                default_contact = polish.shared_grip(tx,(
+                    (source,a_scale,spans[actor][-1] if actor in self.seated else None),
+                    ((rx,ry),b_scale,spans[receiver][-1] if receiver in self.seated else None),
+                ))
+            target = tuple(cue.get("kontak",default_contact))
+            end = (t if self.polished_interactions and actor in self.seated else
+                   self.move(actor, t, goal, "jalan", cue, (f"tokoh:{receiver}",)))
             face_a, face_b = ("kanan", "kiri") if side > 0 else ("kiri", "kanan")
             self.contact_arm(actor, end, hand, target, face_a)
             self.contact_arm(receiver, end, receiver_hand, target, face_b)
@@ -355,7 +416,9 @@ class InteractionDirector:
             ground = self.navigation.surface(target[0])
             if ground is None:
                 raise ValueError("tidak ada tempat berdiri di dekat objek")
-            low = target[1] > ground - 130 * scale
+            reach_floor = (cue.get("posisi", self.locations[actor])[1]
+                           if self.polished_interactions and not self.navigation.stairs else ground)
+            low = target[1] > reach_floor - 130 * scale
             px = target[0] - (65 if low else 87) * side * scale
             support = cue.get("di_atas", item.spec.get("di_atas") if action == "ambil" else cue["ke"])
             pad = cue.get("jarak_aman", 52 * scale)
@@ -364,8 +427,11 @@ class InteractionDirector:
                 ground = max(ground, obstacle.bottom + 5)
             goal = tuple(cue.get("posisi", (px, ground)))
             face = "kanan" if side > 0 else "kiri"
-            end = self.move(actor, t, goal, "jalan", cue)
+            end = (t if self.polished_interactions and actor in self.seated else
+                   self.move(actor, t, goal, "jalan", cue))
             ox, oy = item.spec.get("offset_genggam", (0, 0))
+            if self.polished_interactions:
+                ox, oy = polish.rotated((ox, oy), item.spec.get("rot", 0))
             grip = tuple(cue.get("kontak", (target[0] - ox, target[1] - oy)))
             self.contact_arm(actor, end, hand, grip, face, low)
             new = Placement(actor if action == "ambil" else None, hand, target, self.world)
@@ -401,10 +467,22 @@ class InteractionDirector:
                         raise ValueError(f"adegan {self.scene.idx + 1}: {a.id} dan {b.id} bertabrakan pada {t:.2f}s")
                     previous = point
 
-    def props_to_draw(self, c, t, grips, layer):
+    def held_pose(self, item, grip):
+        p = item.spec
+        angle = p.get("rot", 0)
+        dx, dy = p.get("offset_genggam", (0, 0))
+        if self.polished_interactions:
+            angle += grip.get("object_angle", 0)
+            dx, dy = polish.rotated((dx, dy), angle)
+        x,y = grip["pos"]
+        return x + dx, y + dy, angle
+
+    def props_to_draw(self, c, t, grips, layer, owner=None):
         for item in self.items.values():
             placement = item.at(t)
             p = item.spec
+            if self.polished_interactions and placement.owner != owner:
+                continue
             expected = "depan" if placement.owner else p.get("lapis", "depan")
             if expected != layer:
                 continue
@@ -413,11 +491,13 @@ class InteractionDirector:
                 actor = grips.get(placement.owner)
                 if not actor:
                     continue
-                x, y = actor[key]["pos"]
+                x, y, angle = self.held_pose(item, actor[key])
             elif self.world == placement.world:
                 x, y = placement.point
+                angle = p.get("rot", 0)
             else:
                 continue
-            dx, dy = p.get("offset_genggam", (0, 0)) if placement.owner else (0, 0)
-            benda.gambar(c, p["jenis"], x + dx, y + dy, p.get("skala", 1), p.get("rot", 0), t,
-                         **{k: p[k] for k in PROP_STYLE if k in p})
+            style = {k: p[k] for k in PROP_STYLE if k in p}
+            if isinstance(style.get("isi"), list):
+                style["isi"] = tuple(style["isi"])
+            benda.gambar(c, p["jenis"], x, y, p.get("skala", 1), angle, t, **style)

@@ -1,0 +1,80 @@
+{
+  "sample_rate": 48000,
+  "frames_per_second": 30,
+  "maximum_hand_contact_error_world_units": 0.0,
+  "hand_contacts": [
+    {
+      "scene": "cafe",
+      "actor": "saka",
+      "time": 1.76,
+      "error": 0.0
+    },
+    {
+      "scene": "cafe",
+      "actor": "saka",
+      "time": 2.42,
+      "error": 0.0
+    },
+    {
+      "scene": "cafe",
+      "actor": "saka",
+      "time": 5.07,
+      "error": 0.0
+    },
+    {
+      "scene": "cafe",
+      "actor": "saka",
+      "time": 7.92,
+      "error": 0.0
+    },
+    {
+      "scene": "cafe",
+      "actor": "vanesa",
+      "time": 7.92,
+      "error": 0.0
+    },
+    {
+      "scene": "cafe",
+      "actor": "vanesa",
+      "time": 9.65,
+      "error": 0.0
+    },
+    {
+      "scene": "pintu",
+      "actor": "nuy",
+      "time": 0.66,
+      "error": 0.0
+    },
+    {
+      "scene": "pintu",
+      "actor": "nuy",
+      "time": 1.28,
+      "error": 0.0
+    },
+    {
+      "scene": "mobil",
+      "actor": "dreams",
+      "time": 1.91,
+      "error": 0.0
+    },
+    {
+      "scene": "mobil",
+      "actor": "dreams",
+      "time": 3.9,
+      "error": 0.0
+    }
+  ],
+  "maximum_foot_floor_error_world_units": 0.0,
+  "foot_contact_probes": 368,
+  "maximum_seated_hip_alignment_error_world_units": 0.0,
+  "seat_probes": 145,
+  "maximum_held_prop_attachment_error_world_units": 0.0,
+  "attachment_probes": 137,
+  "ownership_change_position_errors_world_units": {
+    "object_pickup": 0.0,
+    "object_transfer": 0.0,
+    "object_place": 0.0
+  },
+  "maximum_ownership_to_physical_event_error_samples": 0,
+  "maximum_physical_event_to_foley_error_samples": 0
+}

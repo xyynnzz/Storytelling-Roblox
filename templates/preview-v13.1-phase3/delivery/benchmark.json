@@ -1,0 +1,19 @@
+{
+  "duration": 19.5,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "workers": 3,
+  "quality": "draft",
+  "visual_render_only": true,
+  "runs": {
+    "before": {
+      "wall_seconds": 22.852
+    },
+    "after": {
+      "wall_seconds": 25.058
+    }
+  }
+}

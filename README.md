@@ -45,3 +45,5 @@ Mode opt-in `physics_mode: v13` menambahkan simulasi body 2D, rencana aksi berde
 Phase 1 menyediakan standar skala dunia opt-in melalui `world_scale: v13.1`. [Preview 12 detik](templates/preview-v13.1/README.md) · [Standar visual dan audit](references/visual-quality-v13.1.md)
 
 Phase 2 menyediakan mode animasi opt-in `animasi: v13.1` untuk gait, kontak kaki, dan ekspresi. [Preview before–after 18 detik](templates/preview-v13.1-phase2/README.md)
+
+Phase 3 menyediakan mode `interaction_quality: v13.1` untuk grip, dudukan, serah-terima benda, pintu, dan akses kabin. [Preview before–after 19,5 detik](templates/preview-v13.1-phase3/README.md)

@@ -10,6 +10,7 @@ from animation import contact_times, travel
 from navigation import Obstacle, SOLID, path_lengths, path_position
 from audio_timeline import RATE, samples, write_json
 from interactions import InteractionDirector
+import interaction_polish as polish
 from mountain import ROUTE
 from physics_v13 import Body, HZ, MATERIALS, SAMPLES_PER_TICK, World
 
@@ -65,6 +66,8 @@ class ActionDirector(InteractionDirector):
         self.effects = []
         self.riders = {}
         self.cabin_moves = {}
+        self.cabin_doors = {}
+        self.cabin_crossings = {}
         self.motion = {}
         self.doors = {}
         self.releases = {}
@@ -229,6 +232,8 @@ class ActionDirector(InteractionDirector):
         material = prop.get("physics", {}).get("material", "wood")
         position = self.position(target, t) or (prop.get("x",0), prop.get("y",self.navigation.floor))
         duration = float(row.get("duration", 1.))
+        if self.polished_interactions and action in ("push","pull","open","close"):
+            return self.contact_prop(row,t,position,duration,material)
         if row.get("point") is not None:
             facing = "kanan" if position[0] >= self.locations[actor][0] else "kiri"
             self.contact_arm(actor,t,"kanan",row["point"],facing)
@@ -260,6 +265,70 @@ class ActionDirector(InteractionDirector):
             self.effect("object_release", t, actor, target, material)
         return when
 
+    def contact_prop(self, row, t, position, duration, material):
+        actor, action, target = row["actor"], row["action"], row["target"]
+        prop = self.props[target]
+        scale = prop.get("skala",1)
+        side = 1 if self.locations[actor][0] <= position[0] else -1
+        facing = "kanan" if side > 0 else "kiri"
+        hinge = action in ("open","close")
+        local = row.get("grip", prop.get("grip_anchor", (0,-190 if prop["jenis"]=="kursi" else -140)))
+        def grip(_actor,_state,time):
+            x,y = self.position(target,time) or position
+            stretch = prop.get("stretch_x",1) * (1-.9*self.openness(target,time) if hinge else 1)
+            if "point" in row:
+                px,py = row["point"]
+                if hinge:
+                    return (x+(px-position[0])*(1-.9*self.openness(target,time)), y+py-position[1])
+                return x+px-position[0], y+py-position[1]
+            dx,dy = polish.rotated((local[0]*scale*stretch,local[1]*scale),prop.get("rot",0))
+            return x+dx,y+dy
+        self.cue(actor,t,hadap=facing,baur=.18)
+        contact = t + polish.CONTACT
+        end = contact + duration
+        end_recovery = end+.34
+        start_point = grip(None,None,contact)
+        self.reach(actor,self.hand(row),t+.08,contact,end,end_recovery,grip,start_point)
+        if hinge:
+            spans = self.doors.setdefault(target, [])
+            if spans and contact < spans[-1][1]:
+                raise ValueError(f"Aksi pintu tumpang tindih: {target}")
+            spans.append((contact,end,1. if action=="open" else 0.))
+            self.effect("door_open" if action=="open" else "door_close",contact,actor,target,material)
+        else:
+            path = self.motion.setdefault(target, [])
+            if path and contact < path[-1][1]:
+                raise ValueError(f"Gerakan objek tumpang tindih: {target}")
+            path.append((contact,end,position,tuple(row["to"])))
+            self.effect("chair_movement" if prop["jenis"]=="kursi" else "object_move",contact,actor,target,material)
+        self.contacts.append((end,actor,self.hand(row),grip(None,None,end)))
+        return end_recovery
+
+    def drink(self, actor, target, t, duration, row):
+        item = self.items[target]
+        placement = item.at(t)
+        if duration < .65:
+            raise ValueError("Aksi minum memerlukan minimal 0,65 detik")
+        facing = row.get("facing")
+        if facing not in ("kiri", "kanan"):
+            seats = self.seat_constraints.get(actor, ())
+            facing = seats[-1].facing if actor in self.seated and seats else "kanan"
+            if facing == "depan":
+                facing = "kanan"
+        sign = -1 if facing=="kiri" else 1
+        self.cue(actor,t,hadap=facing,baur=.18)
+        angle = -31*sign
+        scale = item.spec.get("skala",1)
+        ox,oy = item.spec.get("offset_genggam",(0,0))
+        dx,dy = polish.rotated((ox,oy-34*scale),item.spec.get("rot",0)+angle)
+        def grip(body,state,_time):
+            factor = state["s"] * body.tk.p["skala"]
+            aligned = polish.align_seat(state,-150,factor)
+            mx,my = polish.mouth_world(dict(aligned,hadap=facing),factor)
+            return mx-dx,my-dy
+        self.reach(actor,placement.hand,t+.08,t+duration*.44,t+duration*.70,t+duration,grip,angle=angle)
+        return t+duration
+
     def position(self, target, t):
         point = None
         for start, end, a,b in self.motion.get(target, []):
@@ -275,17 +344,25 @@ class ActionDirector(InteractionDirector):
         for start, end, goal in self.doors.get(target, []):
             if t < start:
                 break
-            value += (goal-value) * min(1., (t-start)/(end-start))
+            fraction = min(1., (t-start)/(end-start))
+            value += (goal-value) * (polish.smooth(fraction) if self.polished_interactions else fraction)
         return value
 
     def seat(self, action, actor, t, cue):
         if action == "duduk" and cue["ke"] in self.motion:
+            from tokoh import HIP_Y, SIT_DROP
             x,y = self.position(cue["ke"], t)
             prop = self.props[cue["ke"]]
             offset_y = 42
             if "scale_dimensions" in prop:
-                from world_scale import SURFACES, HIP_Y, SIT_DROP
+                from world_scale import SURFACES
                 offset_y = -SURFACES[prop["jenis"]]*prop["skala"] - (HIP_Y+SIT_DROP)*self.scale(actor) + 1
+            if self.polished_interactions and "seat_anchor" in prop:
+                dx, dy = prop["seat_anchor"]
+                if cue.get("hadap") == "kiri":
+                    dx = -dx
+                offset_y = dy - (HIP_Y + SIT_DROP) * self.scale(actor) + 1
+                cue = {"offset_x":dx, "_seat_floor":y, **cue}
             cue = {**cue, "posisi":[x + cue.get("offset_x", 0), y + cue.get("offset_y", offset_y)]}
         return super().seat(action, actor, t, cue)
 
@@ -329,13 +406,26 @@ class ActionDirector(InteractionDirector):
         self.pending.append((t+.8,actor,goal))
         return t+.8
 
+    def cabin_door_amount(self,time,start,end):
+        for begin,opened,closing,closed in self.cabin_doors.get((start,end), ()):
+            if begin <= time <= closed:
+                return polish.smooth((time-begin)/(opened-begin)) * (
+                    1-polish.smooth((time-closing)/(closed-closing)))
+        return 0.
+
+    def cabin_handle(self, vehicle, center, opening=0):
+        _, point = polish.cabin_panel(vehicle["jenis"],opening)
+        factor = vehicle.get("skala",1)
+        x,y = polish.rotated(tuple(v*factor for v in point),vehicle.get("rot",0))
+        return center[0]+x,center[1]+y
+
     def vehicle_transfer(self, actor, t, row, vehicle):
         from world_scale import H, vehicle_seat
         target = row["target"]
         center = self.position(target,t) or (vehicle.get("x",0),vehicle.get("y",0))
         x,y = center
         factor = vehicle.get("skala",1)
-        lane = y + VEHICLE_APPROACH * H * factor
+        lane = y + (VEHICLE_APPROACH - (.012 if self.polished_interactions else 0)) * H * factor
         if row["action"] == "board":
             authored = row.get("seat","driver")
             offset = tuple(authored) if isinstance(authored,(list,tuple)) else vehicle_seat(
@@ -351,17 +441,42 @@ class ActionDirector(InteractionDirector):
                                      {"durasi":duration*.58},ignore=(target,))
             self.flush(end_approach)
             transfer = duration*.42
-            end = end_approach + transfer
-            self.cue(actor,end_approach,ke_x=x+offset[0],ke_y=y+offset[1],durasi=transfer,
+            entry = end_approach
+            if self.polished_interactions:
+                entry += .62
+                handle = self.cabin_handle(vehicle,center)
+                self.cue(actor,end_approach,hadap="kiri" if handle[0] < x+offset[0] else "kanan",baur=.18)
+                def entry_handle(_actor,_state,time):
+                    opening = polish.smooth((time-end_approach-.40)/.22)
+                    return self.cabin_handle(vehicle,center,opening)
+                self.reach(actor,"kanan",end_approach+.08,end_approach+.40,end_approach+.53,entry,
+                           entry_handle,handle)
+                self.effect("door_open",end_approach+.40,actor,target,"metal")
+            end = entry + transfer
+            self.cue(actor,entry,ke_x=x+offset[0],ke_y=y+offset[1],durasi=transfer,
                      gaya="geser",pose="duduk_santai",hadap="depan",baur=transfer)
             self.pending.append((end,actor,(x+offset[0],y+offset[1])))
             self.cabin_moves.setdefault(actor,[]).append((target,end_approach,end,True))
             self.riders.setdefault(actor,[]).append([target,end,self.scene.dur+.1,offset,center])
+            if self.polished_interactions:
+                self.cabin_doors[(end_approach,end)] = [(end_approach+.40,entry,end-.24,end)]
+                self.cabin_crossings[(end_approach,end)] = (entry,end)
+                self.effect("door_close",end,actor,target,"metal")
             return end
         spans = self.riders.get(actor,[])
         if not spans or spans[-1][0] != target or not spans[-1][1] <= t < spans[-1][2]:
             raise ValueError("Tokoh belum naik kendaraan")
         span=spans[-1]
+        door_start = t
+        if self.polished_interactions:
+            t += .54
+            handle = self.cabin_handle(vehicle,center)
+            self.cue(actor,door_start,hadap="kiri" if handle[0]<x+span[3][0] else "kanan",baur=.18)
+            def exit_handle(_actor,_state,time):
+                opening = polish.smooth((time-door_start-.34)/.20)
+                return self.cabin_handle(vehicle,center,opening)
+            self.reach(actor,"kanan",door_start+.08,door_start+.34,door_start+.42,t,exit_handle,handle)
+            self.effect("door_open",door_start+.34,actor,target,"metal")
         span[2]=t
         dx,dy=span[3]
         duration=float(row.get("duration",1.05))
@@ -373,7 +488,14 @@ class ActionDirector(InteractionDirector):
         self.cue(actor,t,pose="berdiri",hadap="depan",ke_x=projection[0],ke_y=projection[1],
                  durasi=transfer,gaya="geser",baur=transfer,_origin=(x+dx,y+dy))
         self.cue(actor,t+transfer,ke_x=goal[0],ke_y=goal[1],durasi=duration-transfer,gaya="jalan")
-        self.cabin_moves.setdefault(actor,[]).append((target,t,t+transfer,False))
+        if self.polished_interactions:
+            close_end = t+transfer+min(.20,(duration-transfer)*.5)
+            self.cabin_doors[(door_start,close_end)] = [(door_start+.34,t,t+transfer,close_end)]
+            self.cabin_crossings[(door_start,close_end)] = (t,t+transfer)
+            self.cabin_moves.setdefault(actor,[]).append((target,door_start,close_end,False))
+            self.effect("door_close",close_end,actor,target,"metal")
+        else:
+            self.cabin_moves.setdefault(actor,[]).append((target,t,t+transfer,False))
         self.pending.append((t+duration,actor,goal))
         return t+duration
 
@@ -425,9 +547,12 @@ class ActionDirector(InteractionDirector):
                 if target not in self.items or self.items[target].at(t).owner != actor:
                     raise ValueError(f"{actor} belum memegang {target}")
                 hand = self.items[target].at(t).hand
-                arm = {"pose":"mikir", "tangan":{hand:"pegang_hp"}}
-                self.cue(actor,t,**arm,baur=.25)
-                self.cue(actor,end,tangan={hand:None},baur=.2)
+                if self.polished_interactions and self.items[target].spec["jenis"]=="gelas" and row.get("use","drink")=="drink":
+                    end = self.drink(actor,target,t,duration,row)
+                else:
+                    arm = {"pose":"mikir", "tangan":{hand:"pegang_hp"}}
+                    self.cue(actor,t,**arm,baur=.25)
+                    self.cue(actor,end,tangan={hand:None},baur=.2)
             elif action == "pose":
                 self.cue(actor,t,pose=row["pose"],baur=min(.25,duration/2))
         elif action in ("high_five", "handshake", "point"):

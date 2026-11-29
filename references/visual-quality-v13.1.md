@@ -59,3 +59,20 @@ Atur `"animasi":"v13.1"` pada proyek, adegan, atau aktor. Mode bisa dipadukan de
 - Evaluasi sekurangnya satu siklus tumpuan pada jalan dan lari dari frame berturut-turut. Ukur pergeseran kaki di koordinat dunia dan laporkan jalur serta interval yang diukur. Periksa ayunan, arah pandangan, kontak, dan transisi dari preview kamera tetap.
 
 [Pementasan, hasil pengukuran, dan preview Phase 2](../templates/preview-v13.1-phase2/README.md)
+
+## Phase 3
+
+Gunakan `interaction_quality: v13.1` pada proyek atau adegan. Opsinya mengaktifkan rig Phase 2 bagi aktor yang dikompilasi oleh Interaction Director. Panggung dapat memakai `world_scale: v13.1-r2`.
+
+| Aksi | Anchor dan aturan pementasan |
+| --- | --- |
+| Pick up dan place | Daftarkan prop dengan `kelola: true`. `offset_genggam` adalah vektor pusat benda dari genggaman, sebelum rotasi. Untuk place, `to` menerima ID meja atau koordinat pusat benda. Aksi memakai batas jangkauan rig. |
+| Serah-terima | Tempatkan pemberi dan penerima dalam jangkauan bersama. Gunakan `override.kontak` bila perlu menggeser titik temu. Ledger berganti pada frame kontak yang sama dengan peristiwa foley pada timeline 48 kHz. |
+| Duduk dan berdiri | `seat_anchor` menentukan permukaan dudukan relatif terhadap prop. Sisakan ruang kaki di depan kursi. `seat_facing` memberikan arah default bagi furnitur baru. Rig mengoreksi pivot pinggul dan mempertahankan koordinat kaki selama tubuh turun atau bangkit. |
+| Minum | Gunakan `action: use` pada `gelas` yang sudah digenggam. Gunakan `facing` untuk memilih profil kiri atau kanan. Algoritme memiringkan gelas di sekitar genggaman dan membawa bibir gelas ke mulut. |
+| Tarik, dorong, buka dan tutup | `grip` pada aksi atau `grip_anchor` pada prop memakai koordinat lokal gambar. `point` tetap menerima titik dunia. Untuk prop bergerak yang memiliki body V13, gunakan body kinematik. Tangan mengikuti anchor selama perpindahan atau perubahan engsel. |
+| Kabin | Gunakan `board` dan `exit` pada kendaraan tertutup dengan skala R2. Aksi merencanakan pendekatan, jangkauan gagang, lalu perpindahan melalui bukaan kabin. Sisakan waktu untuk tahap pintu saat menjadwalkan aksi berikutnya. |
+
+`lapis: interaksi` pada furnitur mengurutkannya bersama aktor pada bidang tanah. `depth_layer` mengatur urutan tambahan bila pementasan memerlukan penyesuaian. Benda di tangan mengikuti layer pemegang. Transisi pintu dan kabin memakai proyeksi bidang layar 2D dan memerlukan blocking yang terbaca dari kamera adegan.
+
+[Preview dan metrik Phase 3](../templates/preview-v13.1-phase3/README.md)

@@ -5,6 +5,9 @@ from stik import *
 def draw_profile(c, p, st):
     from tokoh import SIT_DROP, eks, expression, warna, kulit_of, _rr, _quad, _star, _ellpts, _head_shape
     s=st['s']*p['skala']; fl=-1 if st.get('hadap')=='kiri' else 1; x=st['x']; y=st['y']+st.get('hop',0)
+    if st.get("seat_constraint"):
+        from interaction_polish import align_seat
+        st = align_seat(st,-150,s)
     jump=st.get('jump_pose',0); phase=st.get('phase',0); amp=st.get('amp',0)
     lean=math.radians(st.get('lean',0)); sx,sy=st.get("squash",(1,1))
     v10 = st.get("v10", False)
@@ -75,6 +78,12 @@ def draw_profile(c, p, st):
             f = inverse(x + fl * s * sx * fx, y + (fy - 8.5) * s * sy)
             k = (lerp((h[0] + f[0]) * .5 + 13 * jump, 83 + i * 5, sit),
                  lerp((h[1] + f[1]) * .5, -145, sit))
+        if "seat_feet" in st:
+            foot_x, foot_y = st["seat_feet"][i]
+            f = inverse(foot_x, foot_y - 8.5 * s * sy)
+        if "interaction_geometry" in st:
+            st["interaction_geometry"].setdefault("foot_y", []).append(T(*f)[1] + 8.5*s*sy)
+            st["interaction_geometry"]["hip_y"] = T(*h)[1]
         col=gelap(pants,.17) if i==0 else pants
         limb(h,k,49,col); limb(k,f,46,skin if p.get('celana_pendek') else col)
         if p.get('tambal'): box(k[0],k[1]-15,20,23,(111,164,123),2)

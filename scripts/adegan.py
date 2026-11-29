@@ -12,6 +12,7 @@ from stik import *
 import tokoh as TK
 from animation_polish import MODE as POLISH_MODE, PolishedAnimation, progress as polished_progress
 from animation import Animation, contact_times, facing_track, travel
+from interaction_polish import apply as apply_interactions, cabin_panel
 from world_scale import REVISION_2, SCALE_MODES
 from cinematic import CinematicCamera
 from camera_geometry import Box, actor_box, project, project_box
@@ -267,6 +268,9 @@ class Aktor:
                         offset = (ground - y) / actor_scale * amount
                         st["feet"] = [(fx,fy+offset) for fx,fy in st["feet"]]
                         break
+            if getattr(self.sc, "director", None) and self.sc.director.polished_interactions:
+                st["polished_interactions"] = True
+                apply_interactions(self.sc.director,self,st,t)
             self._entrance(st, t)
             return st
         pose_name = d.get("pose", "diam")
@@ -409,7 +413,10 @@ class Aktor:
             if st.get("polished") and len(weights)>1:
                 sx,sy = st["squash"]
                 st = dict(st,squash=(sx*(.85+.15*abs(2*weight-1)),sy))
-            return self.tk.draw(c,self.view_state(st,facing))
+            hands = self.tk.draw(c,self.view_state(st,facing))
+            for side, angle in st.get("held_angles", {}).items():
+                hands[side]["object_angle"] = angle
+            return hands
         background = c.im.copy()
         rendered, grip, total = None, {}, 0.
         for facing, weight in weights:
@@ -999,21 +1006,45 @@ class Adegan:
         for name in blocked:
             self._draw_prop(c,tt,self.cinematic.props[name])
         self._props(c, tt, "belakang")
+        if self.scale_mode == REVISION_2 and self.director and self.director.polished_interactions:
+            self._vehicle_open_doors(c,tt,exterior=True)
         if self.director:
             self.director.props_to_draw(c, tt, {}, "belakang")
         if cam.blur > 0.4:
             c.im = c.im.filter(ImageFilter.GaussianBlur(cam.blur * self.ss * 0.9))
             c.d = ImageDraw.Draw(c.im, "RGBA")
         lv = self.film.level(self.start + tt)
-        order = sorted(self.actors, key=lambda a: (a.layer, a.pos(tt)[1]))
+        polished = self.director and self.director.polished_interactions
+        def depth(actor):
+            y = actor.pos(tt)[1]
+            if polished:
+                for span in self.director.seat_constraints.get(actor.id, ()):
+                    if span.prepare <= tt < span.end:
+                        y = span.floor
+                        break
+            return actor.layer, y
+        order = sorted(self.actors, key=depth)
         states = {}
         grips = {} if self.director else None
+        furniture = []
+        if polished:
+            furniture = sorted(
+                (p for p in self.props if p.get("lapis")=="interaksi"
+                 and (not self.cinematic or p.get("id") not in self.cinematic.foreground)),
+                key=lambda p: (p.get("depth_layer",0),p.get("y",0)))
+        pending_props = iter(furniture)
+        prop = next(pending_props,None)
         for a in order:
+            while prop is not None and (prop.get("depth_layer",0),prop.get("y",0)) <= depth(a):
+                self._draw_prop(c,tt,prop)
+                prop = next(pending_props,None)
             if view and a.id == view.shot.foreground and view.shot.type in ("over_the_shoulder","point_of_view"):
                 continue
             aperture = self._cabin_aperture(c,a,tt) if self.scale_mode in SCALE_MODES else None
             previous = c.im.copy() if aperture else None
             st = a.draw(c, tt, lv, grips)
+            if polished and st:
+                self.director.props_to_draw(c, tt, grips, "depan", owner=a.id)
             if previous is not None:
                 mask = Image.new("L",c.im.size)
                 ImageDraw.Draw(mask).polygon(aperture,fill=255)
@@ -1023,6 +1054,9 @@ class Adegan:
                 states[a.id] = st
                 if not aperture and view and view.focus and cam.blur > .8 and view.focus.get(a.id,0.) < .999:
                     self._peripheral_softness(c,a,st,tt,view,min(1.25,cam.blur*.32)*(1-view.focus.get(a.id,0.)))
+        while prop is not None:
+            self._draw_prop(c,tt,prop)
+            prop = next(pending_props,None)
         if self.scale_mode == REVISION_2:
             self._vehicle_open_doors(c,tt)
         self._props(c, tt, "depan")
@@ -1051,7 +1085,7 @@ class Adegan:
         img = self._fx(img, tt)
         return img
 
-    def _vehicle_open_doors(self, canvas, time):
+    def _vehicle_open_doors(self, canvas, time, exterior=False):
         if not self.v13 or not self.director:
             return
         from world_scale import draw_open_door
@@ -1059,14 +1093,28 @@ class Adegan:
             for name,start,end,enter in spans:
                 if not start <= time < end:
                     continue
+                if self.director.polished_interactions:
+                    a,b = self.director.cabin_crossings.get((start,end),(start,end))
+                    outside = (enter and time < a) or (not enter and time >= b)
+                    if exterior != outside:
+                        continue
                 prop = self.director.props[name]
                 pos = self.prop_position(prop,time)
                 if pos is None:
                     continue
                 phase = prog(time,start,end)
-                openness = e_io(min(1., phase/.18, (1-phase)/.22))
+                openness = self.director.cabin_door_amount(time,start,end) if self.director.polished_interactions else (
+                    e_io(min(1., phase/.18, (1-phase)/.22)))
                 transform = BD._T(pos[0],pos[1],pos[2],prop.get("rot",0))
-                draw_open_door(prop["jenis"],canvas,transform,pos[2],openness,prop.get("warna"))
+                if self.director.polished_interactions:
+                    if openness > .015:
+                        points,handle = cabin_panel(prop["jenis"],openness)
+                        paint = tuple(prop.get("warna",(90,137,157)))
+                        canvas.poly([transform(*p) for p in points],gelap(paint,.24),3*pos[2],OUT)
+                        x,y = handle
+                        canvas.line([transform(x-13,y),transform(x+13,y)],(220,226,226),4*pos[2],False)
+                else:
+                    draw_open_door(prop["jenis"],canvas,transform,pos[2],openness,prop.get("warna"))
 
     def _cabin_aperture(self, canvas, actor, t):
         if not self.v13 or not self.director:
@@ -1074,8 +1122,19 @@ class Adegan:
         occupants = [(name, a, b, 0.) for name,a,b,*_ in self.director.riders.get(actor.id, ()) if a <= t < b]
         for name,a,b,enter in self.director.cabin_moves.get(actor.id, ()):
             if a <= t < b:
-                amount = e_io((t-a)/(b-a))
-                occupants.append((name,a,b,1-amount if enter else amount))
+                if self.director.polished_interactions:
+                    crossing = self.director.cabin_crossings.get((a,b),(a,b))
+                    if not crossing[0] <= t < crossing[1]:
+                        continue
+                    door = self.director.cabin_door_amount(t,a,b)
+                else:
+                    amount = e_io((t-a)/(b-a))
+                    door = 1-amount if enter else amount
+                # The transfer aperture takes precedence over the closed cabin.
+                if self.director.polished_interactions:
+                    occupants.insert(0,(name,a,b,door))
+                else:
+                    occupants.append((name,a,b,door))
         for name,_,_,door in occupants:
             prop = self.director.props[name]
             if not prop.get("scale_vehicle") or prop["jenis"] in ("sepeda","motor"):
@@ -1187,6 +1246,8 @@ class Adegan:
                 if field in p:
                     style[field] = p[field]
             angle = p.get("rot",0)
+            if self.director and self.director.polished_interactions and p["jenis"]=="kursi":
+                style["seat_profile"] = True
             if self.physics:
                 name = p.get("id")
                 if (point := self.physics.position(name,t)) is not None:
