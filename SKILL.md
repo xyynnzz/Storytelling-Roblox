@@ -231,3 +231,7 @@ Baca `references/visual-quality-v13.1.md` sebelum mengatur skala aset interaksi.
 Untuk polish gerak, aktifkan `animasi: v13.1`. Susun jalur aksi dengan durasi yang masuk akal untuk jalan dan lari. Periksa kaki tumpu dari frame berurutan pada kamera tetap, lalu periksa awalan, pengereman, perubahan arah, dan pendaratan. Arahkan pandangan dan gestur dari tokoh yang sedang bicara pada timeline V12. Gunakan label suara demo saat VO resmi belum tersedia.
 
 Untuk blocking interaksi, aktifkan `interaction_quality: v13.1` bersama aksi V13. Mulai dari anchor lantai dan permukaan, lalu tentukan pegangan yang bisa dijangkau dan posisi berdampingan. Gunakan dependensi aksi agar genggaman terbentuk sebelum benda bergerak dan agar kedua tangan bertemu saat handoff. Periksa kontak pada cuplikan tetap sebelum mengunci pementasan. VO resmi berasal dari pengguna. Audio Director menyiapkan musik, ambience, dan efek.
+
+## V13.1 Phase 5 — Pengarahan efek komik
+
+Tentukan beat yang perlu aksen visual. Gunakan `comic_fx` untuk menautkan simbol ke kepala, jejak ke gerak, dan cue benturan ke kontak fisik. Beri waktu respons setelah dialog, pilih satu simbol utama per tokoh, lalu atur intensitas berdasarkan adegan dan kepribadian. Periksa wajah, subtitle, dan framing vertikal dari preview sebelum mengunci cue. Pengguna hanya menyediakan VO resmi. Audio Director menangani musik dan seluruh SFX. [Panduan dan skema](references/comic-effects.md)

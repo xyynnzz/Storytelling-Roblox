@@ -1,0 +1,380 @@
+{
+  "type": "object",
+  "properties": {
+    "enabled": {
+      "type": "boolean"
+    },
+    "automatic": {
+      "type": "boolean"
+    },
+    "style": {
+      "oneOf": [
+        {
+          "enum": [
+            "subtle",
+            "standard",
+            "exaggerated",
+            "SUBTLE",
+            "STANDARD",
+            "EXAGGERATED"
+          ]
+        },
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 3
+        }
+      ]
+    },
+    "max_active": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 12
+    },
+    "bubbles": {
+      "type": "boolean"
+    },
+    "actors": {
+      "type": "object",
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "enum": [
+              "subtle",
+              "standard",
+              "exaggerated",
+              "SUBTLE",
+              "STANDARD",
+              "EXAGGERATED"
+            ]
+          },
+          {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 3
+          }
+        ]
+      }
+    },
+    "effects": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/effect"
+      }
+    },
+    "disable": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Storytelling Roblox comic_fx configuration",
+  "description": "Insert at project or scene scope. A new effect needs type. An effect whose id matches an automatic cue may omit type and override its fields.",
+  "$defs": {
+    "effect": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "enum": [
+            "speed_lines",
+            "motion_streaks",
+            "radial_speed_lines",
+            "running_trails",
+            "dust_clouds",
+            "footstep_puffs",
+            "jump_trails",
+            "landing_bursts",
+            "sudden_stop",
+            "direction_change",
+            "wind_streaks",
+            "object_trails",
+            "motion_blur",
+            "afterimage",
+            "anger",
+            "question",
+            "exclamation",
+            "sweat",
+            "sweat_multiple",
+            "gloom",
+            "embarrassment",
+            "blush",
+            "sparkles",
+            "stars",
+            "light_bulb",
+            "ellipsis",
+            "confusion_spiral",
+            "sleep",
+            "dizzy",
+            "nervous",
+            "shock",
+            "excitement",
+            "awkward",
+            "impact",
+            "starburst",
+            "shockwave",
+            "radial_focus",
+            "surprise",
+            "vibration",
+            "bounce",
+            "reaction_flash",
+            "object_contact",
+            "landing_impact",
+            "door_slam",
+            "realization",
+            "concentration",
+            "dramatic_speed",
+            "anger_background",
+            "gloom_background",
+            "sparkle_background",
+            "halftone",
+            "screentone",
+            "shock_background",
+            "awkward_background",
+            "comedic_background",
+            "focus_burst",
+            "typography",
+            "speech",
+            "thought",
+            "whisper",
+            "shout",
+            "nervous_bubble",
+            "angry_bubble",
+            "ellipsis_bubble",
+            "offscreen"
+          ]
+        },
+        "actor": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "object": {
+          "type": "string",
+          "minLength": 1
+        },
+        "anchor": {
+          "enum": [
+            "head",
+            "body",
+            "feet",
+            "object"
+          ]
+        },
+        "world": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "screen": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "offset": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "start": {
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "object"
+            }
+          ]
+        },
+        "duration": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "intensity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "scale": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 4
+        },
+        "rotation": {
+          "type": "number"
+        },
+        "color": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "minItems": 3,
+              "maxItems": 4
+            }
+          ]
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "curve": {
+          "enum": [
+            "linear",
+            "smooth",
+            "pulse"
+          ]
+        },
+        "layer": {
+          "enum": [
+            "background",
+            "behind",
+            "front"
+          ]
+        },
+        "entrance": {
+          "enum": [
+            "pop",
+            "slide",
+            "fade"
+          ]
+        },
+        "exit": {
+          "enum": [
+            "fade",
+            "shrink",
+            "slide"
+          ]
+        },
+        "audio": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "enum": [
+                false,
+                null
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "offset": {
+                  "type": "number"
+                },
+                "duration": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "gain": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 2
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "kind"
+              ]
+            }
+          ]
+        },
+        "trigger": {
+          "type": "string",
+          "minLength": 1
+        },
+        "priority": {
+          "type": "integer"
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "font": {
+          "type": "string",
+          "minLength": 1
+        },
+        "outline": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "minItems": 3,
+              "maxItems": 4
+            }
+          ]
+        },
+        "typography": {
+          "enum": [
+            "pop",
+            "bounce",
+            "shake",
+            "stretch",
+            "rotate",
+            "slide",
+            "fade",
+            "letters"
+          ]
+        },
+        "mode": {
+          "enum": [
+            "overlay",
+            "local",
+            "full",
+            "reaction"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id"
+      ]
+    }
+  }
+}

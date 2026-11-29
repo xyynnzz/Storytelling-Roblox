@@ -63,10 +63,12 @@ Checkpoint `9299870b884709a0ebb6711b1eeabd8d3693a69a` adalah dasar `main` saat p
 - Phase 1 R2 berangkat dari `4dfed52`. Mode `world_scale: v13.1-r2` memakai dua jalur perspektif NPC, profil pagar/bangku/pohon, serta anchor lantai dan kabin. Perbandingan V13, R1 dan R2 tersedia di `templates/preview-v13.1-r2/`.
 - Phase 1 R2 disetujui pada checkpoint `da0ef2f`. Phase 2 menambahkan mode opt-in `animasi: v13.1` dengan tapak kaki terkunci selama fase tumpu, transisi gait, serta ekspresi pembicara dan pendengar. Preview dan hasil pengukuran ada di `templates/preview-v13.1-phase2/`.
 - Phase 2 disetujui pada checkpoint `5ac881b`. Lima klip demo Phase 2 memakai eSpeak NG dan alignment energi.
-- Phase 3 memakai `interaction_quality: v13.1` untuk pose kontak, duduk, interaksi gelas, penarikan furnitur, engsel dan akses kabin. Preview cafe, pintu dan mobil serta metrik rig ada di `templates/preview-v13.1-phase3/`. Kebijakan VO V12 tetap berlaku. Phase 4 menunggu persetujuan preview Phase 3 R2.
+- Phase 3 memakai `interaction_quality: v13.1` untuk pose kontak, duduk, interaksi gelas, penarikan furnitur, engsel dan akses kabin. Preview cafe, pintu dan mobil serta metrik rig ada di `templates/preview-v13.1-phase3/`. Kebijakan VO V12 tetap berlaku. Phase 4 dilewati atas keputusan pengguna.
 
 ## Roadmap
 
 V11 kamera, V12 audio, V13 interaksi, V14 cuaca, V15 map dinamis, V16 AI director, V17 kontinuitas dan QC, V18 pipeline produksi.
 
 - Phase 3 R2 berangkat dari `c60227a`. Perbaikan siku memakai engsel lokal dengan pole sesuai tampak dan batas fleksi 145°. Diagnosis dan preview bersih, skeleton, serta before–after ada di `templates/preview-v13.1-phase3-r2/`.
+
+- Phase 5 dari `8a37e21` mengganti Lighting, Shadow & Depth dengan Comic Visual Effects & Scene Enhancement. Mode `comic_fx` memakai cue visual dan audio pada clock master 48 kHz. Preview, katalog, timeline, skema, dan QC ada di `templates/preview-v13.1-phase5/`. Kebijakan VO resmi V12 berlaku. Phase 6 menunggu persetujuan preview.

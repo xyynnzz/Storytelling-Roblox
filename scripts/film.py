@@ -117,7 +117,8 @@ class Film:
         project["audio_v12"] = {"subtitle":project.get("audio_v12", {}).get("subtitle", {})}
         keys = ("start", "end", "scene", "speaker", "text", "alignment", "important", "direction", "bus")
         clips = [{key:clip[key] for key in keys} for clip in self.audio_v12["clips"]]
-        return object_hash([12, self.ss if ss is None else ss, self.W, self.H, project, self.audio_v12["voiceover_mode"],
+        version = 13.15 if project.get("comic_fx") or any(s.get("comic_fx") for s in project.get("adegan",())) else 12
+        return object_hash([version, self.ss if ss is None else ss, self.W, self.H, project, self.audio_v12["voiceover_mode"],
                             self.audio_v12["scene_windows"], clips])
 
     def level(self, t):

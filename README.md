@@ -42,6 +42,8 @@ Mode opt-in `physics_mode: v13` menambahkan simulasi body 2D, rencana aksi berde
 
 ### V13.1 Visual & Animation Quality Overhaul
 
+Phase 5 menambahkan `comic_fx` untuk efek komik berwaktu, attachment karakter, dan aksen audio. [Preview Bel Microwave](templates/preview-v13.1-phase5/README.md) · [Panduan efek](references/comic-effects.md)
+
 Phase 1 menyediakan standar skala dunia opt-in melalui `world_scale: v13.1`. [Preview 12 detik](templates/preview-v13.1/README.md) · [Standar visual dan audit](references/visual-quality-v13.1.md)
 
 Phase 2 menyediakan mode animasi opt-in `animasi: v13.1` untuk gait, kontak kaki, dan ekspresi. [Preview before–after 18 detik](templates/preview-v13.1-phase2/README.md)

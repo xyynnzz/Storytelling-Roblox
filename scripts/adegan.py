@@ -626,6 +626,13 @@ class Adegan:
             raise ValueError(f"adegan {idx + 1}, kamera V11: {error}") from error
         if self.cinematic:
             self.warn.extend(self.cinematic.flags)
+        self.comic = None
+        config = spec.get("comic_fx",film.proj.get("comic_fx"))
+        if config is not None and not isinstance(config,dict):
+            raise ValueError("comic_fx must be an object")
+        if config is not None and config.get("enabled",True):
+            from comic_fx import ComicDirector
+            self.comic = ComicDirector(self,config)
         self.vign = None
 
     # ------------------------------------------------------------ media (screenshot / video user)
@@ -1010,6 +1017,8 @@ class Adegan:
             c.im = Image.blend(c.im,fog,self.cinematic.atmosphere)
             c.d = ImageDraw.Draw(c.im,"RGBA")
         c.set_depth(1.0)
+        if self.comic:
+            self.comic.draw(c,tt,"background",omit=view.shot.foreground if view else None)
         if self.living:
             wildlife.ambient(c, self.world_name, tt, o)
             crowd.draw(c, self.world_name, tt, o, [a.pos(tt)[:2] for a in self.actors])
@@ -1025,6 +1034,8 @@ class Adegan:
         if cam.blur > 0.4:
             c.im = c.im.filter(ImageFilter.GaussianBlur(cam.blur * self.ss * 0.9))
             c.d = ImageDraw.Draw(c.im, "RGBA")
+        if self.comic:
+            self.comic.draw(c,tt,"behind",omit=view.shot.foreground if view else None)
         lv = self.film.level(self.start + tt)
         polished = self.director and self.director.polished_interactions
         def depth(actor):
@@ -1084,6 +1095,8 @@ class Adegan:
             c.set_depth(1.0)
             if view.shot.type == "over_the_shoulder" and view.shot.foreground:
                 self._shoulder(c,tt,view)
+        if self.comic:
+            self.comic.draw(c,tt,"front",omit=view.shot.foreground if view else None)
         if debug_arms:
             for hands in grips.values():
                 arm_debug(c,hands)

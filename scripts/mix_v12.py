@@ -288,6 +288,11 @@ def cues_for(film, args):
                                  bus="foley" if kind in ("langkah", "thud", "boing") else "sfx",
                                  kind=kind, gain=gain, source="procedural",
                                  speaker=contacts[start].popleft() if kind == "langkah" and contacts[start] else None))
+    if not args.tanpa_sfx and film.proj.get("sfx", True):
+        for scene in film.scenes:
+            director = getattr(scene,"comic",None)
+            if director:
+                cues.extend(director.audio())
     return sorted(cues, key=lambda row: row["start"])
 
 

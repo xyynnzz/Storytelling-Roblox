@@ -78,6 +78,9 @@ def main():
     F = Film(projdir, ss=1 if a.draft else 2)
     from director_v13 import export_physics
     export_physics(F, out)
+    if any(getattr(scene,"comic",None) for scene in F.scenes):
+        from comic_fx import export_timeline
+        export_timeline(F,out)
     for w in F.warnings:
         print("[PERIKSA]", w)
     timeline = F.camera_timeline()

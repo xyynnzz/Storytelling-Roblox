@@ -1,0 +1,663 @@
+{
+  "judul": "Bel Microwave — Demo komik V13.1",
+  "ukuran": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "world_scale": "v13.1-r2",
+  "physics_mode": "v13",
+  "animasi": "v13.1",
+  "interaction_quality": "v13.1",
+  "audio_mode": "v12",
+  "audio_v12": {
+    "voiceover_mode": "preview",
+    "provider": "local",
+    "subtitle": {
+      "size": 38
+    }
+  },
+  "musik": "auto",
+  "vol_musik": 0.17,
+  "subtitle": true,
+  "fade_masuk": 0,
+  "fade_keluar": 0,
+  "tokoh": {
+    "saka": "saka",
+    "dreams": "dreams",
+    "mak": "mak",
+    "vanesa": "vanesa",
+    "vi": "vi",
+    "nuy": "nuy",
+    "key": "key"
+  },
+  "adegan": [
+    {
+      "id": "lari",
+      "latar": "lobi",
+      "durasi": 4.4,
+      "genre": "comedy",
+      "tokoh": [
+        {
+          "id": "saka",
+          "x": -590,
+          "y": 105,
+          "hadap": "kanan",
+          "aksi": [
+            {
+              "t": 0.14,
+              "pose": "siap",
+              "baur": 0.27
+            },
+            {
+              "t": 0.48,
+              "ke_x": 400,
+              "durasi": 2.22,
+              "gaya": "lari"
+            },
+            {
+              "t": 2.91,
+              "pose": "diam",
+              "baur": 0.27,
+              "ekspresi": "tenang"
+            }
+          ]
+        },
+        {
+          "id": "dreams",
+          "x": 620,
+          "y": 105,
+          "hadap": "kiri",
+          "aksi": []
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "escape",
+          "speaker": "saka",
+          "start": 3.12,
+          "text": "Nyaris telat!",
+          "emotion": "neutral"
+        }
+      ],
+      "actions": [],
+      "comic_fx": {
+        "effects": [
+          {
+            "id": "main-woosh",
+            "type": "typography",
+            "start": 0.92,
+            "duration": 0.76,
+            "screen": [
+              0.68,
+              0.225
+            ],
+            "text": "WUSSH!",
+            "typography": "stretch",
+            "rotation": -10,
+            "color": "#ffdc82",
+            "scale": 0.63,
+            "audio": false
+          }
+        ]
+      },
+      "opsi": {
+        "crowd": false,
+        "traffic": false,
+        "furniture_backdrop": false
+      },
+      "transisi": {
+        "jenis": "potong"
+      },
+      "kamera": {
+        "awal": {
+          "x": 0,
+          "y": -155,
+          "z": 1.12
+        },
+        "hidup": false,
+        "dorong_pelan": 0,
+        "auto_follow": false,
+        "physics_beats": false
+      },
+      "teks": [
+        {
+          "t": 0.08,
+          "sampai": 2.3,
+          "isi": "Suara demo sementara",
+          "gaya": "kapsul",
+          "ukuran": 23,
+          "posisi": [
+            0.84,
+            0.113
+          ]
+        }
+      ]
+    },
+    {
+      "id": "omel",
+      "latar": "cafe_game",
+      "durasi": 4.6,
+      "genre": "comedy",
+      "tokoh": [
+        {
+          "id": "mak",
+          "x": -350,
+          "y": 105,
+          "hadap": "kanan",
+          "aksi": [
+            {
+              "t": 0.35,
+              "pose": "tunjuk",
+              "baur": 0.27
+            },
+            {
+              "t": 1.1,
+              "pose": "bicara_aktif",
+              "baur": 0.27
+            },
+            {
+              "t": 2.46,
+              "pose": "pinggang",
+              "baur": 0.27
+            }
+          ]
+        },
+        {
+          "id": "saka",
+          "x": 340,
+          "y": 105,
+          "hadap": "kiri",
+          "aksi": [
+            {
+              "t": 1.79,
+              "pose": "kaget",
+              "baur": 0.27
+            },
+            {
+              "t": 3.0,
+              "pose": "mikir",
+              "baur": 0.27
+            }
+          ]
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "mak_scolds",
+          "speaker": "mak",
+          "start": 0.32,
+          "text": "Itu bel microwave, Saka!",
+          "emotion": "angry"
+        },
+        {
+          "id": "saka_reply",
+          "speaker": "saka",
+          "start": 2.86,
+          "text": "Lho, serius?",
+          "emotion": "surprised"
+        }
+      ],
+      "actions": [],
+      "comic_fx": {
+        "effects": [
+          {
+            "id": "macro-shock",
+            "type": "anger_background",
+            "start": 0.49,
+            "duration": 0.78,
+            "actor": "mak",
+            "color": "#f47e9e",
+            "opacity": 0.9,
+            "scale": 1.05
+          }
+        ]
+      },
+      "opsi": {
+        "crowd": false,
+        "traffic": false,
+        "furniture_backdrop": false
+      },
+      "transisi": {
+        "jenis": "potong"
+      },
+      "kamera": {
+        "awal": {
+          "x": 0,
+          "y": -155,
+          "z": 1.12
+        },
+        "hidup": false,
+        "dorong_pelan": 0,
+        "auto_follow": false,
+        "physics_beats": false
+      }
+    },
+    {
+      "id": "bingung",
+      "latar": "cafe_game",
+      "durasi": 4.4,
+      "genre": "comedy",
+      "tokoh": [
+        {
+          "id": "nuy",
+          "x": -308,
+          "y": 105,
+          "hadap": "depan",
+          "aksi": [
+            {
+              "t": 0.52,
+              "pose": "mikir",
+              "baur": 0.27
+            },
+            {
+              "t": 2.44,
+              "pose": "angkat_bahu",
+              "baur": 0.27
+            }
+          ]
+        },
+        {
+          "id": "key",
+          "x": 320,
+          "y": 105,
+          "hadap": "kiri",
+          "aksi": [
+            {
+              "t": 1.75,
+              "pose": "dagu",
+              "baur": 0.27
+            },
+            {
+              "t": 2.6,
+              "pose": "kaget",
+              "baur": 0.27
+            }
+          ]
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "nuy_ask",
+          "speaker": "nuy",
+          "start": 0.45,
+          "text": "Jadi kita lari buat apa?",
+          "emotion": "confused"
+        },
+        {
+          "id": "key_ask",
+          "speaker": "key",
+          "start": 2.85,
+          "text": "Key juga bingung.",
+          "emotion": "nervous"
+        }
+      ],
+      "actions": [],
+      "comic_fx": {
+        "effects": [
+          {
+            "id": "confusion_dots",
+            "type": "halftone",
+            "start": 1.28,
+            "duration": 1.3,
+            "color": "#857fc4",
+            "mode": "local",
+            "screen": [
+              0.5,
+              0.52
+            ],
+            "scale": 1.65,
+            "opacity": 0.74
+          }
+        ]
+      },
+      "opsi": {
+        "crowd": false,
+        "traffic": false,
+        "furniture_backdrop": false
+      },
+      "transisi": {
+        "jenis": "potong"
+      },
+      "kamera": {
+        "awal": {
+          "x": 0,
+          "y": -155,
+          "z": 1.12
+        },
+        "hidup": false,
+        "dorong_pelan": 0,
+        "auto_follow": false,
+        "physics_beats": false
+      }
+    },
+    {
+      "id": "sindiran",
+      "latar": "cafe_game",
+      "durasi": 4.8,
+      "genre": "comedy",
+      "tokoh": [
+        {
+          "id": "vanesa",
+          "x": -370,
+          "y": 105,
+          "hadap": "depan",
+          "aksi": [
+            {
+              "t": 0.36,
+              "pose": "tunjuk",
+              "baur": 0.27
+            },
+            {
+              "t": 2.6,
+              "pose": "diam",
+              "baur": 0.27
+            }
+          ]
+        },
+        {
+          "id": "vi",
+          "x": 325,
+          "y": 105,
+          "hadap": "depan",
+          "aksi": []
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "sarcasm",
+          "speaker": "vanesa",
+          "start": 0.44,
+          "text": "Pro player. Kalah sama microwave.",
+          "emotion": "sarcastic"
+        }
+      ],
+      "actions": [],
+      "comic_fx": {
+        "effects": [
+          {
+            "id": "pause-background",
+            "type": "awkward_background",
+            "start": 3.73,
+            "duration": 0.89,
+            "color": "#6e6589",
+            "opacity": 0.72
+          }
+        ],
+        "style": "subtle"
+      },
+      "opsi": {
+        "crowd": false,
+        "traffic": false,
+        "furniture_backdrop": false
+      },
+      "transisi": {
+        "jenis": "potong"
+      },
+      "kamera": {
+        "awal": {
+          "x": 0,
+          "y": -155,
+          "z": 1.12
+        },
+        "hidup": false,
+        "dorong_pelan": 0,
+        "auto_follow": false,
+        "physics_beats": false
+      }
+    },
+    {
+      "id": "aha",
+      "latar": "cafe_game",
+      "durasi": 4.7,
+      "genre": "comedy",
+      "tokoh": [
+        {
+          "id": "dreams",
+          "x": 0,
+          "y": 105,
+          "hadap": "depan",
+          "aksi": [
+            {
+              "t": 0.28,
+              "pose": "ide",
+              "baur": 0.27
+            },
+            {
+              "t": 1.85,
+              "pose": "bicara_aktif",
+              "baur": 0.27
+            }
+          ]
+        },
+        {
+          "id": "nuy",
+          "x": -460,
+          "y": 105,
+          "hadap": "kanan",
+          "aksi": [
+            {
+              "t": 3.14,
+              "pose": "sorak",
+              "baur": 0.27
+            }
+          ]
+        },
+        {
+          "id": "key",
+          "x": 461,
+          "y": 105,
+          "hadap": "kiri",
+          "aksi": [
+            {
+              "t": 3.24,
+              "pose": "lambai",
+              "baur": 0.27
+            }
+          ]
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "explain",
+          "speaker": "dreams",
+          "start": 0.36,
+          "text": "Aha! Itu tanda popcornnya siap.",
+          "emotion": "happy"
+        }
+      ],
+      "actions": [],
+      "comic_fx": {
+        "effects": [
+          {
+            "id": "note_nuy",
+            "type": "sparkles",
+            "start": 2.55,
+            "duration": 0.95,
+            "actor": "nuy",
+            "scale": 0.83
+          },
+          {
+            "id": "note_key",
+            "type": "sparkles",
+            "start": 3.2,
+            "duration": 0.98,
+            "actor": "key",
+            "scale": 0.85
+          },
+          {
+            "id": "dot_reveal",
+            "type": "sparkle_background",
+            "start": 2.65,
+            "duration": 1.38,
+            "color": "#ffdc77",
+            "opacity": 0.9
+          }
+        ]
+      },
+      "opsi": {
+        "crowd": false,
+        "traffic": false,
+        "furniture_backdrop": false
+      },
+      "transisi": {
+        "jenis": "potong"
+      },
+      "kamera": {
+        "awal": {
+          "x": 0,
+          "y": -155,
+          "z": 1.12
+        },
+        "hidup": false,
+        "dorong_pelan": 0,
+        "auto_follow": false,
+        "physics_beats": false,
+        "gerak": [
+          {
+            "t": 2.15,
+            "sampai": 3.85,
+            "x": 45,
+            "y": -155,
+            "z": 1.18
+          }
+        ]
+      }
+    },
+    {
+      "id": "tutup",
+      "latar": "cafe_game",
+      "durasi": 5.25,
+      "genre": "comedy",
+      "tokoh": [
+        {
+          "id": "saka",
+          "x": -520,
+          "y": 105,
+          "hadap": "kanan",
+          "aksi": [
+            {
+              "t": 0.1,
+              "pose": "siap",
+              "baur": 0.27
+            },
+            {
+              "t": 2.82,
+              "pose": "sorak",
+              "baur": 0.27
+            }
+          ]
+        },
+        {
+          "id": "mak",
+          "x": 0,
+          "y": 105,
+          "hadap": "kiri",
+          "aksi": [
+            {
+              "t": 0.3,
+              "pose": "pinggang",
+              "baur": 0.27
+            },
+            {
+              "t": 2.98,
+              "pose": "angkat_bahu",
+              "baur": 0.27
+            }
+          ]
+        },
+        {
+          "id": "vi",
+          "x": 535,
+          "y": 105,
+          "hadap": "depan",
+          "aksi": []
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "saka_win",
+          "speaker": "saka",
+          "start": 2.71,
+          "text": "Aku pro makan popcorn!",
+          "emotion": "excited"
+        },
+        {
+          "id": "vi_end",
+          "speaker": "vi",
+          "start": 4.31,
+          "text": "Nah.",
+          "emotion": "neutral"
+        }
+      ],
+      "actions": [
+        {
+          "id": "saka_jump",
+          "actor": "saka",
+          "action": "jump",
+          "start": 1.03,
+          "to": [
+            -307,
+            105
+          ]
+        }
+      ],
+      "comic_fx": {
+        "effects": [
+          {
+            "id": "landing_word",
+            "type": "typography",
+            "start": 1.8,
+            "duration": 0.74,
+            "screen": [
+              0.26,
+              0.26
+            ],
+            "text": "DUK!",
+            "scale": 0.65,
+            "typography": "shake",
+            "color": "#ffeea3",
+            "audio": false
+          },
+          {
+            "id": "final_dots",
+            "type": "ellipsis",
+            "start": 4.13,
+            "duration": 0.68,
+            "actor": "vi",
+            "scale": 0.85
+          },
+          {
+            "id": "comedy_focus",
+            "type": "focus_burst",
+            "start": 2.98,
+            "duration": 1.18,
+            "opacity": 0.84,
+            "color": "#ffe5a2"
+          }
+        ]
+      },
+      "opsi": {
+        "crowd": false,
+        "traffic": false,
+        "furniture_backdrop": false
+      },
+      "transisi": {
+        "jenis": "potong"
+      },
+      "kamera": {
+        "awal": {
+          "x": 0,
+          "y": -155,
+          "z": 1.12
+        },
+        "hidup": false,
+        "dorong_pelan": 0,
+        "auto_follow": false,
+        "physics_beats": false,
+        "mode": "v11",
+        "depth": false
+      }
+    }
+  ]
+}

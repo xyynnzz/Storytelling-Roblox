@@ -50,26 +50,26 @@ def wrap(text, font, width):
     return rows + [line]
 
 
-def draw_caption(film, image, seconds):
+def caption_layout(film, width, height, seconds):
     from stik import font
     options = film.proj.get("audio_v12", {}).get("subtitle", {})
     if not options.get("burn", True):
-        return image
+        return None
     at = samples(seconds)
     active = [row for row in cues(film.audio_v12) if row["start"] <= at < row["end"]]
     if not active:
-        return image
-    size = max(14, round(float(options.get("size", 42)) * min(image.size) / 1080))
+        return None
+    size = max(14, round(float(options.get("size", 42)) * min(width,height) / 1080))
     face_path = options.get("font")
     face = ImageFont.truetype(f"{film.dir}/{face_path}", size) if face_path else font("teks", size)
     color = ImageColor.getrgb(options.get("color", "#ffffff"))
     outline = ImageColor.getrgb(options.get("outline", "#181522"))
-    max_width = image.width * .84
+    max_width = width * .84
     lines = [line for row in active for line in wrap(f"{row['speaker'].title()}  {row['text']}", face, max_width)]
     spacing = round(size * 1.18)
     stack = len(lines) * spacing
-    bottom = round(image.height * (.94 if image.width >= image.height else .84)) - stack
-    top = round(image.height * (.08 if image.width >= image.height else .13))
+    bottom = round(height * (.94 if width >= height else .84)) - stack
+    top = round(height * (.08 if width >= height else .13))
     y = top if options.get("position") == "top" else max(top, bottom)
     scene_idx = film.scene_index(seconds)
     scene = film.scenes[scene_idx]
@@ -83,6 +83,14 @@ def draw_caption(film, image, seconds):
         projected = [project_box(view.camera, film.W, film.H, scene.u, box) for box in boxes.values()]
         if any(box.top < y + stack and box.bottom > y for box in projected):
             y = top
+    return lines, face, color, outline, size, spacing, y
+
+
+def draw_caption(film, image, seconds):
+    layout = caption_layout(film, *image.size, seconds)
+    if layout is None:
+        return image
+    lines, face, color, outline, size, spacing, y = layout
     draw = ImageDraw.Draw(image)
     for line in lines:
         draw.text((image.width / 2, y), line, font=face, fill=color,
