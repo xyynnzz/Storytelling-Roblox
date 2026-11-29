@@ -85,7 +85,11 @@ class InteractionDirector:
                     x += (-1 if i % 2 == 0 else 1) * (i // 2) * 175
             actor["x"], actor["y"] = x, actor.get("y", y)
             actor.setdefault("aksi", [])
-            actor["animasi"] = "v10"
+            mode = spec.get("animasi",getattr(scene.film,"proj",{}).get("animasi"))
+            if actor.get("animasi",mode) == "v13.1":
+                actor["animasi"] = "v13.1"
+            else:
+                actor["animasi"] = "v10"
             self.actors[name] = actor
             self.locations[name] = actor["x"], actor["y"]
             self.busy[name] = 0.

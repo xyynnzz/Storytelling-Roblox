@@ -48,3 +48,14 @@ NPC ambien menggunakan acuan dewasa .92–1,00 H sebelum perspektif. Dua jalur b
 Untuk kursi berskala, aktor berjalan ke titik lantai sebelum berpindah ke posisi duduk. Dudukan menentukan posisi pinggul, dan kaki menggunakan acuan lantai saat turun dan naik. Mobil tertutup memakai titik pendekatan dekat pintu, perpindahan ke slot duduk, lalu jalur keluar yang kembali ke lantai. Siluet di kabin dibatasi oleh bukaan kaca saat pintu tertutup. Preview menguji mobil dalam keadaan parkir. Artikulasi pintu dan gerak pelvis masih bergaya 2D; peninjauan naturalitas pose penuh tetap mengikuti fase animasi dan interaksi.
 
 [Preview dan metode perbandingan tiga versi](../templates/preview-v13.1-r2/README.md)
+
+## Phase 2
+
+Atur `"animasi":"v13.1"` pada proyek, adegan, atau aktor. Mode bisa dipadukan dengan `world_scale: v13.1-r2`. Proyek tanpa pilihan animasi tetap memakai perilaku lama.
+
+- Jalur jalan dan lari yang searah memakai kecepatan sambung pada batas segmen. Tapak kaki bertumpu di satu titik dunia, kemudian terangkat dan melangkah ke kontak berikutnya. Foley mengikuti cue kontak yang sama.
+- Gerak bahu, ayunan tangan, dan kemiringan badan mengikuti kecepatan serta fase langkah. Putaran depan/profil memakai transisi siluet dari rig 2D yang tersedia. Persiapan lompat dan pemulihan badan mengikuti jadwal fisika V13.
+- Pose idle dan irama kedipan bervariasi per tokoh. Pose bicara dan pandangan pendengar mengikuti pembicara aktif dari timeline V12. Mulut tetap memakai viseme atau fallback energi V12.
+- Evaluasi sekurangnya satu siklus tumpuan pada jalan dan lari dari frame berturut-turut. Ukur pergeseran kaki di koordinat dunia dan laporkan jalur serta interval yang diukur. Periksa ayunan, arah pandangan, kontak, dan transisi dari preview kamera tetap.
+
+[Pementasan, hasil pengukuran, dan preview Phase 2](../templates/preview-v13.1-phase2/README.md)

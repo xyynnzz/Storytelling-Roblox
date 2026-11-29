@@ -92,7 +92,9 @@ def draw_profile(c, p, st):
         if v10 or (not amp and not jump):
             a = math.radians(angles[0]) * .85
         elbow = math.radians(-angles[1]) * .75 if v10 or not jump else .65 * jump
-        sh=(0,-265); el=(math.sin(a)*65,-265+math.cos(a)*65); b=a+elbow; h=(el[0]+math.sin(b)*63,el[1]+math.cos(b)*63)
+        target = st.get("reach",{}).get("R" if i else "L")
+        shift = 0 if target else st.get("shoulder_sway",0)*(2*i-1)
+        sh=(0,-265+shift); el=(math.sin(a)*65,sh[1]+math.cos(a)*65); b=a+elbow; h=(el[0]+math.sin(b)*63,el[1]+math.cos(b)*63)
         if v10:
             from animation import reach_arm
             el, h = reach_arm(sh, el, h, 65, 63, st["reach"]["R" if i else "L"], inverse, -1)

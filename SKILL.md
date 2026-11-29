@@ -227,3 +227,5 @@ Untuk adegan dengan benda bergerak, kontak, kendaraan, atau traversal yang memer
 ## Standar visual V13.1
 
 Baca `references/visual-quality-v13.1.md` sebelum mengatur skala aset interaksi. Gunakan tinggi avatar dewasa sebagai unit bersama untuk ukuran prop, ground contact, anchor, collider, dan framing. Bedakan NPC ambien pada layer belakang dari NPC pemeran di bidang interaksi. Uji kamera tetap dan contact sheet sebelum menilai kualitas animasi atau membangun film panjang. Terapkan perbaikan bertahap sesuai persetujuan fase.
+
+Untuk polish gerak, aktifkan `animasi: v13.1`. Susun jalur aksi dengan durasi yang masuk akal untuk jalan dan lari. Periksa kaki tumpu dari frame berurutan pada kamera tetap, lalu periksa awalan, pengereman, perubahan arah, dan pendaratan. Arahkan pandangan dan gestur dari tokoh yang sedang bicara pada timeline V12. Gunakan label suara demo saat VO resmi belum tersedia.

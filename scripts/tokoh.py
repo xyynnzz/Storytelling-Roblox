@@ -388,6 +388,8 @@ class Tokoh:
         skin = kulit_of(p)
         skin_t = gelap(skin, 0.14)
         self._ctx = dict(T=T, TT=TT, s=s, fl=fl, ow=ow, skin=skin, kemeja=kemeja, kemeja2=kemeja2, bawah_c=bawah_c, sepatu=sepatu)
+        if st.get("polished"):
+            self._ctx["shoulder_sway"] = st["shoulder_sway"]
         c.bayang(st["x"], st["y"] + 3 * s, 92 * s, 14 * s, a=70)
 
         # ---- belakang: ransel + rambut panjang
@@ -705,7 +707,8 @@ class Tokoh:
         elif 0 <= a <= 24 and abs(e) <= 24:      # lengan balok menggantung hampir lurus (tidak mengembang)
             a, e = a * 0.35, e * 0.35
         ar, br = math.radians(a), math.radians(a + e)
-        sh = (sgn * SHOULDER_X, SHOULDER_Y + 20)
+        shift = 0 if target else ctx.get("shoulder_sway",0)*sgn
+        sh = (sgn * SHOULDER_X, SHOULDER_Y + 20 + shift)
         el = (sh[0] + sgn * math.sin(ar) * UP_ARM, sh[1] + math.cos(ar) * UP_ARM)
         hd = (el[0] + sgn * math.sin(br) * FORE_ARM, el[1] + math.cos(br) * FORE_ARM)
         if target and target[2]:

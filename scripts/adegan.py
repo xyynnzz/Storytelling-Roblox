@@ -10,6 +10,7 @@ import math, re
 from PIL import Image, ImageDraw, ImageFilter, ImageChops
 from stik import *
 import tokoh as TK
+from animation_polish import MODE as POLISH_MODE, PolishedAnimation, progress as polished_progress
 from animation import Animation, contact_times, facing_track, travel
 from world_scale import REVISION_2, SCALE_MODES
 from cinematic import CinematicCamera
@@ -84,7 +85,10 @@ class Aktor:
         self.seed = (hash(self.id) % 97) / 10.0
         self.layer = spec.get("lapis", 0)
         state_keys = ("pose", "ekspresi", "hadap", "bawa", "ransel", "bicara", "lihat", "skala", "tali_ransel")
-        use_v10 = spec.get("animasi", getattr(getattr(sc, "film", None), "proj", {}).get("animasi")) == "v10"
+        project = getattr(getattr(sc,"film",None),"proj",{})
+        mode = spec.get("animasi",getattr(sc,"s",{}).get("animasi",project.get("animasi")))
+        self.polished = mode == POLISH_MODE
+        use_v10 = mode in ("v10",POLISH_MODE)
         if use_v10:
             state_keys += ("kepala", "tangan", "jangkau", "baur")
         base_state = {k: spec[k] for k in state_keys if k in spec and k != "skala"}
@@ -154,8 +158,12 @@ class Aktor:
         if use_v10 and any(m["t1"] <= m["t0"] or (i and m["t0"] < self.moves[i - 1]["t1"] - 1e-9)
                           for i, m in enumerate(self.moves)):
             raise ValueError(f"{self.id}: gerakan V10 harus berdurasi positif dan tidak bertumpuk")
-        self.animation = Animation(base_state, self.keys, self.moves, self.id) if use_v10 else None
-        self.views = facing_track(self.keys, base_state.get("hadap", "depan")) if director else None
+        if self.polished:
+            self.animation = PolishedAnimation(base_state,self.keys,self.moves,self.id,base.get("dasar",dasar),
+                                               self.s*self.tk.p["skala"])
+        else:
+            self.animation = Animation(base_state,self.keys,self.moves,self.id) if use_v10 else None
+        self.views = facing_track(self.keys,base_state.get("hadap","depan")) if director or self.polished else None
         # bicara: daftar jendela waktu
         self.talk_win = []
         bc = spec.get("bicara")
@@ -200,11 +208,14 @@ class Aktor:
         for m in self.moves:
             if t >= m["t1"]:
                 x, y = m["x1"], m["y1"]
-            elif t > m["t0"]:
+            elif t > m["t0"] or (self.polished and t == m["t0"] and m["gaya"] in ("jalan","lari")):
                 p = (t - m["t0"]) / (m["t1"] - m["t0"])
                 e = e_io(p)
                 if m["gaya"] in ("jalan", "lari"):
-                    e = travel(p) if self.animation else 0.65 * p + 0.35 * e
+                    if self.polished:
+                        e = polished_progress(m,p)
+                    else:
+                        e = travel(p) if self.animation else 0.65 * p + 0.35 * e
                 if "route" in m:
                     x, y = path_position(m["route"], m["lengths"], e * m["lengths"][-1])
                 else:
@@ -242,6 +253,8 @@ class Aktor:
                       talk=talk, squash=(1.0, 1.0), ransel=d.get("ransel"),
                       tali_ransel=d.get("tali_ransel", d.get("ransel")), bawa=d.get("bawa"))
             self.animation.sample(st, t, mv, p, scale * self.tk.p["skala"])
+            if self.polished:
+                self._perform_dialogue(st,t,d.get("lihat") is not None)
             if mv and "gravity" in mv:
                 elapsed = t - mv["t0"]
                 duration = mv["t1"] - mv["t0"]
@@ -346,6 +359,29 @@ class Aktor:
                 st["hop"] = -4 * 160 * z * (1 - z)
 
     # --- gambar
+    def _perform_dialogue(self, state, t, eye_lock):
+        from audio_timeline import RATE, samples
+        clips = getattr(self.sc,"performance_clips",())
+        if not clips:
+            return
+        now = samples(self.sc.start+t)
+        active = [clip for clip in clips if clip["start"] <= now < clip["end"]]
+        if not active:
+            return
+        cue = next((cue for cue in active if cue["speaker"]==self.id),active[0])
+        speaking = cue["speaker"]==self.id
+        speaker = getattr(self.sc,"by_id",{}).get(cue["speaker"])
+        direction = dict(cue["direction"])
+        if not speaking:
+            if speaker is None or not speaker.visible(t):
+                return
+            distance = speaker.pos(t)[0]-state["x"]
+            direction["look_x"] = clamp(distance/170,-.8,.8)
+            if state["walking"]:
+                return
+        self.animation.perform(state,t,(cue["start"]/RATE-self.sc.start,cue["end"]/RATE-self.sc.start),
+                               speaking,direction,eye_lock)
+
     def draw(self, c, t, level, grips=None):
         if not self.visible(t):
             return None
@@ -354,7 +390,7 @@ class Aktor:
             shape, opening = self.sc.film.actor_mouth(self.sc.idx, self.id, t)
             st.update(viseme=shape, talk=opening)
             expression = self.sc.film.actor_expression(self.sc.idx, self.id, t)
-            if expression:
+            if expression and not self.polished:
                 st.update(expr=expression, face={expression:1.0})
         hands = self.draw_rig(c, t, st) if self.views else self.tk.draw(c, st)
         if grips is not None:
@@ -368,8 +404,12 @@ class Aktor:
 
     def draw_rig(self, c, t, st):
         weights = [(facing, weight) for facing, weight in self.views.sample(t).items() if weight > 1e-4]
-        if len(weights) == 1:
-            return self.tk.draw(c, self.view_state(st, weights[0][0]))
+        if len(weights) == 1 or st.get("polished"):
+            facing,weight = max(weights,key=lambda row:row[1])
+            if st.get("polished") and len(weights)>1:
+                sx,sy = st["squash"]
+                st = dict(st,squash=(sx*(.85+.15*abs(2*weight-1)),sy))
+            return self.tk.draw(c,self.view_state(st,facing))
         background = c.im.copy()
         rendered, grip, total = None, {}, 0.
         for facing, weight in weights:
@@ -387,7 +427,20 @@ class Aktor:
     def view_state(self, st, facing):
         flip = -1 if facing == "kiri" else 1
         feet = [(x * st["flip"] * flip, y) for x, y in st["feet"]]
-        if self.grounded and self.navigation.stairs and not st["hop"] and not st["sit"]:
+        if st.get("world_feet") and not st["hop"] and not st["sit"]:
+            scale = st["s"] * self.tk.p["skala"]
+            sx,sy = st["squash"]
+            feet = []
+            for i,(x,y) in enumerate(st["world_feet"]):
+                if self.grounded and self.navigation and self.navigation.stairs:
+                    support = self.navigation.surface(x,y)
+                    if support is not None and abs(support-y)<85:
+                        y=support
+                lateral = (2*i-1)*(33*(1+st["width"]) if facing=="depan" else 9*st["width"])
+                feet.append(((x-st["x"])/(flip*scale*sx)-lateral,
+                             (y-st["y"])/(scale*sy)+st["foot_lift"][i]))
+            return dict(st,hadap=facing,flip=flip,feet=feet)
+        if self.grounded and self.navigation and self.navigation.stairs and not st["hop"] and not st["sit"]:
             scale = st["s"] * self.tk.p["skala"]
             for i, (fx, fy) in enumerate(feet):
                 foot_x = st["x"] + (fx + ((2*i - 1) * 33 if facing == "depan" else 10)) * flip * scale
@@ -474,6 +527,10 @@ class Adegan:
         self.fps = fps
         self.film = film
         self.idx = idx
+        self.performance_clips = [
+            clip for clip in (getattr(film,"audio_v12",None) or {}).get("clips",[])
+            if clip["scene"]==idx and clip["bus"]=="dialogue"
+        ]
         self.u = H / 1080.0 if W >= H else W / 1080.0 * 1.25
         self.ss = film.ss
         self.opts = dict(spec.get("opsi", {}))
