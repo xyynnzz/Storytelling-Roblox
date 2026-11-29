@@ -12,7 +12,7 @@ from tokoh import HIP_Y, SIT_DROP, casting
 
 SURFACES = {"meja": -140, "sofa": -85, "kursi": -90}
 BASE_OFFSETS = {"gelas": 34, "buku": 46, "bola": 38, "kado": 38, "kertas": 46, "pensil": 42}
-SEATS = {"sofa": "depan", "kursi": "kanan"}
+SEATS = {"sofa": "depan", "kursi": "kanan", "furnitur_map":"depan"}
 PROP_STYLE = ("isi", "warna", "buka", "layar", "on", "pita", "aset", "bergerak", "stretch_x")
 
 
@@ -45,7 +45,7 @@ class InteractionDirector:
         self.scene = scene
         self.world = scene.world_name
         config = spec.get("sutradara", {})
-        if getattr(scene,"scale_mode",None) == "v13.1":
+        if getattr(scene,"scale_mode",None) in ("v13.1","v13.1-r2"):
             config = {**config,"world_scale":"v13.1"}
         self.navigation = Navigation(self.world, scene.living, spec.get("benda", []), config)
         props = [p for p in spec.get("benda", []) if "id" in p]
@@ -251,7 +251,15 @@ class InteractionDirector:
             seat = self.seated.pop(actor)
             if actor in self.seat_floors:
                 self.seat_floors[actor][-1][1] = t + .55
-            self.cue(actor, t, pose="berdiri", baur=.55)
+            if getattr(self.scene,"scale_mode",None) == "v13.1-r2" and actor in self.seat_floors:
+                x,_ = self.locations[actor]
+                ground = self.seat_floors[actor][-1][2]
+                self.cue(actor,t,pose="berdiri",baur=.55,ke_x=x,ke_y=ground,durasi=.55,gaya="geser")
+                self.pending.append((t+.55,actor,(x,ground)))
+                if "ke" in cue:
+                    self.flush(t+.55)
+            else:
+                self.cue(actor, t, pose="berdiri", baur=.55)
             self.foley.append((t + .32, "stand", actor))
             self.busy[actor] = t + .55
             if "ke" in cue:
@@ -269,11 +277,23 @@ class InteractionDirector:
             prop = self.props[seat]
             kind = prop["jenis"]
             facing = SEATS[kind]
-            x = prop.get("x", 0)
-            y = prop.get("y", self.navigation.floor) + SURFACES[kind] * prop.get("skala", 1) + hip_offset
+            if "seat_anchor" in prop:
+                dx,dy = prop["seat_anchor"]
+            else:
+                dx,dy = 0,SURFACES[kind]*prop.get("skala",1)
+            x = prop.get("x", 0) + dx * (-1 if cue.get("hadap", facing)=="kiri" else 1)
+            y = prop.get("y", self.navigation.floor) + dy + hip_offset
         goal = tuple(cue.get("posisi", (x, y)))
-        end = self.move(actor, t, goal, "jalan", cue, (seat,))
-        self.cue(actor, end, pose=cue.get("pose", "duduk_santai"), hadap=cue.get("hadap", facing), baur=.55)
+        prop = self.props.get(seat, {})
+        grounded = getattr(self.scene,"scale_mode",None) == "v13.1-r2" and "seat_anchor" in prop
+        ground = prop.get("y",self.navigation.floor)
+        end = self.move(actor,t,(goal[0],ground) if grounded else goal,"jalan",cue,(seat,))
+        if grounded:
+            self.cue(actor,end,pose=cue.get("pose","duduk_santai"),hadap=cue.get("hadap",facing),
+                     ke_x=goal[0],ke_y=goal[1],durasi=.55,gaya="geser",baur=.55)
+            self.pending.append((end+.55,actor,goal))
+        else:
+            self.cue(actor,end,pose=cue.get("pose","duduk_santai"),hadap=cue.get("hadap",facing),baur=.55)
         self.foley.append((end + .55, "sit", actor))
         self.seated[actor] = seat
         prop = self.props.get(seat, {})

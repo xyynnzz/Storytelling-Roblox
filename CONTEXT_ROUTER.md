@@ -21,7 +21,7 @@ Read only the task row, then relevant callers and tests; expand when dependencie
 | V13 fixed timestep, collision, materials and replay | scripts/physics_v13.py, scripts/test_physics_v13.py, references/physics-v13.md |
 | V13 action, navigation, vehicle and physical events | scripts/director_v13.py, scripts/interactions.py, scripts/adegan.py (Aktor.pos and prop_position), scripts/quality_v13.py |
 | V13 camera, audio and showcase | scripts/adegan.py (physics beats), scripts/mix_v12.py (physical events), templates/showcase-v13/ |
-| V13.1 Phase 1 scale and visual audit | references/visual-quality-v13.1.md, scripts/world_scale.py, scripts/adegan.py (scale_mode and cabin aperture), scripts/test_world_scale.py, templates/preview-v13.1/ |
+| V13.1 Phase 1 scale and visual audit | references/visual-quality-v13.1.md, scripts/world_scale.py, scripts/adegan.py (scale_mode and cabin aperture), scripts/test_world_scale.py, templates/preview-v13.1/, templates/preview-v13.1-r2/ |
 | Audio | scripts/audio.py, timing.py, film.py |
 | Render | scripts/render.py, film.py, media.py |
 | Script schema | references/format-adegan.md, templates/ |

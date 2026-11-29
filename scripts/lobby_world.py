@@ -49,7 +49,7 @@ def background(c,t,o):
         c.rect(-8000,-425,-7200,-110,(49,72,91),4,(110,150,167),r=10)
         for j in range(4): c.text(-7600,-375+j*65,f'{j+1:02}   PLAYER   {1200-j*170}',32,(229,240,244),'judul')
     for x in (-9000,-6500,-5800,-4800,-4200,1200,4700,8200,9000):
-        if a-400<x<b+400:
+        if a-400<x<b+400 and o.get("world_scale") != "v13.1-r2":
             d.pohon_blok(c,x,1.15); d.blok(c,x+210,0,230,55,(162,128,91),studs=False); d.blok(c,x+210,-55,230,60,(182,147,105),studs=False)
     for x in range(-9000,9500,1000):
         if a-150<x<b+150:

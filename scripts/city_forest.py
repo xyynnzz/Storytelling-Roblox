@@ -23,7 +23,8 @@ def background(name,c,t,o):
         c.rect(x-w/2,y-35,x+w/2,y+35,(67,91,103),3,(100,130,137),r=8); c.text(x,y,label,32,PUTIH,'judul')
     def visible(x,w=700):return a-w<x<b+w
     if city:
-        calibrated = o.get("world_scale") == "v13.1"
+        from world_scale import REVISION_2, SCALE_MODES
+        calibrated = o.get("world_scale") in SCALE_MODES
         if calibrated:
             from world_scale import REFERENCE
         road_end = 205+REFERENCE["road_width"] if calibrated else 570
@@ -37,8 +38,11 @@ def background(name,c,t,o):
                 c.rect(x+dx-65,-h+85,x+dx+65,-h+205,(167,211,225),4,(91,124,142),r=5)
             c.rect(x-80,-170,x+80,0,(85,111,125),4,(61,82,93)); sign(x,-h-85,label,w*.8)
         if visible(350):
-            c.rect(-200,-10,900,25,(115,157,103)); d.pohon_blok(c,0,1); d.pohon_blok(c,700,1); sign(350,-420,'CITY PARK')
-            d.blok(c,350,0,260,65,(174,137,98),studs=False)
+            c.rect(-200,-10,900,25,(115,157,103))
+            sign(350,-420 if o.get("world_scale") != REVISION_2 else -800,'CITY PARK')
+            if o.get("world_scale") != REVISION_2:
+                d.pohon_blok(c,0,1); d.pohon_blok(c,700,1)
+                d.blok(c,350,0,260,65,(174,137,98),studs=False)
         for x in (-6100,-3300,-1750,1000,4100,6100):
             if visible(x,100):
                 c.rect(x-10,-350,x+10,0,(90,110,120)); c.rect(x-45,-370,x+45,-335,(245,227,176),2,(90,110,120),r=5)

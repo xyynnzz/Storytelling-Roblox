@@ -79,7 +79,7 @@ def background(name,c,t,o):
                 d.jendela(c,x,-600,350,300,o)
                 if not o.get("furniture_backdrop",True):
                     pass
-                elif o.get("world_scale") == "v13.1":
+                elif o.get("world_scale") in ("v13.1","v13.1-r2"):
                     from world_scale import H, FURNITURE
                     width, height = FURNITURE["meja"][:2]
                     d.blok(c,x,0,.23*H,height*H,(130,90,70))

@@ -19,6 +19,7 @@ V101 = {
     "pickup":"ambil", "place":"taruh", "handoff":"serahkan", "face":"hadap",
 }
 PROP_ACTIONS = {"push", "pull", "open", "close", "drop", "drive"}
+VEHICLE_APPROACH = .39
 VEHICLES = {"mobil", "bus", "truk", "sepeda", "motor"}
 FOOT_MATERIAL = {"wood":"wood", "stone":"stone", "rubber":"concrete", "plastic":"concrete",
                  "metal":"concrete", "glass":"concrete", "cloth":"grass"}
@@ -63,6 +64,7 @@ class ActionDirector(InteractionDirector):
         self.actions = []
         self.effects = []
         self.riders = {}
+        self.cabin_moves = {}
         self.motion = {}
         self.doors = {}
         self.releases = {}
@@ -292,6 +294,9 @@ class ActionDirector(InteractionDirector):
         vehicle = self.props[target]
         if vehicle["jenis"] not in VEHICLES:
             raise ValueError("Target bukan kendaraan")
+        if (getattr(self.scene,"scale_mode",None) == "v13.1-r2"
+                and vehicle.get("scale_vehicle") and vehicle["jenis"] not in ("motor","sepeda")):
+            return self.vehicle_transfer(actor,t,row,vehicle)
         if action == "board":
             x,y = self.position(target,t) or (vehicle.get("x",0), vehicle.get("y",0))
             if vehicle.get("scale_vehicle") and not isinstance(row.get("seat"),(list,tuple)):
@@ -323,6 +328,54 @@ class ActionDirector(InteractionDirector):
                  _origin=(x+record[3][0],y+record[3][1]))
         self.pending.append((t+.8,actor,goal))
         return t+.8
+
+    def vehicle_transfer(self, actor, t, row, vehicle):
+        from world_scale import H, vehicle_seat
+        target = row["target"]
+        center = self.position(target,t) or (vehicle.get("x",0),vehicle.get("y",0))
+        x,y = center
+        factor = vehicle.get("skala",1)
+        lane = y + VEHICLE_APPROACH * H * factor
+        if row["action"] == "board":
+            authored = row.get("seat","driver")
+            offset = tuple(authored) if isinstance(authored,(list,tuple)) else vehicle_seat(
+                vehicle["jenis"],authored,factor,self.scale(actor))
+            if any(name==target and end>t and abs(other[0]-offset[0]) < 70
+                   for who,spans in self.riders.items() if who!=actor
+                   for name,_,end,other,_ in spans):
+                raise ValueError("Kursi kendaraan sudah terisi")
+            duration = float(row.get("duration",1.6))
+            if duration < .6:
+                raise ValueError("Perlu minimal 0,6 detik untuk masuk kabin")
+            end_approach = self.move(actor,t,(x+offset[0],lane),"jalan",
+                                     {"durasi":duration*.58},ignore=(target,))
+            self.flush(end_approach)
+            transfer = duration*.42
+            end = end_approach + transfer
+            self.cue(actor,end_approach,ke_x=x+offset[0],ke_y=y+offset[1],durasi=transfer,
+                     gaya="geser",pose="duduk_santai",hadap="depan",baur=transfer)
+            self.pending.append((end,actor,(x+offset[0],y+offset[1])))
+            self.cabin_moves.setdefault(actor,[]).append((target,end_approach,end,True))
+            self.riders.setdefault(actor,[]).append([target,end,self.scene.dur+.1,offset,center])
+            return end
+        spans = self.riders.get(actor,[])
+        if not spans or spans[-1][0] != target or not spans[-1][1] <= t < spans[-1][2]:
+            raise ValueError("Tokoh belum naik kendaraan")
+        span=spans[-1]
+        span[2]=t
+        dx,dy=span[3]
+        duration=float(row.get("duration",1.05))
+        if duration < .6:
+            raise ValueError("Perlu minimal 0,6 detik untuk keluar kabin")
+        transfer=duration*.55
+        projection=(x+dx,lane)
+        goal=tuple(row.get("to",(x+dx+.64*H,lane)))
+        self.cue(actor,t,pose="berdiri",hadap="depan",ke_x=projection[0],ke_y=projection[1],
+                 durasi=transfer,gaya="geser",baur=transfer,_origin=(x+dx,y+dy))
+        self.cue(actor,t+transfer,ke_x=goal[0],ke_y=goal[1],durasi=duration-transfer,gaya="jalan")
+        self.cabin_moves.setdefault(actor,[]).append((target,t,t+transfer,False))
+        self.pending.append((t+duration,actor,goal))
+        return t+duration
 
     def compile(self, row, t):
         action, actor = row["action"], row["actor"]

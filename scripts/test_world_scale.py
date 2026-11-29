@@ -30,6 +30,47 @@ class WorldScaleTests(unittest.TestCase):
         prop = {**chair,"world_scale":False}
         self.assertEqual(scale_prop(prop),prop)
 
+    def test_r2_background_perspective_uses_adult_reference(self):
+        from world_scale import ambient_scale
+        for lane in (0,1):
+            for variation in (.48,.72):
+                self.assertTrue(.65*H <= 265*ambient_scale(variation,lane) <= .80*H)
+        self.assertLess(ambient_scale(.6,0),ambient_scale(.6,1))
+
+    def test_r2_geometry_board_stand_and_ground_contact(self):
+        root = Path(__file__).resolve().parents[1] / "templates/preview-v13.1-r2/r2"
+        project = json.loads((root/"proyek.json").read_text())
+        project.pop("audio_mode")
+        project["ukuran"] = [640,360]
+        chair_scene = project["adegan"][2]
+        chair_scene["durasi"] = 4
+        chair_scene["actions"].append({"id":"stand","actor":"nuy","action":"stand",
+                                       "start":2.6,"after":["sit"]})
+        with TemporaryDirectory() as directory:
+            p=Path(directory)
+            (p/"proyek.json").write_text(json.dumps(project))
+            film=Film(p,ss=1)
+            city,house,cafe,_=film.scenes
+            rider=city.by_id["saka"]
+            self.assertEqual(len(city.director.cabin_moves["saka"]),2)
+            self.assertGreater(rider.state(3)["sit"],.9)
+            self.assertEqual(rider.pos(5.8)[:2], (680,535))
+            self.assertTrue(all(city.physics.world.bodies[name].kind=="static"
+                                for name in city.director.props if name.startswith("@scale")))
+            bench=city.director.props["@scale-bench-2"]
+            self.assertAlmostEqual(city.physics.world.bodies[bench["id"]].w,bench["halang"][0])
+            self.assertAlmostEqual(city.director.navigation.obstacle(bench["id"],0).right-bench["x"],
+                                   bench["halang"][0])
+            self.assertEqual(len([p for p in house.props if p.get("environment_profile")=="fence"]),2)
+            chair=cafe.director.props["kursi"]
+            nuy=cafe.by_id["nuy"]
+            state=nuy.state(2)
+            self.assertGreater(state["sit"],.9)
+            self.assertAlmostEqual(state["y"]+HIP_Y+SIT_DROP,chair["y"]+chair["seat_anchor"][1]+1)
+            self.assertAlmostEqual(state["y"]+state["feet"][0][1],chair["y"])
+            self.assertAlmostEqual(nuy.pos(3.5)[1],chair["y"])
+            self.assertEqual(film.frame(90).size,(640,360))
+
     def test_scaled_seating_and_house_doorway(self):
         with TemporaryDirectory() as directory:
             p = Path(directory)

@@ -6,6 +6,8 @@ from tokoh import HEAD_Y, HEAD_H, HIP_Y, SIT_DROP
 
 H = -HEAD_Y + HEAD_H / 2
 MODE = "v13.1"
+REVISION_2 = "v13.1-r2"
+SCALE_MODES = (MODE, REVISION_2)
 # width/H, height/H, original width and height. X and Y share one reference.
 FURNITURE = {
     "kursi": (.34, .57, 100, 205),
@@ -30,6 +32,64 @@ REFERENCE = {
 }
 
 
+# Decorative assets at the interaction plane. Each entry includes its ground
+# footprint, which excludes the overhang of a tree canopy or bench backrest.
+ENVIRONMENT = {
+    "bench": (1.22, .49, .61, .12),
+    "tree": (.68, 1.65, .105, .085),
+    "fence": (1.32, .46, .66, .045),
+}
+
+
+def ambient_scale(native, lane):
+    """Use the same adult dimensions, then apply the authored rear lane's perspective."""
+    adult_variation = .92 + max(0., min(1., (native - .48) / .24)) * .08
+    relative_distance = (.39, .26)[lane]
+    return (H / 265) * adult_variation / (1 + relative_distance)
+
+
+def map_props(map_name):
+    placements = {
+        "kota": [("tree",0,0),("tree",700,0),("bench",350,15)],
+        "lobi": [(kind,x+offset,0) for x in (-9000,-6500,-5800,-4800,-4200,1200,4700,8200,9000)
+                 for kind,offset in (("tree",0),("bench",275))],
+        "rumah_depan": [("fence",-565,56),("fence",565,56)],
+    }
+    for index,(profile,x,y) in enumerate(placements.get(map_name,())):
+        width,height,half,depth = (n * H for n in ENVIRONMENT[profile])
+        solid_height = height*.62 if profile=="tree" else height
+        yield dict(id=f"@scale-{profile}-{index}",jenis="furnitur_map",x=x,y=y,tetap=True,
+                   physics={"kind":"static","material":"wood","half_size":[half,solid_height/2],
+                            "center":[0,-solid_height/2]},
+                   lapis="belakang",environment_profile=profile,halang=[half,depth],
+                   camera_box=[-width/2,-height,width/2,0],
+                   **({"seat_anchor":[0,-.27*H],"scale_dimensions":[width,height]} if profile=="bench" else {}))
+
+
+def draw_environment(c, f, scale, profile):
+    from stik import OUT
+    w,h,_,_ = (n * H for n in ENVIRONMENT[profile])
+
+    def rect(x0,y0,x1,y1,color):
+        c.poly([f(x0,y0),f(x1,y0),f(x1,y1),f(x0,y1)],color,3*scale,OUT)
+
+    if profile == "tree":
+        rect(-.14*w,-.62*h,.14*w,0,(147,110,77))
+        rect(-w/2,-.89*h,w/2,-.52*h,(88,146,86))
+        rect(-.36*w,-h,.40*w,-.60*h,(109,165,96))
+    elif profile == "bench":
+        rect(-.40*w,-.29*h,-.34*w,0,(89,84,78))
+        rect(.34*w,-.29*h,.40*w,0,(89,84,78))
+        rect(-w/2,-h,w/2,-.64*h,(162,124,91))
+        rect(-w/2,-.27*H,w/2,-.21*H,(185,145,107))
+    else:
+        rect(-w/2,-h*.68,w/2,-h*.58,(213,220,210))
+        rect(-w/2,-h*.27,w/2,-h*.18,(213,220,210))
+        for i in range(8):
+            x = -w/2 + .025*w + i * .133*w
+            rect(x,-h,x+.064*w,0,(234,238,225))
+
+
 def pair(value, name):
     if (not isinstance(value, (list, tuple)) or len(value) != 2
             or any(type(v) not in (int, float) or not isfinite(v) for v in value)):
@@ -37,7 +97,7 @@ def pair(value, name):
     return value
 
 
-def scale_prop(prop):
+def scale_prop(prop, revision=MODE):
     if prop.get("world_scale") is False:
         return prop
     kind = prop["jenis"]
@@ -80,6 +140,9 @@ def scale_prop(prop):
     if "physics" in prop:
         result["physics"] = {**prop["physics"],"half_size":[width*factor/2,height*factor/2],
                              "center":[(bounds[0]+bounds[2])*factor/2,(bounds[1]+bounds[3])*factor/2]}
+    if revision == REVISION_2 and kind in ("kursi","sofa"):
+        result["seat_anchor"] = [-.10 * width*factor if kind=="kursi" else 0,
+                                 -SURFACES[kind]*y_scale*factor]
     if "offset_genggam" in prop:
         x,y=pair(prop["offset_genggam"],"offset_genggam")
         result["offset_genggam"] = [x*x_scale,y*y_scale]
@@ -146,3 +209,18 @@ def draw_vehicle(kind, c, f, scale, time, color, moving=False):
             from math import cos,sin
             c.line([f(center,-wheel),f(center+cos(time*5)*wheel*.46,-wheel+sin(time*5)*wheel*.46)],
                    rubber,3*scale)
+
+def draw_open_door(kind, canvas, transform, scale, opening, color=None):
+    from stik import OUT, gelap
+    if opening <= 0.015:
+        return
+    width,height,_ = (ratio*H for ratio in VEHICLES[kind])
+    hinge = .32*width
+    swing = width*.16*opening
+    paint = tuple(color or (90,137,157))
+    def polygon(points, fill):
+        canvas.poly([transform(*point) for point in points],fill,3*scale,OUT)
+    polygon([(hinge,-.47*height),(hinge+swing,-.37*height),(hinge+swing,-.10*height),
+             (hinge,-.19*height)],gelap(paint,.22))
+    canvas.line([transform(hinge+swing*.67,-.30*height),
+                 transform(hinge+swing*.90,-.29*height)],(203,209,210),3.5*scale,False)

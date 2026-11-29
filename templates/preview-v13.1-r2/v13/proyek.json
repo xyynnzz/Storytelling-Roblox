@@ -1,0 +1,245 @@
+{
+  "judul": "Storytelling Roblox V13.1 Phase 1 R2",
+  "ukuran": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "physics_mode": "v13",
+  "animasi": "v10",
+  "audio_mode": "v12",
+  "audio_v12": {
+    "voiceover_mode": "preview",
+    "provider": "local"
+  },
+  "musik": "auto",
+  "fade_masuk": 0,
+  "fade_keluar": 0,
+  "subtitle": false,
+  "tokoh": {
+    "saka": "saka",
+    "vanesa": "vanesa",
+    "nuy": "nuy",
+    "dreams": "dreams",
+    "key": "key",
+    "bayu": "bayu"
+  },
+  "adegan": [
+    {
+      "latar": "kota",
+      "durasi": 6,
+      "tokoh": [
+        {
+          "id": "saka",
+          "x": 680,
+          "y": 535,
+          "hadap": "kiri",
+          "ekspresi": "tenang"
+        }
+      ],
+      "kamera": {
+        "awal": {
+          "x": -10,
+          "y": 40,
+          "z": 0.94
+        },
+        "hidup": false,
+        "dorong_pelan": 0,
+        "auto_follow": false
+      },
+      "benda": [
+        {
+          "id": "mobil",
+          "jenis": "mobil",
+          "x": -250,
+          "y": 355,
+          "tetap": true,
+          "lapis": "belakang",
+          "warna": [
+            81,
+            133,
+            162
+          ],
+          "physics": {
+            "kind": "kinematic",
+            "material": "metal"
+          }
+        }
+      ],
+      "actions": [
+        {
+          "id": "masuk",
+          "actor": "saka",
+          "action": "board",
+          "target": "mobil",
+          "start": 0.7,
+          "duration": 1.75,
+          "durasi": 1.75
+        },
+        {
+          "id": "keluar",
+          "actor": "saka",
+          "action": "exit",
+          "target": "mobil",
+          "start": 3.95,
+          "duration": 1.45,
+          "to": [
+            680,
+            535
+          ]
+        }
+      ],
+      "transisi": {
+        "jenis": "potong"
+      },
+      "opsi": {
+        "crowd": false,
+        "traffic": false
+      }
+    },
+    {
+      "latar": "rumah_depan",
+      "durasi": 2.6,
+      "tokoh": [
+        {
+          "id": "vanesa",
+          "x": 190,
+          "y": 140,
+          "hadap": "depan",
+          "ekspresi": "tenang"
+        }
+      ],
+      "kamera": {
+        "awal": {
+          "x": 0,
+          "y": -385,
+          "z": 0.95
+        },
+        "hidup": false,
+        "dorong_pelan": 0,
+        "auto_follow": false
+      },
+      "benda": [],
+      "actions": [],
+      "transisi": {
+        "jenis": "potong"
+      },
+      "opsi": {
+        "crowd": false
+      }
+    },
+    {
+      "latar": "cafe_game",
+      "durasi": 2.8,
+      "tokoh": [
+        {
+          "id": "nuy",
+          "x": -625,
+          "y": 170,
+          "hadap": "kanan",
+          "ekspresi": "tenang"
+        },
+        {
+          "id": "dreams",
+          "x": 620,
+          "y": 115,
+          "hadap": "kiri",
+          "ekspresi": "tenang"
+        }
+      ],
+      "kamera": {
+        "awal": {
+          "x": 30,
+          "y": -180,
+          "z": 1.2
+        },
+        "hidup": false,
+        "dorong_pelan": 0,
+        "auto_follow": false
+      },
+      "benda": [
+        {
+          "id": "kursi",
+          "jenis": "kursi",
+          "x": -405,
+          "y": 115,
+          "tetap": true,
+          "lapis": "belakang",
+          "warna": [
+            90,
+            137,
+            157
+          ]
+        },
+        {
+          "id": "meja",
+          "jenis": "meja",
+          "x": 115,
+          "y": 115,
+          "tetap": true,
+          "lapis": "belakang"
+        }
+      ],
+      "actions": [
+        {
+          "id": "sit",
+          "actor": "nuy",
+          "action": "sit",
+          "target": "kursi",
+          "start": 0.18,
+          "duration": 0.82,
+          "override": {
+            "hadap": "kanan"
+          }
+        }
+      ],
+      "transisi": {
+        "jenis": "potong"
+      },
+      "opsi": {
+        "crowd": false,
+        "furniture_backdrop": false
+      }
+    },
+    {
+      "latar": "lobi",
+      "durasi": 2.6,
+      "tokoh": [
+        {
+          "id": "key",
+          "x": -1020,
+          "y": 130,
+          "hadap": "kanan",
+          "ekspresi": "tenang"
+        },
+        {
+          "id": "bayu",
+          "x": -555,
+          "y": 135,
+          "hadap": "kiri",
+          "ekspresi": "tenang"
+        }
+      ],
+      "kamera": {
+        "awal": {
+          "x": -790,
+          "y": -155,
+          "z": 1.22
+        },
+        "hidup": false,
+        "dorong_pelan": 0,
+        "auto_follow": false
+      },
+      "benda": [],
+      "actions": [],
+      "transisi": {
+        "jenis": "potong"
+      },
+      "opsi": {
+        "crowd": true,
+        "crowd_density": 0.56
+      }
+    }
+  ],
+  "world_scale": "legacy"
+}

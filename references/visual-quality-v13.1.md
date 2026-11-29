@@ -38,3 +38,13 @@ Perubahan visual bawaan dipusatkan pada kendaraan stok, prop furnitur, fasad Rum
 - Pakai pementasan, kamera, durasi, dan rasio yang sama untuk perbandingan. Periksa siluet karakter, kaki terhadap lantai, kabin terhadap penumpang, top meja terhadap lengan, dan jarak antar subjek pada layar.
 - Bandingkan koordinat layar dengan anchor serta collider dunia. Periksa pose khusus dari depan dan samping bila cukup ruang render.
 - Pisahkan hasil pengujian otomatis dari penilaian visual. Preview 12 detik dan frame tambahan kabin dipakai untuk evaluasi Phase 1. Mata tertutup dan pose statis pada beberapa sampel dikonfirmasi sebagai pekerjaan fase animasi, dengan persetujuan sebagai prasyarat.
+
+## Phase 1 R2
+
+`world_scale: v13.1-r2` mempertahankan dimensi rumah, pintu, meja, dan mobil dari R1. Aset lingkungan di bidang interaksi sekarang memakai profil per kategori. Pagar pekarangan setinggi .46 H dan tetap menyisakan jalur masuk. Bangku selebar 1,22 H punya dudukan .27 H. Pohon blok setinggi 1,65 H memakai footprint batang di bidang jalan. Profil yang sama memasok dimensi visual, box kamera, footprint navigasi, dan collider statis. Collider pohon memakai batang agar tajuk tetap bisa berada di atas jalur.
+
+NPC ambien menggunakan acuan dewasa .92–1,00 H sebelum perspektif. Dua jalur belakang memakai faktor jarak tetap, sehingga tinggi geometris yang tampak turun ke sekitar .66–.79 H sebelum zoom Canvas. Perubahan kamera dan lokasi aktor tidak mengubah faktor ini. NPC pemeran memakai skala preset masing-masing.
+
+Untuk kursi berskala, aktor berjalan ke titik lantai sebelum berpindah ke posisi duduk. Dudukan menentukan posisi pinggul, dan kaki menggunakan acuan lantai saat turun dan naik. Mobil tertutup memakai titik pendekatan dekat pintu, perpindahan ke slot duduk, lalu jalur keluar yang kembali ke lantai. Siluet di kabin dibatasi oleh bukaan kaca saat pintu tertutup. Preview menguji mobil dalam keadaan parkir. Artikulasi pintu dan gerak pelvis masih bergaya 2D; peninjauan naturalitas pose penuh tetap mengikuti fase animasi dan interaksi.
+
+[Preview dan metode perbandingan tiga versi](../templates/preview-v13.1-r2/README.md)

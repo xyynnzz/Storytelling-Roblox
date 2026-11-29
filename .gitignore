@@ -10,3 +10,5 @@ output/
 **/out/voice-cache/
 
 /templates/preview-v13.1/*/out/
+
+/templates/preview-v13.1-r2/*/out/

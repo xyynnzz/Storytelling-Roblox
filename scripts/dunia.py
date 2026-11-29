@@ -597,7 +597,7 @@ def rumah_depan_b(c, t, o):
     pohon(c, 1250, .8, HIJAU)
     c.set_depth(1.0)
     rumput(c, warna=(150, 214, 126))
-    if o.get("world_scale") == "v13.1":
+    if o.get("world_scale") in ("v13.1","v13.1-r2"):
         from world_scale import H, REFERENCE
         w,h = REFERENCE["house_width"],REFERENCE["house_wall"]
         door = REFERENCE["door_width"]/2
@@ -617,10 +617,11 @@ def rumah_depan_b(c, t, o):
         c.rect(230, -300, 380, -170, (178, 212, 250), OW, OUT)
         c.line([(-305, -300), (-305, -170)], OUT, 3.4); c.line([(305, -300), (305, -170)], OUT, 3.4)
     c.poly([(-120, 0), (120, 0), (260, 420), (-260, 420)], (238, 224, 196), OW, OUT)
-    for i in range(-9, 10):
-        if abs(i * 56) > 230 or True:
-            c.rect(i * 56 - 16, 40 if i % 2 == 0 else 46, i * 56 + 16, 150, PUTIH, 3.4, OUT) if abs(i * 56) > 300 else None
-    c.line([(-1100, 70), (-300, 70)], OUT, 4); c.line([(300, 70), (1100, 70)], OUT, 4)
+    if o.get("world_scale") != "v13.1-r2":
+        for i in range(-9, 10):
+            if abs(i * 56) > 230 or True:
+                c.rect(i * 56 - 16, 40 if i % 2 == 0 else 46, i * 56 + 16, 150, PUTIH, 3.4, OUT) if abs(i * 56) > 300 else None
+        c.line([(-1100, 70), (-300, 70)], OUT, 4); c.line([(300, 70), (1100, 70)], OUT, 4)
     tint(c, o)
 
 

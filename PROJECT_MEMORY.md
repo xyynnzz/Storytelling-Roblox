@@ -60,6 +60,7 @@ Checkpoint `9299870b884709a0ebb6711b1eeabd8d3693a69a` adalah dasar `main` saat p
 
 - Phase 1 dari `a8d12338`, checkpoint `checkpoint/v13-before-v13.1`. Draft PR #5 V13 masih terbuka.
 - Preview 12 detik memakai skala opt-in `world_scale: v13.1`, kamera tetap dan pementasan yang sama untuk setiap perbandingan. Standar dimensi, audit 14 frame dan pemeriksaan kabin tersimpan pada dokumentasi V13.1.
+- Phase 1 R2 berangkat dari `4dfed52`. Mode `world_scale: v13.1-r2` memakai dua jalur perspektif NPC, profil pagar/bangku/pohon, serta anchor lantai dan kabin. Perbandingan V13, R1 dan R2 tersedia di `templates/preview-v13.1-r2/`.
 - Phase 2 dan fase berikutnya menunggu persetujuan Phase 1. Kebijakan VO V12 berlaku.
 
 ## Roadmap

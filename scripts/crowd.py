@@ -1,6 +1,7 @@
 """Deterministic ambient NPC silhouettes, separate from story actors."""
 import math, random
 import mountain
+from world_scale import H, REVISION_2, SCALE_MODES, ambient_scale
 
 def people(name,t,density=1,calibrated=False):
     rng=random.Random(810+sum(map(ord,name)))
@@ -22,12 +23,15 @@ def draw(c,name,t,o,actors=()):
     if not o.get('crowd',True): return
     density=max(0,min(1,float(o.get('crowd_density',.85))))
     if density==0:return
-    calibrated = o.get("world_scale") == "v13.1"
-    if calibrated:
-        from world_scale import H
+    calibrated = o.get("world_scale") in SCALE_MODES
+    revised = o.get("world_scale") == REVISION_2
     c.set_depth(.94 if calibrated else 1); a,b,lo,hi=c.visible(250 if calibrated else 200)
     for x,y,s,i,action,g in people(name,t,density,calibrated):
-        if calibrated:
+        if revised:
+            lane = i%2
+            c.set_depth((.92,.96)[lane])
+            s = ambient_scale(s,lane)
+        elif calibrated:
             s = (H/265) * (.86 + (s-.48)*.35)
         if not (a<x<b and lo<y<hi+250):continue
         if calibrated:
