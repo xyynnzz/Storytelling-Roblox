@@ -26,6 +26,7 @@ Read only the task row, then relevant callers and tests; expand when dependencie
 | V13.1 Phase 3 grip, seating and handoffs | references/visual-quality-v13.1.md (Phase 3), scripts/interaction_polish.py, scripts/interactions.py (seat and object_action), scripts/director_v13.py (contact_prop, drink and vehicle_transfer), scripts/test_interaction_polish.py, templates/preview-v13.1-phase3/ |
 | V13.1 Phase 3 R2 arm hinge and mirroring | references/visual-quality-v13.1.md (Phase 3 R2), scripts/arm_rig.py, scripts/tokoh.py (_arm), scripts/sideview.py (arm), scripts/adegan.py (draw_rig), scripts/test_arm_rig.py, templates/preview-v13.1-phase3-r2/ |
 | V13.1 Phase 5 comic effects and audio cues | references/comic-effects.md, references/comic-effects.schema.json, scripts/comic_fx.py, scripts/adegan.py (_render_view), scripts/mix_v12.py (cues_for), scripts/test_comic_fx.py, templates/preview-v13.1-phase5/ |
+| V13.1 Phase 5.1 persistent cast | references/character-creator.md, scripts/character_registry.py, scripts/character_creator.py, scripts/character_preview.py, scripts/test_character_registry.py, templates/preview-v13.1-phase5.1/ |
 | Audio | scripts/audio.py, timing.py, film.py |
 | Render | scripts/render.py, film.py, media.py |
 | Script schema | references/format-adegan.md, templates/ |

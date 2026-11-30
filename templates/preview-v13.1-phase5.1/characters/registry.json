@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "characters": {
+    "CHR_KALONGAWI_PAK_DARMA_001": {
+      "series_id": "KALONGAWI",
+      "name": "Pak Darma",
+      "aliases": [
+        "DARMA",
+        "KEPALA_DESA",
+        "PAK_DARMA",
+        "PAK_KADES"
+      ],
+      "manifest": "cf0a284b613a32a2ee667df9f02152d9b74c799a30af8952ec0e0f8d078cc1b5"
+    },
+    "CHR_KALONGAWI_RIAN_001": {
+      "series_id": "KALONGAWI",
+      "name": "Rian",
+      "aliases": [
+        "RIAN"
+      ],
+      "manifest": "aca00a4ae43340473d43732e74ab3741875c68297d479e62232ef8cdf2ec4441"
+    },
+    "CHR_KALONGAWI_MBAH_SARI_001": {
+      "series_id": "KALONGAWI",
+      "name": "Mbah Sari",
+      "aliases": [
+        "MBAH_SARI"
+      ],
+      "manifest": "9a04c75a5777cb2fd2607006cfe182e017c665d81ad307781ef155e11561ff6e"
+    },
+    "CHR_KALONGAWI_BU_RINA_001": {
+      "series_id": "KALONGAWI",
+      "name": "Bu Rina",
+      "aliases": [
+        "BU_RINA"
+      ],
+      "manifest": "a9ce351f98fa40ef6373f248f20237b24a0c997723aba393051a722350405fd4"
+    }
+  }
+}

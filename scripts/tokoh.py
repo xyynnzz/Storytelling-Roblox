@@ -111,7 +111,10 @@ def casting(spec):
     """spec = nama preset (str) atau dict {'dasar': 'raka', ...override}. Kembalikan dict lengkap."""
     if isinstance(spec, str):
         spec = {"dasar": spec}
-    base = dict(PRESET.get(spec.get("dasar", "dreams"), PRESET["dreams"]))
+    source = spec.get("dasar","dreams")
+    base = {} if source=="classic_generated" else dict(PRESET.get(source,PRESET["dreams"]))
+    if source=="classic_generated":
+        base["generated_character"] = True
     base.update({k: (tuple(v) if isinstance(v, list) and len(v) == 3 and all(isinstance(i, int) for i in v) else v)
                  for k, v in spec.items() if k != "dasar"})
     base.setdefault("skala", 1.0)
@@ -513,6 +516,9 @@ class Tokoh:
                     y1 = SHOULDER_Y + (HIP_Y - SHOULDER_Y) * (k + 1) / n
                     c.poly(TT([(-TORSO_W / 2 + 2, y0 + (2 if k == 0 else 0)), (TORSO_W / 2 - 2, y0 + (2 if k == 0 else 0)), (TORSO_W / 2 - 2, y1 - (2 if k == n - 2 else 0)), (-TORSO_W / 2 + 2, y1 - (2 if k == n - 2 else 0))]), kemeja2)
             c.poly(TT(_cham(torso, 9)), None, ow * .8, gelap(kemeja2, .30))
+        if p.get("component_uniform"):
+            from character_creator import draw_component
+            draw_component(c,p,T,s,"component_uniform","front")
         if p.get("tank"):            # tank top: pita kulit di atas dada (bahu terbuka)
             c.poly(TT(_cham([(-TORSO_W / 2, SHOULDER_Y), (TORSO_W / 2, SHOULDER_Y), (TORSO_W / 2, SHOULDER_Y + 20), (-TORSO_W / 2, SHOULDER_Y + 20)], 3)), skin, ow, OUT)
         if p.get("hati_dada"):       # hati putih di dada (pengganti logo)
@@ -876,6 +882,10 @@ class Tokoh:
             sway = st.get("bag_sway", 0)
             c.line(HH([(face_rx + 6, 14), (face_rx + 8 + sway, 66)]), (206, 210, 222), 2.6 * s, False)
             c.poly(HH(_star(face_rx + 8 + sway, 74, 8, 0)), (214, 218, 228), ow * .5, OUT)
+        if p.get("component_hair") or p.get("component_face"):
+            from character_creator import draw_component
+            draw_component(c,p,H,s,"component_hair","front")
+            draw_component(c,p,H,s,"component_face","front")
         # topi/peci
         if p.get("peci"):
             c.poly(HH([(-78, -72), (-70, -118), (0, -130), (70, -118), (78, -72), (0, -58)]), HITAM, ow, OUT)

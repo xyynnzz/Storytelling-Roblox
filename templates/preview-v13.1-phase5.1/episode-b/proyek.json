@@ -1,0 +1,724 @@
+{
+  "judul": "Undangan Desa — Episode B",
+  "ukuran": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "world_scale": "v13.1-r2",
+  "physics_mode": "v13",
+  "animasi": "v13.1",
+  "interaction_quality": "v13.1",
+  "audio_mode": "v12",
+  "audio_v12": {
+    "voiceover_mode": "preview",
+    "provider": "local",
+    "voices": {
+      "CHR_KALONGAWI_PAK_DARMA_001": {
+        "voice_id": "CHR_KALONGAWI_PAK_DARMA_001-voice",
+        "identity_status": "temporary",
+        "gender": "male",
+        "language": "id-ID",
+        "accent": "Indonesia natural",
+        "texture": "Suara dewasa mantap dan hangat",
+        "personality": "Hangat dan tegas",
+        "style": "Percakapan sehari-hari",
+        "intonation": "Ikuti tujuan dialog",
+        "pitch": 45,
+        "tempo": 141,
+        "address": {},
+        "word_choice": "Bahasa Indonesia natural",
+        "pronunciation": {},
+        "emotional_range": [
+          "neutral",
+          "happy",
+          "sad",
+          "angry",
+          "surprised",
+          "confused",
+          "sarcastic"
+        ],
+        "provider": {
+          "local": {
+            "voice": "id"
+          }
+        }
+      }
+    }
+  },
+  "comic_fx": {
+    "style": "standard"
+  },
+  "musik": "auto",
+  "vol_musik": 0.17,
+  "fade_masuk": 0,
+  "fade_keluar": 0,
+  "adegan": [
+    {
+      "id": "alias",
+      "durasi": 3,
+      "latar": "cafe_game",
+      "tokoh": [
+        {
+          "id": "CHR_KALONGAWI_PAK_DARMA_001",
+          "x": 0,
+          "y": 110,
+          "hadap": "depan",
+          "aksi": [],
+          "arm_rig": "v13.1-r2"
+        }
+      ],
+      "dialogue": [],
+      "genre": "comedy",
+      "opsi": {
+        "furniture_backdrop": false,
+        "crowd": false
+      },
+      "kamera": {
+        "awal": {
+          "x": 0,
+          "y": -152,
+          "z": 1.19
+        },
+        "auto_follow": false,
+        "hidup": false,
+        "physics_beats": false
+      },
+      "transisi": {
+        "jenis": "potong"
+      }
+    },
+    {
+      "id": "wardrobe",
+      "durasi": 3,
+      "latar": "cafe_game",
+      "tokoh": [
+        {
+          "id": "CHR_KALONGAWI_PAK_DARMA_001-formal",
+          "x": 0,
+          "y": 110,
+          "hadap": "depan",
+          "aksi": [],
+          "arm_rig": "v13.1-r2"
+        }
+      ],
+      "dialogue": [],
+      "genre": "comedy",
+      "opsi": {
+        "furniture_backdrop": false,
+        "crowd": false
+      },
+      "kamera": {
+        "awal": {
+          "x": 0,
+          "y": -152,
+          "z": 1.19
+        },
+        "auto_follow": false,
+        "hidup": false,
+        "physics_beats": false
+      },
+      "transisi": {
+        "jenis": "potong"
+      }
+    }
+  ],
+  "tokoh": {
+    "CHR_KALONGAWI_PAK_DARMA_001": {
+      "dasar": "classic_generated",
+      "nama": "Pak Darma",
+      "jk": "l",
+      "kulit": "kuning_langsat",
+      "rambut": "rapi",
+      "rambut_warna": [
+        38,
+        34,
+        39
+      ],
+      "mata_warna": [
+        52,
+        41,
+        49
+      ],
+      "bulu_mata": false,
+      "skala": 1.07,
+      "kemeja": [
+        99,
+        58,
+        57
+      ],
+      "lengan": "panjang",
+      "bawah": "celana",
+      "bawah_warna": [
+        55,
+        55,
+        73
+      ],
+      "sepatu": [
+        56,
+        50,
+        63
+      ],
+      "krah": false,
+      "kancing": false,
+      "peci": true,
+      "kumis": true,
+      "component_uniform": {
+        "front": [
+          {
+            "shape": "polygon",
+            "coords": [
+              -48,
+              -274,
+              -40,
+              -267,
+              -48,
+              -260,
+              -56,
+              -267
+            ],
+            "color": [
+              225,
+              177,
+              118
+            ]
+          },
+          {
+            "shape": "polygon",
+            "coords": [
+              -16,
+              -274,
+              -8,
+              -267,
+              -16,
+              -260,
+              -24,
+              -267
+            ],
+            "color": [
+              225,
+              177,
+              118
+            ]
+          },
+          {
+            "shape": "polygon",
+            "coords": [
+              16,
+              -274,
+              24,
+              -267,
+              16,
+              -260,
+              8,
+              -267
+            ],
+            "color": [
+              225,
+              177,
+              118
+            ]
+          },
+          {
+            "shape": "polygon",
+            "coords": [
+              48,
+              -274,
+              56,
+              -267,
+              48,
+              -260,
+              40,
+              -267
+            ],
+            "color": [
+              225,
+              177,
+              118
+            ]
+          },
+          {
+            "shape": "polygon",
+            "coords": [
+              -48,
+              -247,
+              -40,
+              -240,
+              -48,
+              -233,
+              -56,
+              -240
+            ],
+            "color": [
+              225,
+              177,
+              118
+            ]
+          },
+          {
+            "shape": "polygon",
+            "coords": [
+              -16,
+              -247,
+              -8,
+              -240,
+              -16,
+              -233,
+              -24,
+              -240
+            ],
+            "color": [
+              225,
+              177,
+              118
+            ]
+          },
+          {
+            "shape": "polygon",
+            "coords": [
+              16,
+              -247,
+              24,
+              -240,
+              16,
+              -233,
+              8,
+              -240
+            ],
+            "color": [
+              225,
+              177,
+              118
+            ]
+          },
+          {
+            "shape": "polygon",
+            "coords": [
+              48,
+              -247,
+              56,
+              -240,
+              48,
+              -233,
+              40,
+              -240
+            ],
+            "color": [
+              225,
+              177,
+              118
+            ]
+          },
+          {
+            "shape": "polygon",
+            "coords": [
+              -48,
+              -220,
+              -40,
+              -213,
+              -48,
+              -206,
+              -56,
+              -213
+            ],
+            "color": [
+              225,
+              177,
+              118
+            ]
+          },
+          {
+            "shape": "polygon",
+            "coords": [
+              -16,
+              -220,
+              -8,
+              -213,
+              -16,
+              -206,
+              -24,
+              -213
+            ],
+            "color": [
+              225,
+              177,
+              118
+            ]
+          },
+          {
+            "shape": "polygon",
+            "coords": [
+              16,
+              -220,
+              24,
+              -213,
+              16,
+              -206,
+              8,
+              -213
+            ],
+            "color": [
+              225,
+              177,
+              118
+            ]
+          },
+          {
+            "shape": "polygon",
+            "coords": [
+              48,
+              -220,
+              56,
+              -213,
+              48,
+              -206,
+              40,
+              -213
+            ],
+            "color": [
+              225,
+              177,
+              118
+            ]
+          },
+          {
+            "shape": "polygon",
+            "coords": [
+              -48,
+              -193,
+              -40,
+              -186,
+              -48,
+              -179,
+              -56,
+              -186
+            ],
+            "color": [
+              225,
+              177,
+              118
+            ]
+          },
+          {
+            "shape": "polygon",
+            "coords": [
+              -16,
+              -193,
+              -8,
+              -186,
+              -16,
+              -179,
+              -24,
+              -186
+            ],
+            "color": [
+              225,
+              177,
+              118
+            ]
+          },
+          {
+            "shape": "polygon",
+            "coords": [
+              16,
+              -193,
+              24,
+              -186,
+              16,
+              -179,
+              8,
+              -186
+            ],
+            "color": [
+              225,
+              177,
+              118
+            ]
+          },
+          {
+            "shape": "polygon",
+            "coords": [
+              48,
+              -193,
+              56,
+              -186,
+              48,
+              -179,
+              40,
+              -186
+            ],
+            "color": [
+              225,
+              177,
+              118
+            ]
+          }
+        ],
+        "side": [
+          {
+            "shape": "polygon",
+            "coords": [
+              -25,
+              -274,
+              -17,
+              -267,
+              -25,
+              -260,
+              -33,
+              -267
+            ],
+            "color": [
+              225,
+              177,
+              118
+            ]
+          },
+          {
+            "shape": "polygon",
+            "coords": [
+              5,
+              -274,
+              13,
+              -267,
+              5,
+              -260,
+              -3,
+              -267
+            ],
+            "color": [
+              225,
+              177,
+              118
+            ]
+          },
+          {
+            "shape": "polygon",
+            "coords": [
+              31,
+              -274,
+              39,
+              -267,
+              31,
+              -260,
+              23,
+              -267
+            ],
+            "color": [
+              225,
+              177,
+              118
+            ]
+          },
+          {
+            "shape": "polygon",
+            "coords": [
+              -25,
+              -247,
+              -17,
+              -240,
+              -25,
+              -233,
+              -33,
+              -240
+            ],
+            "color": [
+              225,
+              177,
+              118
+            ]
+          },
+          {
+            "shape": "polygon",
+            "coords": [
+              5,
+              -247,
+              13,
+              -240,
+              5,
+              -233,
+              -3,
+              -240
+            ],
+            "color": [
+              225,
+              177,
+              118
+            ]
+          },
+          {
+            "shape": "polygon",
+            "coords": [
+              31,
+              -247,
+              39,
+              -240,
+              31,
+              -233,
+              23,
+              -240
+            ],
+            "color": [
+              225,
+              177,
+              118
+            ]
+          },
+          {
+            "shape": "polygon",
+            "coords": [
+              -25,
+              -220,
+              -17,
+              -213,
+              -25,
+              -206,
+              -33,
+              -213
+            ],
+            "color": [
+              225,
+              177,
+              118
+            ]
+          },
+          {
+            "shape": "polygon",
+            "coords": [
+              5,
+              -220,
+              13,
+              -213,
+              5,
+              -206,
+              -3,
+              -213
+            ],
+            "color": [
+              225,
+              177,
+              118
+            ]
+          },
+          {
+            "shape": "polygon",
+            "coords": [
+              31,
+              -220,
+              39,
+              -213,
+              31,
+              -206,
+              23,
+              -213
+            ],
+            "color": [
+              225,
+              177,
+              118
+            ]
+          },
+          {
+            "shape": "polygon",
+            "coords": [
+              -25,
+              -193,
+              -17,
+              -186,
+              -25,
+              -179,
+              -33,
+              -186
+            ],
+            "color": [
+              225,
+              177,
+              118
+            ]
+          },
+          {
+            "shape": "polygon",
+            "coords": [
+              5,
+              -193,
+              13,
+              -186,
+              5,
+              -179,
+              -3,
+              -186
+            ],
+            "color": [
+              225,
+              177,
+              118
+            ]
+          },
+          {
+            "shape": "polygon",
+            "coords": [
+              31,
+              -193,
+              39,
+              -186,
+              31,
+              -179,
+              23,
+              -186
+            ],
+            "color": [
+              225,
+              177,
+              118
+            ]
+          }
+        ]
+      }
+    },
+    "CHR_KALONGAWI_PAK_DARMA_001-formal": {
+      "dasar": "classic_generated",
+      "nama": "Pak Darma",
+      "jk": "l",
+      "kulit": "kuning_langsat",
+      "rambut": "rapi",
+      "rambut_warna": [
+        38,
+        34,
+        39
+      ],
+      "mata_warna": [
+        52,
+        41,
+        49
+      ],
+      "bulu_mata": false,
+      "skala": 1.07,
+      "kemeja": [
+        48,
+        85,
+        132
+      ],
+      "lengan": "panjang",
+      "bawah": "celana",
+      "bawah_warna": [
+        40,
+        45,
+        60
+      ],
+      "sepatu": [
+        56,
+        50,
+        63
+      ],
+      "krah": false,
+      "kancing": false,
+      "peci": true,
+      "kumis": true,
+      "component_uniform": null
+    }
+  },
+  "character_bindings": {
+    "CHR_KALONGAWI_PAK_DARMA_001": "CHR_KALONGAWI_PAK_DARMA_001",
+    "CHR_KALONGAWI_PAK_DARMA_001-formal": "CHR_KALONGAWI_PAK_DARMA_001"
+  },
+  "arm_rig": "v13.1-r2"
+}

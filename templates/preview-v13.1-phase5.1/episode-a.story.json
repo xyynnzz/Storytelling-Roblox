@@ -1,0 +1,456 @@
+{
+  "judul": "Undangan Desa — demo sementara",
+  "ukuran": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "world_scale": "v13.1-r2",
+  "physics_mode": "v13",
+  "animasi": "v13.1",
+  "interaction_quality": "v13.1",
+  "audio_mode": "v12",
+  "audio_v12": {
+    "voiceover_mode": "preview",
+    "provider": "local"
+  },
+  "comic_fx": {
+    "style": "standard"
+  },
+  "musik": "auto",
+  "vol_musik": 0.17,
+  "fade_masuk": 0,
+  "fade_keluar": 0,
+  "character_creator": {
+    "series_id": "KALONGAWI",
+    "episode_id": "episode-a",
+    "briefs": {
+      "Pak Darma": {
+        "name": "Pak Darma",
+        "aliases": [
+          "Darma",
+          "Pak Kades",
+          "Kepala Desa"
+        ],
+        "category": "recurring",
+        "age_group": "adult",
+        "gender": "male",
+        "job": "Kepala desa",
+        "role": "Memberi tugas pada rombongan",
+        "personality": "Hangat dan tegas",
+        "height": "tall",
+        "method": "original",
+        "components": [
+          "batik"
+        ],
+        "design": {
+          "peci": true,
+          "kumis": true,
+          "rambut": "rapi",
+          "kemeja": [
+            99,
+            58,
+            57
+          ],
+          "bawah_warna": [
+            55,
+            55,
+            73
+          ]
+        },
+        "outfits": {
+          "formal": {
+            "kemeja": [
+              48,
+              85,
+              132
+            ],
+            "component_uniform": null,
+            "bawah_warna": [
+              40,
+              45,
+              60
+            ]
+          }
+        },
+        "voice": {
+          "tempo": 141,
+          "texture": "Suara dewasa mantap dan hangat"
+        }
+      },
+      "Mbah Sari": {
+        "name": "Mbah Sari",
+        "category": "supporting",
+        "age_group": "senior",
+        "gender": "female",
+        "height": "short",
+        "job": "Warga desa",
+        "role": "Mengamati persiapan",
+        "personality": "Santai dan jenaka",
+        "method": "original",
+        "components": [
+          "bun"
+        ],
+        "design": {
+          "rambut": "uban",
+          "kemeja": [
+            100,
+            90,
+            134
+          ],
+          "bawah": "rok",
+          "bawah_warna": [
+            76,
+            63,
+            103
+          ],
+          "kacamata": true
+        },
+        "voice": {
+          "tempo": 133,
+          "texture": "Suara lansia lembut dan jelas"
+        }
+      },
+      "Rian": {
+        "name": "Rian",
+        "category": "guest",
+        "age_group": "adult",
+        "gender": "male",
+        "job": "Mahasiswa",
+        "role": "Kurir undangan",
+        "personality": "Ceria dan sigap",
+        "method": "derivation",
+        "derive_from": "saka",
+        "design": {
+          "rambut": "jambul",
+          "ransel": [
+            66,
+            118,
+            149
+          ],
+          "kemeja": [
+            191,
+            108,
+            54
+          ],
+          "bawah_warna": [
+            40,
+            69,
+            85
+          ]
+        }
+      },
+      "Bu Rina": {
+        "name": "Bu Rina",
+        "category": "supporting",
+        "age_group": "adult",
+        "gender": "female",
+        "job": "Pemilik warung",
+        "role": "Menyiapkan jamuan",
+        "personality": "Ramah dan praktis",
+        "method": "modular",
+        "components": [
+          "apron"
+        ],
+        "design": {
+          "rambut": "kuncir",
+          "kemeja": [
+            99,
+            152,
+            120
+          ],
+          "bawah_warna": [
+            63,
+            80,
+            74
+          ]
+        }
+      },
+      "Pak Camat": {
+        "name": "Pak Camat",
+        "category": "guest",
+        "appearance_status": "mentioned"
+      }
+    }
+  },
+  "adegan": [
+    {
+      "id": "welcome",
+      "durasi": 5.8,
+      "latar": "cafe_game",
+      "tokoh": [
+        {
+          "id": "Pak Darma",
+          "x": -250,
+          "y": 110,
+          "hadap": "kanan",
+          "aksi": [
+            {
+              "t": 0.3,
+              "pose": "lambai"
+            }
+          ]
+        },
+        {
+          "id": "saka",
+          "x": 480,
+          "y": 110,
+          "hadap": "kiri",
+          "aksi": []
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "welcome",
+          "speaker": "Pak Darma",
+          "start": 0.68,
+          "text": "Selamat datang, Saka.",
+          "emotion": "happy"
+        },
+        {
+          "id": "ask",
+          "speaker": "saka",
+          "start": 3.42,
+          "text": "Pak Camat datang?",
+          "emotion": "confused"
+        }
+      ],
+      "genre": "comedy",
+      "opsi": {
+        "furniture_backdrop": false,
+        "crowd": false
+      },
+      "kamera": {
+        "awal": {
+          "x": 0,
+          "y": -152,
+          "z": 1.19
+        },
+        "auto_follow": false,
+        "hidup": false,
+        "physics_beats": false
+      },
+      "transisi": {
+        "jenis": "potong"
+      },
+      "teks": [
+        {
+          "t": 0.1,
+          "sampai": 2.6,
+          "isi": "Suara demo sementara",
+          "gaya": "kapsul",
+          "ukuran": 25,
+          "posisi": [
+            0.78,
+            0.13
+          ]
+        }
+      ]
+    },
+    {
+      "id": "delivery",
+      "durasi": 5.8,
+      "latar": "cafe_game",
+      "tokoh": [
+        {
+          "id": "Rian",
+          "x": -630,
+          "y": 110,
+          "hadap": "kanan",
+          "aksi": [
+            {
+              "t": 0.23,
+              "ke_x": -160,
+              "durasi": 1.56,
+              "gaya": "jalan"
+            },
+            {
+              "t": 2.85,
+              "pose": "lambai"
+            }
+          ]
+        },
+        {
+          "id": "dreams",
+          "x": 465,
+          "y": 110,
+          "hadap": "kiri",
+          "aksi": []
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "rian",
+          "speaker": "Rian",
+          "start": 2.02,
+          "text": "Undangannya sudah siap!",
+          "emotion": "excited"
+        },
+        {
+          "id": "dreams",
+          "speaker": "dreams",
+          "start": 4.26,
+          "text": "Mantap!",
+          "emotion": "happy"
+        }
+      ],
+      "genre": "comedy",
+      "opsi": {
+        "furniture_backdrop": false,
+        "crowd": false
+      },
+      "kamera": {
+        "awal": {
+          "x": 0,
+          "y": -152,
+          "z": 1.19
+        },
+        "auto_follow": false,
+        "hidup": false,
+        "physics_beats": false
+      },
+      "transisi": {
+        "jenis": "potong"
+      }
+    },
+    {
+      "id": "rest",
+      "durasi": 6.2,
+      "latar": "cafe_game",
+      "tokoh": [
+        {
+          "id": "Mbah Sari",
+          "x": -385,
+          "y": 110,
+          "hadap": "kanan",
+          "aksi": []
+        },
+        {
+          "id": "nuy",
+          "x": 420,
+          "y": 110,
+          "hadap": "kiri",
+          "aksi": []
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "sari",
+          "speaker": "Mbah Sari",
+          "start": 2.04,
+          "text": "Mbah duduk sini, ya.",
+          "emotion": "happy"
+        },
+        {
+          "id": "nuy",
+          "speaker": "nuy",
+          "start": 4.33,
+          "text": "Silakan, Mbah.",
+          "emotion": "neutral"
+        }
+      ],
+      "genre": "comedy",
+      "opsi": {
+        "furniture_backdrop": false,
+        "crowd": false
+      },
+      "kamera": {
+        "awal": {
+          "x": 0,
+          "y": -152,
+          "z": 1.19
+        },
+        "auto_follow": false,
+        "hidup": false,
+        "physics_beats": false
+      },
+      "transisi": {
+        "jenis": "potong"
+      },
+      "benda": [
+        {
+          "id": "chair",
+          "jenis": "kursi",
+          "x": -205,
+          "y": 110,
+          "tetap": true,
+          "lapis": "belakang"
+        }
+      ],
+      "actions": [
+        {
+          "id": "sit",
+          "actor": "Mbah Sari",
+          "action": "sit",
+          "target": "chair",
+          "start": 0.25,
+          "duration": 0.65
+        }
+      ]
+    },
+    {
+      "id": "warung",
+      "durasi": 6.1,
+      "latar": "cafe_game",
+      "tokoh": [
+        {
+          "id": "Bu Rina",
+          "x": -233,
+          "y": 110,
+          "hadap": "kanan",
+          "aksi": [
+            {
+              "t": 0.55,
+              "pose": "bicara_aktif"
+            },
+            {
+              "t": 3.12,
+              "pose": "tunjuk"
+            }
+          ]
+        },
+        {
+          "id": "vanesa",
+          "x": 450,
+          "y": 110,
+          "hadap": "kiri",
+          "aksi": []
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "rina",
+          "speaker": "Bu Rina",
+          "start": 0.75,
+          "text": "Aha! Jamuan sudah siap.",
+          "emotion": "happy"
+        },
+        {
+          "id": "vanesa",
+          "speaker": "vanesa",
+          "start": 3.93,
+          "text": "Nah, ini baru rapat.",
+          "emotion": "sarcastic"
+        }
+      ],
+      "genre": "comedy",
+      "opsi": {
+        "furniture_backdrop": false,
+        "crowd": false
+      },
+      "kamera": {
+        "awal": {
+          "x": 0,
+          "y": -152,
+          "z": 1.19
+        },
+        "auto_follow": false,
+        "hidup": false,
+        "physics_beats": false
+      },
+      "transisi": {
+        "jenis": "potong"
+      }
+    }
+  ]
+}

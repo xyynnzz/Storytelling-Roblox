@@ -1,0 +1,100 @@
+{
+  "judul": "Undangan Desa — Episode B",
+  "ukuran": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "world_scale": "v13.1-r2",
+  "physics_mode": "v13",
+  "animasi": "v13.1",
+  "interaction_quality": "v13.1",
+  "audio_mode": "v12",
+  "audio_v12": {
+    "voiceover_mode": "preview",
+    "provider": "local"
+  },
+  "comic_fx": {
+    "style": "standard"
+  },
+  "musik": "auto",
+  "vol_musik": 0.17,
+  "fade_masuk": 0,
+  "fade_keluar": 0,
+  "character_creator": {
+    "series_id": "KALONGAWI",
+    "episode_id": "episode-b"
+  },
+  "adegan": [
+    {
+      "id": "alias",
+      "durasi": 3,
+      "latar": "cafe_game",
+      "tokoh": [
+        {
+          "id": "Pak Kades",
+          "x": 0,
+          "y": 110,
+          "hadap": "depan",
+          "aksi": []
+        }
+      ],
+      "dialogue": [],
+      "genre": "comedy",
+      "opsi": {
+        "furniture_backdrop": false,
+        "crowd": false
+      },
+      "kamera": {
+        "awal": {
+          "x": 0,
+          "y": -152,
+          "z": 1.19
+        },
+        "auto_follow": false,
+        "hidup": false,
+        "physics_beats": false
+      },
+      "transisi": {
+        "jenis": "potong"
+      }
+    },
+    {
+      "id": "wardrobe",
+      "durasi": 3,
+      "latar": "cafe_game",
+      "tokoh": [
+        {
+          "id": "Kepala Desa",
+          "x": 0,
+          "y": 110,
+          "hadap": "depan",
+          "aksi": [],
+          "character": {
+            "ref": "Kepala Desa",
+            "outfit": "formal"
+          }
+        }
+      ],
+      "dialogue": [],
+      "genre": "comedy",
+      "opsi": {
+        "furniture_backdrop": false,
+        "crowd": false
+      },
+      "kamera": {
+        "awal": {
+          "x": 0,
+          "y": -152,
+          "z": 1.19
+        },
+        "auto_follow": false,
+        "hidup": false,
+        "physics_beats": false
+      },
+      "transisi": {
+        "jenis": "potong"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1229 @@
+{
+  "judul": "Undangan Desa — demo sementara",
+  "ukuran": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "world_scale": "v13.1-r2",
+  "physics_mode": "v13",
+  "animasi": "v13.1",
+  "interaction_quality": "v13.1",
+  "audio_mode": "v12",
+  "audio_v12": {
+    "voiceover_mode": "preview",
+    "provider": "local",
+    "voices": {
+      "CHR_KALONGAWI_PAK_DARMA_001": {
+        "voice_id": "CHR_KALONGAWI_PAK_DARMA_001-voice",
+        "identity_status": "temporary",
+        "gender": "male",
+        "language": "id-ID",
+        "accent": "Indonesia natural",
+        "texture": "Suara dewasa mantap dan hangat",
+        "personality": "Hangat dan tegas",
+        "style": "Percakapan sehari-hari",
+        "intonation": "Ikuti tujuan dialog",
+        "pitch": 45,
+        "tempo": 141,
+        "address": {},
+        "word_choice": "Bahasa Indonesia natural",
+        "pronunciation": {},
+        "emotional_range": [
+          "neutral",
+          "happy",
+          "sad",
+          "angry",
+          "surprised",
+          "confused",
+          "sarcastic"
+        ],
+        "provider": {
+          "local": {
+            "voice": "id"
+          }
+        }
+      },
+      "CHR_KALONGAWI_RIAN_001": {
+        "voice_id": "CHR_KALONGAWI_RIAN_001-voice",
+        "identity_status": "temporary",
+        "gender": "male",
+        "language": "id-ID",
+        "accent": "Indonesia natural",
+        "texture": "Suara natural yang jelas",
+        "personality": "Ceria dan sigap",
+        "style": "Percakapan sehari-hari",
+        "intonation": "Ikuti tujuan dialog",
+        "pitch": 45,
+        "tempo": 154,
+        "address": {},
+        "word_choice": "Bahasa Indonesia natural",
+        "pronunciation": {},
+        "emotional_range": [
+          "neutral",
+          "happy",
+          "sad",
+          "angry",
+          "surprised",
+          "confused",
+          "sarcastic"
+        ],
+        "provider": {
+          "local": {
+            "voice": "id"
+          }
+        }
+      },
+      "CHR_KALONGAWI_MBAH_SARI_001": {
+        "voice_id": "CHR_KALONGAWI_MBAH_SARI_001-voice",
+        "identity_status": "temporary",
+        "gender": "female",
+        "language": "id-ID",
+        "accent": "Indonesia natural",
+        "texture": "Suara lansia lembut dan jelas",
+        "personality": "Santai dan jenaka",
+        "style": "Percakapan sehari-hari",
+        "intonation": "Ikuti tujuan dialog",
+        "pitch": 56,
+        "tempo": 133,
+        "address": {},
+        "word_choice": "Bahasa Indonesia natural",
+        "pronunciation": {},
+        "emotional_range": [
+          "neutral",
+          "happy",
+          "sad",
+          "angry",
+          "surprised",
+          "confused",
+          "sarcastic"
+        ],
+        "provider": {
+          "local": {
+            "voice": "id"
+          }
+        }
+      },
+      "CHR_KALONGAWI_BU_RINA_001": {
+        "voice_id": "CHR_KALONGAWI_BU_RINA_001-voice",
+        "identity_status": "temporary",
+        "gender": "female",
+        "language": "id-ID",
+        "accent": "Indonesia natural",
+        "texture": "Suara natural yang jelas",
+        "personality": "Ramah dan praktis",
+        "style": "Percakapan sehari-hari",
+        "intonation": "Ikuti tujuan dialog",
+        "pitch": 56,
+        "tempo": 154,
+        "address": {},
+        "word_choice": "Bahasa Indonesia natural",
+        "pronunciation": {},
+        "emotional_range": [
+          "neutral",
+          "happy",
+          "sad",
+          "angry",
+          "surprised",
+          "confused",
+          "sarcastic"
+        ],
+        "provider": {
+          "local": {
+            "voice": "id"
+          }
+        }
+      }
+    }
+  },
+  "comic_fx": {
+    "style": "standard"
+  },
+  "musik": "auto",
+  "vol_musik": 0.17,
+  "fade_masuk": 0,
+  "fade_keluar": 0,
+  "adegan": [
+    {
+      "id": "welcome",
+      "durasi": 5.8,
+      "latar": "cafe_game",
+      "tokoh": [
+        {
+          "id": "CHR_KALONGAWI_PAK_DARMA_001",
+          "x": -250,
+          "y": 110,
+          "hadap": "kanan",
+          "aksi": [
+            {
+              "t": 0.3,
+              "pose": "lambai"
+            }
+          ],
+          "arm_rig": "v13.1-r2"
+        },
+        {
+          "id": "saka",
+          "x": 480,
+          "y": 110,
+          "hadap": "kiri",
+          "aksi": []
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "welcome",
+          "speaker": "CHR_KALONGAWI_PAK_DARMA_001",
+          "start": 0.68,
+          "text": "Selamat datang, Saka.",
+          "emotion": "happy",
+          "character_id": "CHR_KALONGAWI_PAK_DARMA_001",
+          "voice": "CHR_KALONGAWI_PAK_DARMA_001",
+          "speaker_label": "Pak Darma"
+        },
+        {
+          "id": "ask",
+          "speaker": "saka",
+          "start": 3.42,
+          "text": "Pak Camat datang?",
+          "emotion": "confused"
+        }
+      ],
+      "genre": "comedy",
+      "opsi": {
+        "furniture_backdrop": false,
+        "crowd": false
+      },
+      "kamera": {
+        "awal": {
+          "x": 0,
+          "y": -152,
+          "z": 1.19
+        },
+        "auto_follow": false,
+        "hidup": false,
+        "physics_beats": false
+      },
+      "transisi": {
+        "jenis": "potong"
+      },
+      "teks": [
+        {
+          "t": 0.1,
+          "sampai": 2.6,
+          "isi": "Suara demo sementara",
+          "gaya": "kapsul",
+          "ukuran": 25,
+          "posisi": [
+            0.78,
+            0.13
+          ]
+        }
+      ]
+    },
+    {
+      "id": "delivery",
+      "durasi": 5.8,
+      "latar": "cafe_game",
+      "tokoh": [
+        {
+          "id": "CHR_KALONGAWI_RIAN_001",
+          "x": -630,
+          "y": 110,
+          "hadap": "kanan",
+          "aksi": [
+            {
+              "t": 0.23,
+              "ke_x": -160,
+              "durasi": 1.56,
+              "gaya": "jalan"
+            },
+            {
+              "t": 2.85,
+              "pose": "lambai"
+            }
+          ],
+          "arm_rig": "v13.1-r2"
+        },
+        {
+          "id": "dreams",
+          "x": 465,
+          "y": 110,
+          "hadap": "kiri",
+          "aksi": []
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "rian",
+          "speaker": "CHR_KALONGAWI_RIAN_001",
+          "start": 2.02,
+          "text": "Undangannya sudah siap!",
+          "emotion": "excited",
+          "character_id": "CHR_KALONGAWI_RIAN_001",
+          "voice": "CHR_KALONGAWI_RIAN_001",
+          "speaker_label": "Rian"
+        },
+        {
+          "id": "dreams",
+          "speaker": "dreams",
+          "start": 4.26,
+          "text": "Mantap!",
+          "emotion": "happy"
+        }
+      ],
+      "genre": "comedy",
+      "opsi": {
+        "furniture_backdrop": false,
+        "crowd": false
+      },
+      "kamera": {
+        "awal": {
+          "x": 0,
+          "y": -152,
+          "z": 1.19
+        },
+        "auto_follow": false,
+        "hidup": false,
+        "physics_beats": false
+      },
+      "transisi": {
+        "jenis": "potong"
+      }
+    },
+    {
+      "id": "rest",
+      "durasi": 6.2,
+      "latar": "cafe_game",
+      "tokoh": [
+        {
+          "id": "CHR_KALONGAWI_MBAH_SARI_001",
+          "x": -385,
+          "y": 110,
+          "hadap": "kanan",
+          "aksi": [],
+          "arm_rig": "v13.1-r2"
+        },
+        {
+          "id": "nuy",
+          "x": 420,
+          "y": 110,
+          "hadap": "kiri",
+          "aksi": []
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "sari",
+          "speaker": "CHR_KALONGAWI_MBAH_SARI_001",
+          "start": 2.04,
+          "text": "Mbah duduk sini, ya.",
+          "emotion": "happy",
+          "character_id": "CHR_KALONGAWI_MBAH_SARI_001",
+          "voice": "CHR_KALONGAWI_MBAH_SARI_001",
+          "speaker_label": "Mbah Sari"
+        },
+        {
+          "id": "nuy",
+          "speaker": "nuy",
+          "start": 4.33,
+          "text": "Silakan, Mbah.",
+          "emotion": "neutral"
+        }
+      ],
+      "genre": "comedy",
+      "opsi": {
+        "furniture_backdrop": false,
+        "crowd": false
+      },
+      "kamera": {
+        "awal": {
+          "x": 0,
+          "y": -152,
+          "z": 1.19
+        },
+        "auto_follow": false,
+        "hidup": false,
+        "physics_beats": false
+      },
+      "transisi": {
+        "jenis": "potong"
+      },
+      "benda": [
+        {
+          "id": "chair",
+          "jenis": "kursi",
+          "x": -205,
+          "y": 110,
+          "tetap": true,
+          "lapis": "belakang"
+        }
+      ],
+      "actions": [
+        {
+          "id": "sit",
+          "actor": "CHR_KALONGAWI_MBAH_SARI_001",
+          "action": "sit",
+          "target": "chair",
+          "start": 0.25,
+          "duration": 0.65
+        }
+      ]
+    },
+    {
+      "id": "warung",
+      "durasi": 6.1,
+      "latar": "cafe_game",
+      "tokoh": [
+        {
+          "id": "CHR_KALONGAWI_BU_RINA_001",
+          "x": -233,
+          "y": 110,
+          "hadap": "kanan",
+          "aksi": [
+            {
+              "t": 0.55,
+              "pose": "bicara_aktif"
+            },
+            {
+              "t": 3.12,
+              "pose": "tunjuk"
+            }
+          ],
+          "arm_rig": "v13.1-r2"
+        },
+        {
+          "id": "vanesa",
+          "x": 450,
+          "y": 110,
+          "hadap": "kiri",
+          "aksi": []
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "rina",
+          "speaker": "CHR_KALONGAWI_BU_RINA_001",
+          "start": 0.75,
+          "text": "Aha! Jamuan sudah siap.",
+          "emotion": "happy",
+          "character_id": "CHR_KALONGAWI_BU_RINA_001",
+          "voice": "CHR_KALONGAWI_BU_RINA_001",
+          "speaker_label": "Bu Rina"
+        },
+        {
+          "id": "vanesa",
+          "speaker": "vanesa",
+          "start": 3.93,
+          "text": "Nah, ini baru rapat.",
+          "emotion": "sarcastic"
+        }
+      ],
+      "genre": "comedy",
+      "opsi": {
+        "furniture_backdrop": false,
+        "crowd": false
+      },
+      "kamera": {
+        "awal": {
+          "x": 0,
+          "y": -152,
+          "z": 1.19
+        },
+        "auto_follow": false,
+        "hidup": false,
+        "physics_beats": false
+      },
+      "transisi": {
+        "jenis": "potong"
+      }
+    }
+  ],
+  "tokoh": {
+    "CHR_KALONGAWI_PAK_DARMA_001": {
+      "dasar": "classic_generated",
+      "nama": "Pak Darma",
+      "jk": "l",
+      "kulit": "kuning_langsat",
+      "rambut": "rapi",
+      "rambut_warna": [
+        38,
+        34,
+        39
+      ],
+      "mata_warna": [
+        52,
+        41,
+        49
+      ],
+      "bulu_mata": false,
+      "skala": 1.07,
+      "kemeja": [
+        99,
+        58,
+        57
+      ],
+      "lengan": "panjang",
+      "bawah": "celana",
+      "bawah_warna": [
+        55,
+        55,
+        73
+      ],
+      "sepatu": [
+        56,
+        50,
+        63
+      ],
+      "krah": false,
+      "kancing": false,
+      "peci": true,
+      "kumis": true,
+      "component_uniform": {
+        "front": [
+          {
+            "shape": "polygon",
+            "coords": [
+              -48,
+              -274,
+              -40,
+              -267,
+              -48,
+              -260,
+              -56,
+              -267
+            ],
+            "color": [
+              225,
+              177,
+              118
+            ]
+          },
+          {
+            "shape": "polygon",
+            "coords": [
+              -16,
+              -274,
+              -8,
+              -267,
+              -16,
+              -260,
+              -24,
+              -267
+            ],
+            "color": [
+              225,
+              177,
+              118
+            ]
+          },
+          {
+            "shape": "polygon",
+            "coords": [
+              16,
+              -274,
+              24,
+              -267,
+              16,
+              -260,
+              8,
+              -267
+            ],
+            "color": [
+              225,
+              177,
+              118
+            ]
+          },
+          {
+            "shape": "polygon",
+            "coords": [
+              48,
+              -274,
+              56,
+              -267,
+              48,
+              -260,
+              40,
+              -267
+            ],
+            "color": [
+              225,
+              177,
+              118
+            ]
+          },
+          {
+            "shape": "polygon",
+            "coords": [
+              -48,
+              -247,
+              -40,
+              -240,
+              -48,
+              -233,
+              -56,
+              -240
+            ],
+            "color": [
+              225,
+              177,
+              118
+            ]
+          },
+          {
+            "shape": "polygon",
+            "coords": [
+              -16,
+              -247,
+              -8,
+              -240,
+              -16,
+              -233,
+              -24,
+              -240
+            ],
+            "color": [
+              225,
+              177,
+              118
+            ]
+          },
+          {
+            "shape": "polygon",
+            "coords": [
+              16,
+              -247,
+              24,
+              -240,
+              16,
+              -233,
+              8,
+              -240
+            ],
+            "color": [
+              225,
+              177,
+              118
+            ]
+          },
+          {
+            "shape": "polygon",
+            "coords": [
+              48,
+              -247,
+              56,
+              -240,
+              48,
+              -233,
+              40,
+              -240
+            ],
+            "color": [
+              225,
+              177,
+              118
+            ]
+          },
+          {
+            "shape": "polygon",
+            "coords": [
+              -48,
+              -220,
+              -40,
+              -213,
+              -48,
+              -206,
+              -56,
+              -213
+            ],
+            "color": [
+              225,
+              177,
+              118
+            ]
+          },
+          {
+            "shape": "polygon",
+            "coords": [
+              -16,
+              -220,
+              -8,
+              -213,
+              -16,
+              -206,
+              -24,
+              -213
+            ],
+            "color": [
+              225,
+              177,
+              118
+            ]
+          },
+          {
+            "shape": "polygon",
+            "coords": [
+              16,
+              -220,
+              24,
+              -213,
+              16,
+              -206,
+              8,
+              -213
+            ],
+            "color": [
+              225,
+              177,
+              118
+            ]
+          },
+          {
+            "shape": "polygon",
+            "coords": [
+              48,
+              -220,
+              56,
+              -213,
+              48,
+              -206,
+              40,
+              -213
+            ],
+            "color": [
+              225,
+              177,
+              118
+            ]
+          },
+          {
+            "shape": "polygon",
+            "coords": [
+              -48,
+              -193,
+              -40,
+              -186,
+              -48,
+              -179,
+              -56,
+              -186
+            ],
+            "color": [
+              225,
+              177,
+              118
+            ]
+          },
+          {
+            "shape": "polygon",
+            "coords": [
+              -16,
+              -193,
+              -8,
+              -186,
+              -16,
+              -179,
+              -24,
+              -186
+            ],
+            "color": [
+              225,
+              177,
+              118
+            ]
+          },
+          {
+            "shape": "polygon",
+            "coords": [
+              16,
+              -193,
+              24,
+              -186,
+              16,
+              -179,
+              8,
+              -186
+            ],
+            "color": [
+              225,
+              177,
+              118
+            ]
+          },
+          {
+            "shape": "polygon",
+            "coords": [
+              48,
+              -193,
+              56,
+              -186,
+              48,
+              -179,
+              40,
+              -186
+            ],
+            "color": [
+              225,
+              177,
+              118
+            ]
+          }
+        ],
+        "side": [
+          {
+            "shape": "polygon",
+            "coords": [
+              -25,
+              -274,
+              -17,
+              -267,
+              -25,
+              -260,
+              -33,
+              -267
+            ],
+            "color": [
+              225,
+              177,
+              118
+            ]
+          },
+          {
+            "shape": "polygon",
+            "coords": [
+              5,
+              -274,
+              13,
+              -267,
+              5,
+              -260,
+              -3,
+              -267
+            ],
+            "color": [
+              225,
+              177,
+              118
+            ]
+          },
+          {
+            "shape": "polygon",
+            "coords": [
+              31,
+              -274,
+              39,
+              -267,
+              31,
+              -260,
+              23,
+              -267
+            ],
+            "color": [
+              225,
+              177,
+              118
+            ]
+          },
+          {
+            "shape": "polygon",
+            "coords": [
+              -25,
+              -247,
+              -17,
+              -240,
+              -25,
+              -233,
+              -33,
+              -240
+            ],
+            "color": [
+              225,
+              177,
+              118
+            ]
+          },
+          {
+            "shape": "polygon",
+            "coords": [
+              5,
+              -247,
+              13,
+              -240,
+              5,
+              -233,
+              -3,
+              -240
+            ],
+            "color": [
+              225,
+              177,
+              118
+            ]
+          },
+          {
+            "shape": "polygon",
+            "coords": [
+              31,
+              -247,
+              39,
+              -240,
+              31,
+              -233,
+              23,
+              -240
+            ],
+            "color": [
+              225,
+              177,
+              118
+            ]
+          },
+          {
+            "shape": "polygon",
+            "coords": [
+              -25,
+              -220,
+              -17,
+              -213,
+              -25,
+              -206,
+              -33,
+              -213
+            ],
+            "color": [
+              225,
+              177,
+              118
+            ]
+          },
+          {
+            "shape": "polygon",
+            "coords": [
+              5,
+              -220,
+              13,
+              -213,
+              5,
+              -206,
+              -3,
+              -213
+            ],
+            "color": [
+              225,
+              177,
+              118
+            ]
+          },
+          {
+            "shape": "polygon",
+            "coords": [
+              31,
+              -220,
+              39,
+              -213,
+              31,
+              -206,
+              23,
+              -213
+            ],
+            "color": [
+              225,
+              177,
+              118
+            ]
+          },
+          {
+            "shape": "polygon",
+            "coords": [
+              -25,
+              -193,
+              -17,
+              -186,
+              -25,
+              -179,
+              -33,
+              -186
+            ],
+            "color": [
+              225,
+              177,
+              118
+            ]
+          },
+          {
+            "shape": "polygon",
+            "coords": [
+              5,
+              -193,
+              13,
+              -186,
+              5,
+              -179,
+              -3,
+              -186
+            ],
+            "color": [
+              225,
+              177,
+              118
+            ]
+          },
+          {
+            "shape": "polygon",
+            "coords": [
+              31,
+              -193,
+              39,
+              -186,
+              31,
+              -179,
+              23,
+              -186
+            ],
+            "color": [
+              225,
+              177,
+              118
+            ]
+          }
+        ]
+      }
+    },
+    "CHR_KALONGAWI_RIAN_001": {
+      "dasar": "classic_generated",
+      "nama": "Rian",
+      "jk": "l",
+      "kulit": [
+        244,
+        210,
+        190
+      ],
+      "rambut": "jambul",
+      "rambut_warna": [
+        49,
+        40,
+        54
+      ],
+      "mata_warna": [
+        52,
+        41,
+        49
+      ],
+      "bulu_mata": false,
+      "skala": 1.0,
+      "kemeja": [
+        191,
+        108,
+        54
+      ],
+      "lengan": "panjang",
+      "bawah": "celana",
+      "bawah_warna": [
+        40,
+        69,
+        85
+      ],
+      "sepatu": [
+        56,
+        50,
+        63
+      ],
+      "krah": false,
+      "kancing": false,
+      "ransel": [
+        66,
+        118,
+        149
+      ]
+    },
+    "CHR_KALONGAWI_MBAH_SARI_001": {
+      "dasar": "classic_generated",
+      "nama": "Mbah Sari",
+      "jk": "p",
+      "kulit": "kuning_langsat",
+      "rambut": "uban",
+      "rambut_warna": [
+        146,
+        143,
+        153
+      ],
+      "mata_warna": [
+        52,
+        41,
+        49
+      ],
+      "bulu_mata": true,
+      "skala": 0.8742,
+      "kemeja": [
+        100,
+        90,
+        134
+      ],
+      "lengan": "panjang",
+      "bawah": "rok",
+      "bawah_warna": [
+        76,
+        63,
+        103
+      ],
+      "sepatu": [
+        56,
+        50,
+        63
+      ],
+      "krah": false,
+      "kancing": false,
+      "kacamata": true,
+      "component_hair": {
+        "front": [
+          {
+            "shape": "ellipse",
+            "coords": [
+              48,
+              -80,
+              25,
+              24
+            ],
+            "color": [
+              146,
+              143,
+              153
+            ]
+          }
+        ],
+        "side": [
+          {
+            "shape": "ellipse",
+            "coords": [
+              -65,
+              -80,
+              25,
+              24
+            ],
+            "color": [
+              146,
+              143,
+              153
+            ]
+          }
+        ]
+      }
+    },
+    "CHR_KALONGAWI_BU_RINA_001": {
+      "dasar": "classic_generated",
+      "nama": "Bu Rina",
+      "jk": "p",
+      "kulit": "kuning_langsat",
+      "rambut": "kuncir",
+      "rambut_warna": [
+        77,
+        54,
+        43
+      ],
+      "mata_warna": [
+        52,
+        41,
+        49
+      ],
+      "bulu_mata": true,
+      "skala": 1.0,
+      "kemeja": [
+        99,
+        152,
+        120
+      ],
+      "lengan": "panjang",
+      "bawah": "celana",
+      "bawah_warna": [
+        63,
+        80,
+        74
+      ],
+      "sepatu": [
+        56,
+        50,
+        63
+      ],
+      "krah": false,
+      "kancing": false,
+      "component_uniform": {
+        "front": [
+          {
+            "shape": "polygon",
+            "coords": [
+              -51,
+              -268,
+              51,
+              -268,
+              58,
+              -158,
+              -58,
+              -158
+            ],
+            "color": [
+              148,
+              94,
+              69
+            ]
+          },
+          {
+            "shape": "box",
+            "coords": [
+              -16,
+              -210,
+              32,
+              28
+            ],
+            "color": [
+              198,
+              151,
+              106
+            ]
+          }
+        ],
+        "side": [
+          {
+            "shape": "polygon",
+            "coords": [
+              -29,
+              -268,
+              29,
+              -268,
+              36,
+              -158,
+              -36,
+              -158
+            ],
+            "color": [
+              148,
+              94,
+              69
+            ]
+          },
+          {
+            "shape": "box",
+            "coords": [
+              -16,
+              -210,
+              32,
+              28
+            ],
+            "color": [
+              198,
+              151,
+              106
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "character_bindings": {
+    "CHR_KALONGAWI_PAK_DARMA_001": "CHR_KALONGAWI_PAK_DARMA_001",
+    "CHR_KALONGAWI_RIAN_001": "CHR_KALONGAWI_RIAN_001",
+    "CHR_KALONGAWI_MBAH_SARI_001": "CHR_KALONGAWI_MBAH_SARI_001",
+    "CHR_KALONGAWI_BU_RINA_001": "CHR_KALONGAWI_BU_RINA_001"
+  },
+  "arm_rig": "v13.1-r2"
+}

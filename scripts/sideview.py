@@ -40,7 +40,10 @@ def draw_profile(c, p, st):
     def limb(a,b,w,col): poly(_quad(a,b,w,ext0=3,ext1=3),col)
     skin=kulit_of(p); shirt=warna(p.get('kemeja'),PUTIH); stripe=warna(p.get('kemeja_garis')); pants=warna(p.get('bawah_warna'),HITAM); shoe=warna(p.get('sepatu'),PUTIH); hair=warna(p.get('rambut_warna'),HITAM); r=p.get('rambut')
     c.bayang(x,st['y']+3*s,65*s,10*s,a=55)
-    if p.get('ransel'): box(-57,-225,48,100,PUTIH,15); box(-65,-204,30,43,(225,225,230),8)
+    if p.get('ransel'):
+        bag_color = warna(p["ransel"],PUTIH) if p.get("generated_character") and p["ransel"] is not True else PUTIH
+        box(-57,-225,48,100,bag_color,15)
+        box(-65,-204,30,43,terang(bag_color,.12) if p.get("generated_character") else (225,225,230),8)
     if p.get('tas_botol'): box(-65+bag,-235,38,108,PUTIH,12); box(-65+bag*.6,-252,27,24,PINK,5); box(-65+bag,-220,36,32,PINK,5)
     long=r in ('vanesa','nuy','mak','key','vivy')
     def lock(points, width, color):
@@ -126,6 +129,9 @@ def draw_profile(c, p, st):
     box(0,-221,91,145,shirt,8)
     if stripe:
         for yy in range(-280,-155,23): box(0,yy,86,10,stripe,1)
+    if p.get("component_uniform"):
+        from character_creator import draw_component
+        draw_component(c,p,T,s,"component_uniform","side")
     if p.get('hoodie'): box(-35,-282,54,37,shirt,12)
     if p.get('dasi'): box(40,-238,10,68,warna(p['dasi']),2)
     if p.get('bawah')=='rok': box(0,-143,100,58,pants,5)
@@ -225,6 +231,12 @@ def draw_profile(c, p, st):
         hj=warna(p['hijab']); hd=warna(p.get('hijab_tua'),gelap(hj,.15))
         poly([(-70,-330),(-85,-397),(-65,-445),(-25,-460),(28,-455),(62,-429),(65,-410),(25,-419),(-5,-396),(-12,-348),(35,-312),(43,-280),(-35,-265),(-78,-295)],hj)
         line([(-60,-416),(-65,-355),(-40,-310),(25,-286)],hd,5)
+    if p.get("component_hair") or p.get("component_face"):
+        from character_creator import draw_component
+        for slot in ("component_hair","component_face"):
+            draw_component(c,p,lambda a,b:T(a,b-375),s,slot,"side")
+    if p.get("generated_character") and p.get("peci"):
+        poly([(-73,-431),(-64,-488),(37,-495),(66,-478),(70,-431)],HITAM)
     if p.get('kumis'): ell(56,-346,13,5,hair)
     if p.get('bulu_mata') and st.get('blink',0)<=.5: line([(52,-395),(60,-401)],HITAM,2)
     if p.get('headphone'): ell(-26,-382,25,33,(52,52,60),2); line([(-45,-407),(-40,-449),(3,-464),(36,-447)],HITAM,8)

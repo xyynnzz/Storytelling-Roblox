@@ -1,0 +1,49 @@
+{
+  "voiceover_mode": "preview",
+  "voiceover_status": "preview",
+  "stem_peak_corrections": {},
+  "sample_rate": 48000,
+  "channels": 2,
+  "target_lufs": -14.0,
+  "target_true_peak_dbtp": -1.0,
+  "raw_sample_peak": 0.9148484468460083,
+  "master_wav": {
+    "integrated_lufs": -15.38,
+    "true_peak_dbtp": -1.3,
+    "lra_lu": 5.9,
+    "clipping_detected": false
+  },
+  "aac": {
+    "integrated_lufs": -15.4,
+    "true_peak_dbtp": -1.21,
+    "lra_lu": 5.9,
+    "clipping_detected": false
+  },
+  "speech_source_rms": {
+    "CHR_KALONGAWI_PAK_DARMA_001": [
+      0.06786835193634033
+    ],
+    "saka": [
+      0.0680428072810173
+    ],
+    "CHR_KALONGAWI_RIAN_001": [
+      0.07098901271820068
+    ],
+    "dreams": [
+      0.04423852637410164
+    ],
+    "CHR_KALONGAWI_MBAH_SARI_001": [
+      0.0768423080444336
+    ],
+    "nuy": [
+      0.06688134372234344
+    ],
+    "CHR_KALONGAWI_BU_RINA_001": [
+      0.07072008401155472
+    ],
+    "vanesa": [
+      0.0862579345703125
+    ]
+  },
+  "warnings": []
+}

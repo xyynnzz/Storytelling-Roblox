@@ -235,3 +235,7 @@ Untuk blocking interaksi, aktifkan `interaction_quality: v13.1` bersama aksi V13
 ## V13.1 Phase 5 — Pengarahan efek komik
 
 Tentukan beat yang perlu aksen visual. Gunakan `comic_fx` untuk menautkan simbol ke kepala, jejak ke gerak, dan cue benturan ke kontak fisik. Beri waktu respons setelah dialog, pilih satu simbol utama per tokoh, lalu atur intensitas berdasarkan adegan dan kepribadian. Periksa wajah, subtitle, dan framing vertikal dari preview sebelum mengunci cue. Pengguna hanya menyediakan VO resmi. Audio Director menangani musik dan seluruh SFX. [Panduan dan skema](references/comic-effects.md)
+
+## V13.1 Phase 5.1 — Character Creator
+
+Sebelum membuat aset, tandai pemeran yang benar-benar tampil dan catat alias yang didukung konteks. Gunakan registry per seri, tinjau validasi, dan simpan outfit sebagai varian. Jaga kode permanen ketika naskah memanggil tokoh melalui nama lain. Gunakan lembar V12 untuk VO pengguna. [Panduan](references/character-creator.md)

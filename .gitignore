@@ -19,3 +19,6 @@ output/
 /templates/preview-v13.1-phase3-r2/*/out/
 
 /templates/preview-v13.1-phase5/*/out/
+
+/templates/preview-v13.1-phase5.1/*/out/
+**/.registry.lock

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Storytelling Roblox character compilation settings",
+  "type": "object",
+  "required": ["series_id", "episode_id"],
+  "additionalProperties": false,
+  "properties": {
+    "series_id": {"type": "string", "minLength": 1},
+    "episode_id": {"type": "string", "minLength": 1},
+    "briefs": {"type": "object", "additionalProperties": {"$ref": "#/$defs/brief"}}
+  },
+  "$defs": {
+    "brief": {
+      "type": "object",
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "nickname": {"type": "string"},
+        "aliases": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+        "category": {"enum": ["main", "supporting", "recurring", "guest", "temporary", "npc"]},
+        "age_group": {"enum": ["child", "teen", "adult", "senior"]},
+        "gender": {"type": "string"},
+        "role": {"type": "string"},
+        "job": {"type": "string"},
+        "personality": {"type": "string"},
+        "relationships": {"type": "object"},
+        "height": {"enum": ["short", "average", "tall"]},
+        "appearance_status": {"enum": ["visible", "mentioned"]},
+        "method": {"enum": ["modular", "derivation", "original"]},
+        "derive_from": {"type": "string"},
+        "components": {"type": "array", "items": {"enum": ["batik", "bun", "apron"]}},
+        "design": {"type": "object"},
+        "outfits": {"type": "object", "additionalProperties": {"type": "object"}},
+        "voice": {"type": "object"}
+      },
+      "if": {"properties": {"method": {"const": "derivation"}}, "required": ["method"]},
+      "then": {"required": ["derive_from"]}
+    },
+    "selector": {
+      "oneOf": [
+        {"type": "string", "minLength": 1},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {"ref": {"type": "string"}, "npc_key": {"type": "string"}, "outfit": {"type": "string"}},
+          "oneOf": [{"required": ["ref"]}, {"required": ["npc_key"]}]
+        }
+      ]
+    }
+  }
+}

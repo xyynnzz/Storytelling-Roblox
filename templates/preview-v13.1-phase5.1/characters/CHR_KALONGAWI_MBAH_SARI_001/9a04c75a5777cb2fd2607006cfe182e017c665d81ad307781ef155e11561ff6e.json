@@ -1,0 +1,186 @@
+{
+  "appearance": {
+    "dasar": "classic_generated",
+    "nama": "Mbah Sari",
+    "jk": "p",
+    "kulit": "kuning_langsat",
+    "rambut": "uban",
+    "rambut_warna": [
+      146,
+      143,
+      153
+    ],
+    "mata_warna": [
+      52,
+      41,
+      49
+    ],
+    "bulu_mata": true,
+    "skala": 0.8742,
+    "kemeja": [
+      100,
+      90,
+      134
+    ],
+    "lengan": "panjang",
+    "bawah": "rok",
+    "bawah_warna": [
+      76,
+      63,
+      103
+    ],
+    "sepatu": [
+      56,
+      50,
+      63
+    ],
+    "krah": false,
+    "kancing": false,
+    "kacamata": true,
+    "component_hair": {
+      "front": [
+        {
+          "shape": "ellipse",
+          "coords": [
+            48,
+            -80,
+            25,
+            24
+          ],
+          "color": [
+            146,
+            143,
+            153
+          ]
+        }
+      ],
+      "side": [
+        {
+          "shape": "ellipse",
+          "coords": [
+            -65,
+            -80,
+            25,
+            24
+          ],
+          "color": [
+            146,
+            143,
+            153
+          ]
+        }
+      ]
+    }
+  },
+  "outfits": {
+    "default": {}
+  },
+  "identity_hash": "1442e7cdc5cd4e4f0be2eb207b35642ccc89180b4ce5652987c2ed4f65dc6283",
+  "voice": {
+    "voice_id": "CHR_KALONGAWI_MBAH_SARI_001-voice",
+    "identity_status": "temporary",
+    "gender": "female",
+    "language": "id-ID",
+    "accent": "Indonesia natural",
+    "texture": "Suara lansia lembut dan jelas",
+    "personality": "Santai dan jenaka",
+    "style": "Percakapan sehari-hari",
+    "intonation": "Ikuti tujuan dialog",
+    "pitch": 56,
+    "tempo": 133,
+    "address": {},
+    "word_choice": "Bahasa Indonesia natural",
+    "pronunciation": {},
+    "emotional_range": [
+      "neutral",
+      "happy",
+      "sad",
+      "angry",
+      "surprised",
+      "confused",
+      "sarcastic"
+    ],
+    "provider": {
+      "local": {
+        "voice": "id"
+      }
+    }
+  },
+  "seed": 6256385648968125272,
+  "validation": {
+    "views": [
+      "depan",
+      "kiri",
+      "kanan"
+    ],
+    "ik_max_world_units": 2,
+    "style": "classic_2d",
+    "preset_max_similarity": 3,
+    "preset_traits_compared": 8
+  },
+  "rig": {
+    "template": "classic_2d",
+    "arm_rig": "v13.1-r2",
+    "scale": 0.8742
+  },
+  "expressions": {
+    "template": "classic_2d",
+    "lip_sync": "v12"
+  },
+  "animation": {
+    "template": "v13.1",
+    "interaction_quality": "v13.1"
+  },
+  "decisions": {
+    "method": "original",
+    "derived_from": null,
+    "inferred": [
+      "bulu_mata",
+      "component_hair",
+      "jk",
+      "kancing",
+      "krah",
+      "kulit",
+      "lengan",
+      "mata_warna",
+      "rambut_warna",
+      "sepatu",
+      "skala"
+    ],
+    "components": [
+      "bun"
+    ]
+  },
+  "profile": {
+    "name": "Mbah Sari",
+    "category": "supporting",
+    "age_group": "senior",
+    "gender": "female",
+    "height": "short",
+    "job": "Warga desa",
+    "role": "Mengamati persiapan",
+    "personality": "Santai dan jenaka",
+    "method": "original",
+    "components": [
+      "bun"
+    ]
+  },
+  "id": "CHR_KALONGAWI_MBAH_SARI_001",
+  "series_id": "KALONGAWI",
+  "status": "validated",
+  "category": "supporting",
+  "asset_version": 1,
+  "created": "2026-11-30",
+  "first_appearance": "episode-a",
+  "last_appearance": "episode-a",
+  "history": {
+    "episode-a": [
+      {
+        "scene": "rest",
+        "outfit": "default",
+        "render_id": "CHR_KALONGAWI_MBAH_SARI_001"
+      }
+    ]
+  },
+  "relationships": {}
+}

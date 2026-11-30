@@ -11,9 +11,9 @@ def cues(timeline):
             for i in range(0, len(words), 7):
                 group = words[i:i + 7]
                 yield dict(start=clip["start"] + group[0]["start"], end=clip["start"] + group[-1]["end"],
-                           speaker=clip["speaker"], text=" ".join(row["value"] for row in group))
+                           speaker=clip["speaker"], **({"speaker_label":clip["speaker_label"]} if "speaker_label" in clip else {}), text=" ".join(row["value"] for row in group))
         else:
-            yield {key: clip[key] for key in ("start", "end", "speaker", "text")}
+            yield {key: clip[key] for key in ("start", "end", "speaker", "text", "speaker_label") if key in clip}
 
 
 def stamp(sample, separator):
@@ -29,7 +29,7 @@ def export(timeline, directory):
     for extension, separator in (("srt", ","), ("vtt", ".")):
         blocks = ["WEBVTT"] if extension == "vtt" else []
         for i, row in enumerate(rows, 1):
-            text = f"{row['speaker']}: {row['text']}"
+            text = f"{row.get('speaker_label',row['speaker'])}: {row['text']}"
             if extension == "vtt":
                 from html import escape
                 text = escape(text)
@@ -65,7 +65,7 @@ def caption_layout(film, width, height, seconds):
     color = ImageColor.getrgb(options.get("color", "#ffffff"))
     outline = ImageColor.getrgb(options.get("outline", "#181522"))
     max_width = width * .84
-    lines = [line for row in active for line in wrap(f"{row['speaker'].title()}  {row['text']}", face, max_width)]
+    lines = [line for row in active for line in wrap(f"{row.get('speaker_label',row['speaker'].title())}  {row['text']}", face, max_width)]
     spacing = round(size * 1.18)
     stack = len(lines) * spacing
     bottom = round(height * (.94 if width >= height else .84)) - stack

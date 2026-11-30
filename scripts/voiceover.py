@@ -36,7 +36,10 @@ def production_rows(project):
             dialogue_id = line.get("id")
             if not valid_id(speaker) or not valid_id(dialogue_id) or not line.get("text", "").strip():
                 raise ValueError("Dialog memerlukan ID, speaker dan teks")
-            key = (scene_id, speaker, dialogue_id)
+            character = line.get("character_id",speaker)
+            if not valid_id(character):
+                raise ValueError("Character ID rekaman invalid")
+            key = (scene_id, character, dialogue_id)
             if key in keys:
                 raise ValueError(f"ID rekaman duplikat: {'/'.join(key)}")
             keys.add(key)
@@ -44,7 +47,7 @@ def production_rows(project):
             directed = direction(line, voice, scene.get("genre", "daily life"))
             stem = '/'.join(('input', 'voiceover', *key))
             yield idx, line, voice, directed, {
-                "scene_id":scene_id, "character_id":speaker, "dialogue_id":dialogue_id,
+                "scene_id":scene_id, "character_id":character, "dialogue_id":dialogue_id,
                 "voice_id":voice["voice_id"], "text":line["text"],
                 "pronunciation_text":spoken_text(line["text"], voice),
                 "language":voice["language"], "accent":voice["accent"],

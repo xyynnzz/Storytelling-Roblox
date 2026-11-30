@@ -72,3 +72,5 @@ V11 kamera, V12 audio, V13 interaksi, V14 cuaca, V15 map dinamis, V16 AI directo
 - Phase 3 R2 berangkat dari `c60227a`. Perbaikan siku memakai engsel lokal dengan pole sesuai tampak dan batas fleksi 145°. Diagnosis dan preview bersih, skeleton, serta before–after ada di `templates/preview-v13.1-phase3-r2/`.
 
 - Phase 5 dari `8a37e21` mengganti Lighting, Shadow & Depth dengan Comic Visual Effects & Scene Enhancement. Mode `comic_fx` memakai cue visual dan audio pada clock master 48 kHz. Preview, katalog, timeline, skema, dan QC ada di `templates/preview-v13.1-phase5/`. Kebijakan VO resmi V12 berlaku. Phase 6 menunggu persetujuan preview.
+
+- Phase 5 disetujui pada `4af53ff`. Phase 5.1 memakai identitas karakter lintas episode, manifest berversi, outfit, dan integrasi VO V12. [Showcase dan registry](templates/preview-v13.1-phase5.1/README.md). Phase 6 menunggu persetujuan showcase Phase 5.1.
