@@ -5,7 +5,7 @@ from PIL import Image, ImageDraw, ImageFilter
 from stik import clamp, e_io, lerp
 
 KINDS = {"hard_cut", "fade_in", "fade_out", "cross_dissolve", "dip_to_black", "match_cut",
-         "whip_pan", "zoom_transition", "foreground_wipe"}
+         "whip_pan", "zoom_transition", "foreground_wipe", "comic_panel"}
 
 
 def zoomed(im, amount, anchor=(.5,.5)):
@@ -39,6 +39,20 @@ def transition(A, B, p, spec):
         return Image.blend(zoomed(A,1+strength*q,anchor),zoomed(B,1+strength*(1-q),anchor),q)
     W, H = A.size
     direction = -1 if spec.get("direction") == "right" else 1
+    if k == "comic_panel":
+        gap = max(1,round(W*.014*sin(pi*q)))
+        cut = round(W*q)
+        unseen = B if direction>0 else A
+        backing = A if direction>0 else B
+        result = backing.copy()
+        edge = cut if direction>0 else W-cut
+        bounds = (0,0,edge,H)
+        if edge:
+            result.paste(unseen.crop(bounds),(0,0))
+        d = ImageDraw.Draw(result)
+        d.rectangle((edge-gap,0,edge+gap,H),fill=tuple(spec.get("color",(37,35,60))))
+        d.line(((edge-gap-2,0),(edge-gap-2,H)),fill=(255,247,221),width=max(1,gap//3))
+        return result
     if k == "foreground_wipe":
         edge = int(lerp(-W*.12,W*1.12,q))
         result = A.copy()

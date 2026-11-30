@@ -620,12 +620,8 @@ class Adegan:
         self.follow_id = kam.get("follow_id", self.actors[0].id if self.actors else None)
         self._build_camera(kam)
         mode = kam.get("mode", getattr(film, "proj", {}).get("kamera"))
-        try:
-            self.cinematic = CinematicCamera(self, kam) if mode == "v11" else None
-        except (KeyError, TypeError, ValueError) as error:
-            raise ValueError(f"adegan {idx + 1}, kamera V11: {error}") from error
-        if self.cinematic:
-            self.warn.extend(self.cinematic.flags)
+        # Comic cues are compiled before the comic camera reads their timestamps.
+        self.cinematic = None
         self.comic = None
         config = spec.get("comic_fx",film.proj.get("comic_fx"))
         if config is not None and not isinstance(config,dict):
@@ -633,6 +629,16 @@ class Adegan:
         if config is not None and config.get("enabled",True):
             from comic_fx import ComicDirector
             self.comic = ComicDirector(self,config)
+        try:
+            if mode == "comic":
+                from comic_camera import ComicCamera
+                self.cinematic = ComicCamera(self,kam)
+            elif mode == "v11":
+                self.cinematic = CinematicCamera(self,kam)
+        except (KeyError, TypeError, ValueError) as error:
+            raise ValueError(f"adegan {idx + 1}, kamera {mode}: {error}") from error
+        if self.cinematic:
+            self.warn.extend(self.cinematic.flags)
         self.vign = None
 
     # ------------------------------------------------------------ media (screenshot / video user)

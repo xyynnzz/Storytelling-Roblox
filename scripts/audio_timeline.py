@@ -338,7 +338,7 @@ def anchor_extent(source, resolved):
 def apply_voices(windows, scenes, camera, timeline):
     for idx, spec in enumerate(scenes):
         options = dict(spec.get("kamera", {}))
-        if options.get("mode", camera) != "v11" or options.get("audio_dialogue") is False:
+        if options.get("mode", camera) not in ("v11","comic") or options.get("audio_dialogue") is False:
             continue
         story_genre = spec.get("genre", "daily_life")
         options.setdefault("genre", {"daily life":"daily_life", "horror":"horror",

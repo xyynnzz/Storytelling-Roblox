@@ -1,0 +1,73 @@
+{
+  "before": {
+    "checks": {
+      "single_view_frame_samples": 172,
+      "protected_boxes": 303,
+      "boxes_outside_frame": 0,
+      "heads_tested": 303,
+      "heads_outside_frame": 0
+    },
+    "cuts": 10,
+    "triggers": {
+      "two_shot": 1,
+      "medium_close_up": 4,
+      "over_the_shoulder": 3,
+      "establishing": 2,
+      "group_shot": 1
+    },
+    "warnings": []
+  },
+  "after": {
+    "checks": {
+      "single_view_frame_samples": 161,
+      "protected_boxes": 285,
+      "boxes_outside_frame": 0,
+      "heads_tested": 276,
+      "heads_outside_frame": 0,
+      "split_frame_samples": 11
+    },
+    "cuts": 11,
+    "triggers": {
+      "establish": 3,
+      "motion": 1,
+      "comic:line-ask": 1,
+      "comic:line-boast": 1,
+      "object_pickup": 1,
+      "return_to_cast": 1,
+      "comic:vi-listens": 1,
+      "authored": 2,
+      "comic:closing-idea": 1
+    },
+    "warnings": [
+      "S01-01 hold singkat (1.22s)"
+    ]
+  },
+  "portrait_sample": {
+    "checks": {
+      "single_view_frame_samples": 161,
+      "protected_boxes": 285,
+      "boxes_outside_frame": 0,
+      "heads_tested": 276,
+      "heads_outside_frame": 0,
+      "split_frame_samples": 11
+    },
+    "cuts": 11,
+    "triggers": {
+      "establish": 3,
+      "motion": 1,
+      "comic:line-ask": 1,
+      "comic:line-boast": 1,
+      "object_pickup": 1,
+      "return_to_cast": 1,
+      "comic:vi-listens": 1,
+      "authored": 2,
+      "comic:closing-idea": 1
+    },
+    "warnings": [
+      "S01-01 hold singkat (1.22s)"
+    ]
+  },
+  "dialogue_windows_match": true,
+  "production_events_match": true,
+  "comic_sample_clock_contiguous": true
+}

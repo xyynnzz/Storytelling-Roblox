@@ -1,0 +1,900 @@
+{
+  "schema": "storytelling-roblox/camera-v11",
+  "fps": 30,
+  "size": [
+    1920,
+    1080
+  ],
+  "scenes": [
+    {
+      "scene": 1,
+      "map": "lobi",
+      "genre": "comedy",
+      "shots": [
+        {
+          "id": "S01-01",
+          "start": 0.0,
+          "end": 1.22,
+          "type": "two_shot",
+          "targets": [
+            "saka",
+            "CHR_KALONGAWI_PAK_DARMA_001"
+          ],
+          "position": [
+            -70.304,
+            -147.792
+          ],
+          "zoom": 0.85355,
+          "movement": {
+            "type": "hold",
+            "duration": 1.22,
+            "speed": 1.0,
+            "intensity": 1.0
+          },
+          "easing": "smooth",
+          "focus": {
+            "targets": [
+              "saka",
+              "CHR_KALONGAWI_PAK_DARMA_001"
+            ],
+            "blur": 0.0
+          },
+          "transition": {
+            "type": "hard_cut",
+            "duration": 0.0
+          },
+          "reason": "Kenalkan ruang dan pasangan adegan.",
+          "foreground": null,
+          "keyframes": [],
+          "samples": [
+            {
+              "time": 0.0,
+              "x": -70.304,
+              "y": -147.792,
+              "zoom": 0.85355,
+              "roll": 0,
+              "blur": 0
+            },
+            {
+              "time": 0.61,
+              "x": -70.304,
+              "y": -147.792,
+              "zoom": 0.85355,
+              "roll": 0,
+              "blur": 0
+            },
+            {
+              "time": 1.22,
+              "x": -70.304,
+              "y": -147.792,
+              "zoom": 0.85355,
+              "roll": 0,
+              "blur": 0
+            }
+          ],
+          "start_sample": 0,
+          "end_sample": 58560,
+          "trigger": "establish"
+        },
+        {
+          "id": "S01-02",
+          "start": 1.22,
+          "end": 3.49,
+          "type": "full_body",
+          "targets": [
+            "saka"
+          ],
+          "position": [
+            -561.473,
+            -90.21
+          ],
+          "zoom": 1.3757,
+          "movement": {
+            "type": "tracking",
+            "duration": 2.2700000000000005,
+            "speed": 1.0,
+            "intensity": 1.0
+          },
+          "easing": "smooth",
+          "focus": {
+            "targets": [
+              "saka"
+            ],
+            "blur": 0.0
+          },
+          "transition": {
+            "type": "hard_cut",
+            "duration": 0.0
+          },
+          "reason": "Ikuti gerak dan sisakan ruang di depan tokoh.",
+          "foreground": null,
+          "keyframes": [],
+          "samples": [
+            {
+              "time": 1.22,
+              "x": -561.473,
+              "y": -90.21,
+              "zoom": 1.3757,
+              "roll": 0.0,
+              "blur": 0
+            },
+            {
+              "time": 2.355,
+              "x": -10.123,
+              "y": -92.463,
+              "zoom": 1.36189,
+              "roll": 0.0,
+              "blur": 0
+            },
+            {
+              "time": 3.49,
+              "x": 283.233,
+              "y": -90.511,
+              "zoom": 1.37384,
+              "roll": 0.0,
+              "blur": 0
+            }
+          ],
+          "start_sample": 58560,
+          "end_sample": 167520,
+          "trigger": "motion"
+        },
+        {
+          "id": "S01-03",
+          "start": 3.49,
+          "end": 7.6,
+          "type": "medium_close_up",
+          "targets": [
+            "saka"
+          ],
+          "position": [
+            318.863,
+            -274.972
+          ],
+          "zoom": 1.60786,
+          "movement": {
+            "type": "hold",
+            "duration": 4.109999999999999,
+            "speed": 1.0,
+            "intensity": 1.0
+          },
+          "easing": "smooth",
+          "focus": {
+            "targets": [
+              "saka"
+            ],
+            "blur": 0.0
+          },
+          "transition": {
+            "type": "cross_dissolve",
+            "duration": 0.31
+          },
+          "reason": "Bingkai ekspresi bersama simbol komik. Larutkan perubahan framing untuk menjaga kontinuitas.",
+          "foreground": null,
+          "keyframes": [],
+          "samples": [
+            {
+              "time": 3.49,
+              "x": 318.863,
+              "y": -274.972,
+              "zoom": 1.60786,
+              "roll": 0,
+              "blur": 0
+            },
+            {
+              "time": 5.545,
+              "x": 318.863,
+              "y": -275.977,
+              "zoom": 1.60123,
+              "roll": 0,
+              "blur": 0
+            },
+            {
+              "time": 7.6,
+              "x": 318.863,
+              "y": -278.018,
+              "zoom": 1.59988,
+              "roll": 0,
+              "blur": 0
+            }
+          ],
+          "start_sample": 167520,
+          "end_sample": 364800,
+          "trigger": "comic:line-ask"
+        }
+      ],
+      "warnings": [
+        "S01-01 hold singkat (1.22s)"
+      ],
+      "dialogue": [
+        {
+          "start": 3.4,
+          "end": 5.2688,
+          "speaker": "saka",
+          "emotion": "confused",
+          "important": false
+        },
+        {
+          "start": 5.43,
+          "end": 7.4311,
+          "speaker": "CHR_KALONGAWI_PAK_DARMA_001",
+          "emotion": "neutral",
+          "important": false
+        }
+      ],
+      "director": "comic"
+    },
+    {
+      "scene": 2,
+      "map": "cafe_game",
+      "genre": "comedy",
+      "shots": [
+        {
+          "id": "S02-01",
+          "start": 7.6,
+          "end": 10.53,
+          "type": "establishing",
+          "targets": [
+            "saka",
+            "vanesa",
+            "CHR_KALONGAWI_PAK_DARMA_001"
+          ],
+          "position": [
+            -160.304,
+            -28.406
+          ],
+          "zoom": 0.71272,
+          "movement": {
+            "type": "hold",
+            "duration": 2.93,
+            "speed": 1.0,
+            "intensity": 1.0
+          },
+          "easing": "smooth",
+          "focus": {
+            "targets": [
+              "saka",
+              "vanesa",
+              "CHR_KALONGAWI_PAK_DARMA_001"
+            ],
+            "blur": 0.0
+          },
+          "transition": {
+            "type": "hard_cut",
+            "duration": 0.0
+          },
+          "reason": "Kenalkan ruang dan pasangan adegan.",
+          "foreground": null,
+          "keyframes": [],
+          "samples": [
+            {
+              "time": 7.6,
+              "x": -160.304,
+              "y": -28.406,
+              "zoom": 0.71272,
+              "roll": 0,
+              "blur": 0
+            },
+            {
+              "time": 9.065,
+              "x": -160.304,
+              "y": -28.406,
+              "zoom": 0.71272,
+              "roll": 0,
+              "blur": 0
+            },
+            {
+              "time": 10.53,
+              "x": -160.304,
+              "y": -28.406,
+              "zoom": 0.71272,
+              "roll": 0,
+              "blur": 0
+            }
+          ],
+          "start_sample": 364800,
+          "end_sample": 505440,
+          "trigger": "establish"
+        },
+        {
+          "id": "S02-02",
+          "start": 10.53,
+          "end": 12.37,
+          "type": "medium_close_up",
+          "targets": [
+            "saka"
+          ],
+          "position": [
+            -410.093,
+            -250.842
+          ],
+          "zoom": 1.61082,
+          "movement": {
+            "type": "hold",
+            "duration": 1.8400000000000003,
+            "speed": 1.0,
+            "intensity": 1.0
+          },
+          "easing": "smooth",
+          "focus": {
+            "targets": [
+              "saka"
+            ],
+            "blur": 0.0
+          },
+          "transition": {
+            "type": "hard_cut",
+            "duration": 0.0
+          },
+          "reason": "Bingkai ekspresi bersama simbol komik.",
+          "foreground": null,
+          "keyframes": [],
+          "samples": [
+            {
+              "time": 10.53,
+              "x": -410.093,
+              "y": -250.842,
+              "zoom": 1.61082,
+              "roll": 0,
+              "blur": 0
+            },
+            {
+              "time": 11.45,
+              "x": -410.093,
+              "y": -251.201,
+              "zoom": 1.60874,
+              "roll": 0,
+              "blur": 0
+            },
+            {
+              "time": 12.37,
+              "x": -410.093,
+              "y": -215.343,
+              "zoom": 1.61029,
+              "roll": 0,
+              "blur": 0
+            }
+          ],
+          "start_sample": 505440,
+          "end_sample": 593760,
+          "trigger": "comic:line-boast"
+        },
+        {
+          "id": "S02-03",
+          "start": 12.37,
+          "end": 13.92,
+          "type": "insert",
+          "targets": [
+            "cup"
+          ],
+          "position": [
+            -321.0,
+            -115.536
+          ],
+          "zoom": 2.14038,
+          "movement": {
+            "type": "object_focus",
+            "duration": 1.5499999999999998,
+            "speed": 1.0,
+            "intensity": 1.0
+          },
+          "easing": "smooth",
+          "focus": {
+            "targets": [
+              "cup"
+            ],
+            "blur": 2.3
+          },
+          "transition": {
+            "type": "hard_cut",
+            "duration": 0.0
+          },
+          "reason": "Perlihatkan benda saat tangan menyentuh atau memindahkannya.",
+          "foreground": null,
+          "keyframes": [],
+          "samples": [
+            {
+              "time": 12.37,
+              "x": -321.0,
+              "y": -115.536,
+              "zoom": 2.14038,
+              "roll": 0.0,
+              "blur": 0
+            },
+            {
+              "time": 13.145,
+              "x": -355.624,
+              "y": 21.049,
+              "zoom": 2.14038,
+              "roll": 0.0,
+              "blur": 0
+            },
+            {
+              "time": 13.92,
+              "x": -373.438,
+              "y": -115.006,
+              "zoom": 2.14038,
+              "roll": 0.0,
+              "blur": 0
+            }
+          ],
+          "start_sample": 593760,
+          "end_sample": 668160,
+          "trigger": "object_pickup"
+        },
+        {
+          "id": "S02-04",
+          "start": 13.92,
+          "end": 18.1,
+          "type": "group_shot",
+          "targets": [
+            "saka",
+            "vanesa",
+            "CHR_KALONGAWI_PAK_DARMA_001"
+          ],
+          "position": [
+            16.693,
+            -93.824
+          ],
+          "zoom": 1.07182,
+          "movement": {
+            "type": "dynamic_reframing",
+            "duration": 4.1800000000000015,
+            "speed": 1.0,
+            "intensity": 1.0
+          },
+          "easing": "smooth",
+          "focus": {
+            "targets": [
+              "saka",
+              "vanesa",
+              "CHR_KALONGAWI_PAK_DARMA_001"
+            ],
+            "blur": 0.0
+          },
+          "transition": {
+            "type": "hard_cut",
+            "duration": 0.0
+          },
+          "reason": "Kembalikan perhatian ke percakapan.",
+          "foreground": null,
+          "keyframes": [],
+          "samples": [
+            {
+              "time": 13.92,
+              "x": 16.693,
+              "y": -93.824,
+              "zoom": 1.07182,
+              "roll": 0.0,
+              "blur": 0
+            },
+            {
+              "time": 16.01,
+              "x": 11.676,
+              "y": -96.124,
+              "zoom": 1.06909,
+              "roll": 0.0,
+              "blur": 0
+            },
+            {
+              "time": 18.1,
+              "x": 42.908,
+              "y": -82.528,
+              "zoom": 1.04121,
+              "roll": 0.0,
+              "blur": 0
+            }
+          ],
+          "start_sample": 668160,
+          "end_sample": 868800,
+          "trigger": "return_to_cast"
+        }
+      ],
+      "warnings": [],
+      "dialogue": [
+        {
+          "start": 10.44,
+          "end": 12.2164,
+          "speaker": "saka",
+          "emotion": "excited",
+          "important": false
+        },
+        {
+          "start": 13.16,
+          "end": 14.7788,
+          "speaker": "vanesa",
+          "emotion": "neutral",
+          "important": false
+        },
+        {
+          "start": 16.06,
+          "end": 17.8251,
+          "speaker": "CHR_KALONGAWI_PAK_DARMA_001",
+          "emotion": "neutral",
+          "important": false
+        }
+      ],
+      "director": "comic",
+      "scene_transition": {
+        "type": "comic_panel",
+        "duration": 0.36
+      }
+    },
+    {
+      "scene": 3,
+      "map": "cafe_game",
+      "genre": "comedy",
+      "shots": [
+        {
+          "id": "S03-01",
+          "start": 18.1,
+          "end": 20.59,
+          "type": "establishing",
+          "targets": [
+            "saka",
+            "vi",
+            "CHR_KALONGAWI_PAK_DARMA_001"
+          ],
+          "position": [
+            64.696,
+            -62.507
+          ],
+          "zoom": 0.88812,
+          "movement": {
+            "type": "hold",
+            "duration": 2.49,
+            "speed": 1.0,
+            "intensity": 1.0
+          },
+          "easing": "smooth",
+          "focus": {
+            "targets": [
+              "saka",
+              "vi",
+              "CHR_KALONGAWI_PAK_DARMA_001"
+            ],
+            "blur": 0.0
+          },
+          "transition": {
+            "type": "hard_cut",
+            "duration": 0.0
+          },
+          "reason": "Kenalkan ruang dan pasangan adegan.",
+          "foreground": null,
+          "keyframes": [],
+          "samples": [
+            {
+              "time": 18.1,
+              "x": 64.696,
+              "y": -62.507,
+              "zoom": 0.88812,
+              "roll": 0,
+              "blur": 0
+            },
+            {
+              "time": 19.345,
+              "x": 64.696,
+              "y": -62.507,
+              "zoom": 0.88812,
+              "roll": 0,
+              "blur": 0
+            },
+            {
+              "time": 20.59,
+              "x": 64.696,
+              "y": -62.507,
+              "zoom": 0.88812,
+              "roll": 0,
+              "blur": 0
+            }
+          ],
+          "start_sample": 868800,
+          "end_sample": 988320,
+          "trigger": "establish"
+        },
+        {
+          "id": "S03-02",
+          "start": 20.59,
+          "end": 22.12,
+          "type": "reaction",
+          "targets": [
+            "vi"
+          ],
+          "position": [
+            -119.283,
+            -290.044
+          ],
+          "zoom": 1.70695,
+          "movement": {
+            "type": "hold",
+            "duration": 1.5299999999999994,
+            "speed": 1.0,
+            "intensity": 1.0
+          },
+          "easing": "smooth",
+          "focus": {
+            "targets": [
+              "vi"
+            ],
+            "blur": 2.3
+          },
+          "transition": {
+            "type": "hard_cut",
+            "duration": 0.0
+          },
+          "reason": "Tahan reaksi pendengar dan beri ruang untuk simbol.",
+          "foreground": null,
+          "keyframes": [],
+          "samples": [
+            {
+              "time": 20.59,
+              "x": -119.283,
+              "y": -290.044,
+              "zoom": 1.70695,
+              "roll": 0,
+              "blur": 0
+            },
+            {
+              "time": 21.355,
+              "x": -119.283,
+              "y": -290.044,
+              "zoom": 1.70695,
+              "roll": 0,
+              "blur": 0
+            },
+            {
+              "time": 22.12,
+              "x": -119.283,
+              "y": -293.77,
+              "zoom": 1.70695,
+              "roll": 0,
+              "blur": 0
+            }
+          ],
+          "start_sample": 988320,
+          "end_sample": 1061760,
+          "trigger": "comic:vi-listens"
+        },
+        {
+          "id": "S03-03",
+          "start": 22.12,
+          "end": 24.0,
+          "type": "reaction",
+          "targets": [
+            "saka",
+            "vi"
+          ],
+          "position": [
+            -176.994,
+            -292.877
+          ],
+          "zoom": 1.70084,
+          "movement": {
+            "type": "hold",
+            "duration": 1.8800000000000008,
+            "speed": 1.0,
+            "intensity": 1.0
+          },
+          "easing": "smooth",
+          "focus": {
+            "targets": [
+              "saka",
+              "vi"
+            ],
+            "blur": 2.3
+          },
+          "transition": {
+            "type": "comic_panel",
+            "duration": 0.3
+          },
+          "reason": "Bandingkan tatapan datar Vi dengan Saka sebelum jawaban.",
+          "foreground": null,
+          "keyframes": [],
+          "samples": [
+            {
+              "time": 22.12,
+              "x": -176.994,
+              "y": -292.877,
+              "zoom": 1.70084,
+              "roll": 0,
+              "blur": 0
+            },
+            {
+              "time": 23.06,
+              "x": -176.994,
+              "y": -292.877,
+              "zoom": 1.70084,
+              "roll": 0,
+              "blur": 0
+            },
+            {
+              "time": 24.0,
+              "x": -176.994,
+              "y": -292.877,
+              "zoom": 1.70084,
+              "roll": 0,
+              "blur": 0
+            }
+          ],
+          "start_sample": 1061760,
+          "end_sample": 1152000,
+          "trigger": "authored",
+          "presentation": {
+            "type": "split",
+            "actors": [
+              "saka",
+              "vi"
+            ]
+          }
+        },
+        {
+          "id": "S03-04",
+          "start": 24.0,
+          "end": 26.41,
+          "type": "reaction",
+          "targets": [
+            "saka"
+          ],
+          "position": [
+            -234.375,
+            -290.66
+          ],
+          "zoom": 1.70116,
+          "movement": {
+            "type": "punchline_zoom",
+            "duration": 2.41,
+            "speed": 1.0,
+            "intensity": 1.0
+          },
+          "easing": "smooth",
+          "focus": {
+            "targets": [
+              "saka"
+            ],
+            "blur": 2.3
+          },
+          "transition": {
+            "type": "hard_cut",
+            "duration": 0.0
+          },
+          "reason": "Tahan ekspresi sejenak sebelum Saka mengumumkan diri sebagai juara.",
+          "foreground": null,
+          "keyframes": [],
+          "samples": [
+            {
+              "time": 24.0,
+              "x": -234.375,
+              "y": -290.66,
+              "zoom": 1.70116,
+              "roll": 0,
+              "blur": 0
+            },
+            {
+              "time": 25.205,
+              "x": -234.375,
+              "y": -300.534,
+              "zoom": 1.75943,
+              "roll": 0,
+              "blur": 0
+            },
+            {
+              "time": 26.41,
+              "x": -234.375,
+              "y": -298.426,
+              "zoom": 1.75873,
+              "roll": 0,
+              "blur": 0
+            }
+          ],
+          "start_sample": 1152000,
+          "end_sample": 1267680,
+          "trigger": "authored",
+          "presentation": {
+            "type": "freeze",
+            "hold": 0.17,
+            "at": 0.04
+          }
+        },
+        {
+          "id": "S03-05",
+          "start": 26.41,
+          "end": 28.5,
+          "type": "close_up",
+          "targets": [
+            "CHR_KALONGAWI_PAK_DARMA_001"
+          ],
+          "position": [
+            367.15,
+            -329.992
+          ],
+          "zoom": 1.64118,
+          "movement": {
+            "type": "hold",
+            "duration": 2.089999999999998,
+            "speed": 1.0,
+            "intensity": 1.0
+          },
+          "easing": "smooth",
+          "focus": {
+            "targets": [
+              "CHR_KALONGAWI_PAK_DARMA_001"
+            ],
+            "blur": 2.3
+          },
+          "transition": {
+            "type": "hard_cut",
+            "duration": 0.0
+          },
+          "reason": "Bingkai ekspresi bersama simbol komik.",
+          "foreground": null,
+          "keyframes": [],
+          "samples": [
+            {
+              "time": 26.41,
+              "x": 367.15,
+              "y": -329.992,
+              "zoom": 1.64118,
+              "roll": 0,
+              "blur": 0
+            },
+            {
+              "time": 27.455,
+              "x": 367.15,
+              "y": -325.581,
+              "zoom": 1.64363,
+              "roll": 0,
+              "blur": 0
+            },
+            {
+              "time": 28.5,
+              "x": 367.15,
+              "y": -329.057,
+              "zoom": 1.64311,
+              "roll": 0,
+              "blur": 0
+            }
+          ],
+          "start_sample": 1267680,
+          "end_sample": 1368000,
+          "trigger": "comic:closing-idea"
+        }
+      ],
+      "warnings": [],
+      "dialogue": [
+        {
+          "start": 18.63,
+          "end": 20.1194,
+          "speaker": "saka",
+          "emotion": "neutral",
+          "important": false
+        },
+        {
+          "start": 21.6,
+          "end": 23.8263,
+          "speaker": "vi",
+          "emotion": "sarcastic",
+          "important": false
+        },
+        {
+          "start": 24.35,
+          "end": 25.8958,
+          "speaker": "saka",
+          "emotion": "excited",
+          "important": false
+        },
+        {
+          "start": 26.26,
+          "end": 27.8914,
+          "speaker": "CHR_KALONGAWI_PAK_DARMA_001",
+          "emotion": "neutral",
+          "important": false
+        }
+      ],
+      "director": "comic",
+      "scene_transition": {
+        "jenis": "potong",
+        "dur": 0.0
+      }
+    }
+  ]
+}

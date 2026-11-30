@@ -239,3 +239,7 @@ Tentukan beat yang perlu aksen visual. Gunakan `comic_fx` untuk menautkan simbol
 ## V13.1 Phase 5.1 — Character Creator
 
 Sebelum membuat aset, tandai pemeran yang benar-benar tampil dan catat alias yang didukung konteks. Gunakan registry per seri, tinjau validasi, dan simpan outfit sebagai varian. Jaga kode permanen ketika naskah memanggil tokoh melalui nama lain. Gunakan lembar V12 untuk VO pengguna. [Panduan](references/character-creator.md)
+
+## V13.1 Phase 6 — Animated Comic Camera
+
+Gunakan `kamera.mode: comic` untuk menjaga cakupan percakapan dan memilih aksen dari aksi, ekspresi, kontak benda, serta reaksi pendengar. Sisakan ruang untuk simbol dan subtitle. Pakai split, freeze, atau panel wipe hanya ketika ada alasan cerita. Catat alasan setiap override. [Panduan kamera](references/comic-camera.md)

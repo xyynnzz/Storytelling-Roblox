@@ -268,7 +268,7 @@ def rewrite_scene(scene, labels, bindings, cast, aliases):
         for key,item in value.items():
             if isinstance(item,str) and (key in actor_fields or key in ("to","target","ke","pemilik")):
                 result[key] = resolve(item,key in actor_fields)
-            elif key=="fokus" and isinstance(item,list):
+            elif key in ("fokus","targets","actors","from","target") and isinstance(item,list):
                 result[key] = [resolve(v) if isinstance(v,str) else visit(v) for v in item]
             else:
                 result[key] = visit(item)
