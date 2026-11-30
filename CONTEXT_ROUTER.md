@@ -28,6 +28,7 @@ Read only the task row, then relevant callers and tests; expand when dependencie
 | V13.1 Phase 5 comic effects and audio cues | references/comic-effects.md, references/comic-effects.schema.json, scripts/comic_fx.py, scripts/adegan.py (_render_view), scripts/mix_v12.py (cues_for), scripts/test_comic_fx.py, templates/preview-v13.1-phase5/ |
 | V13.1 Phase 5.1 persistent cast | references/character-creator.md, scripts/character_registry.py, scripts/character_creator.py, scripts/character_preview.py, scripts/test_character_registry.py, templates/preview-v13.1-phase5.1/ |
 | V13.1 Phase 6 Animated Comic Camera | references/comic-camera.md, scripts/comic_camera.py, scripts/cinematic.py, scripts/camera_transitions.py, scripts/test_comic_camera.py, templates/preview-v13.1-phase6/ |
+| V13.1 Phase 7 integrated delivery | references/visual-quality-v13.1.md, templates/showcase-v13.1/, scripts/test_interaction_polish.py, scripts/quality_v13.py |
 | Audio | scripts/audio.py, timing.py, film.py |
 | Render | scripts/render.py, film.py, media.py |
 | Script schema | references/format-adegan.md, templates/ |

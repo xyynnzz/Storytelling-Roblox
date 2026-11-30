@@ -498,6 +498,7 @@ class InteractionDirector:
             else:
                 continue
             style = {k: p[k] for k in PROP_STYLE if k in p}
-            if isinstance(style.get("isi"), list):
-                style["isi"] = tuple(style["isi"])
+            for key in ("isi", "warna", "pita"):
+                if isinstance(style.get(key), list):
+                    style[key] = tuple(style[key])
             benda.gambar(c, p["jenis"], x, y, p.get("skala", 1), angle, t, **style)

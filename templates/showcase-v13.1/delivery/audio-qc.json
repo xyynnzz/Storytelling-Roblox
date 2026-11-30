@@ -1,0 +1,57 @@
+{
+  "voiceover_mode": "preview",
+  "voiceover_status": "preview",
+  "stem_peak_corrections": {
+    "sfx": 0.5972065373373776
+  },
+  "sample_rate": 48000,
+  "channels": 2,
+  "target_lufs": -14.0,
+  "target_true_peak_dbtp": -1.0,
+  "raw_sample_peak": 1.6422680616378784,
+  "master_wav": {
+    "integrated_lufs": -14.94,
+    "true_peak_dbtp": -1.29,
+    "lra_lu": 3.7,
+    "clipping_detected": false
+  },
+  "aac": {
+    "integrated_lufs": -14.95,
+    "true_peak_dbtp": -1.15,
+    "lra_lu": 3.8,
+    "clipping_detected": false
+  },
+  "speech_source_rms": {
+    "dreams": [
+      0.06153411045670509,
+      0.05066762492060661
+    ],
+    "saka": [
+      0.08126404136419296,
+      0.07539616525173187,
+      0.08578144013881683
+    ],
+    "mak": [
+      0.07468922436237335
+    ],
+    "nuy": [
+      0.0690823420882225,
+      0.07801955193281174,
+      0.06773532927036285,
+      0.07447754591703415,
+      0.06678639352321625
+    ],
+    "key": [
+      0.07368722558021545
+    ],
+    "vanesa": [
+      0.08076558262109756
+    ],
+    "vi": [
+      0.09077341854572296,
+      0.09589873254299164,
+      0.06935829669237137
+    ]
+  },
+  "warnings": []
+}

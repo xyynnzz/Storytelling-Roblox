@@ -243,3 +243,7 @@ Sebelum membuat aset, tandai pemeran yang benar-benar tampil dan catat alias yan
 ## V13.1 Phase 6 — Animated Comic Camera
 
 Gunakan `kamera.mode: comic` untuk menjaga cakupan percakapan dan memilih aksen dari aksi, ekspresi, kontak benda, serta reaksi pendengar. Sisakan ruang untuk simbol dan subtitle. Pakai split, freeze, atau panel wipe hanya ketika ada alasan cerita. Catat alasan setiap override. [Panduan kamera](references/comic-camera.md)
+
+## V13.1 Phase 7 — Uji film terintegrasi
+
+Susun satu cerita dengan blocking dan perpindahan benda yang bisa diikuti lintas adegan. Tinjau tampak karakter, tapak kaki, pegangan tangan, simbol, framing, dan subtitle dari frame hasil encode. Bandingkan pada durasi dan blocking yang sama. Catat perubahan kamera dan skala yang disengaja. Jalankan decode penuh dan cek kecocokan event fisik, cue suara, dan snapshot dunia pada clock 48 kHz. [Showcase dan workflow](templates/showcase-v13.1/README.md)

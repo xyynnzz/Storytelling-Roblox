@@ -75,4 +75,6 @@ V11 kamera, V12 audio, V13 interaksi, V14 cuaca, V15 map dinamis, V16 AI directo
 
 - Phase 5 disetujui pada `4af53ff`. Phase 5.1 memakai identitas karakter lintas episode, manifest berversi, outfit, dan integrasi VO V12. [Showcase dan registry](templates/preview-v13.1-phase5.1/README.md).
 
-- Phase 5.1 disetujui pada `20b4805`. Phase 6 memperluas kamera V11 dengan mode `comic`, pemilihan shot berdasarkan dialog, efek dan kontak, serta freeze, split dan panel wipe. Preview `Piala Warung` ada di `templates/preview-v13.1-phase6/`. Phase 7 menunggu persetujuan preview Phase 6.
+- Phase 5.1 disetujui pada `20b4805`. Phase 6 memperluas kamera V11 dengan mode `comic`, pemilihan shot berdasarkan dialog, efek dan kontak, serta freeze, split dan panel wipe. Preview `Piala Warung` ada di `templates/preview-v13.1-phase6/`. Phase 6 disetujui pada `b62d3d9`.
+
+- Phase 7 menyatukan skala R2, animasi, interaksi, efek komik, kamera, dan Audio Director dalam `Hadiah Menyusul`. Perbandingan memakai V13 `a8d12338`. Artifact dan QC ada di `templates/showcase-v13.1/`. Suara demo bersifat sementara. Showcase menunggu persetujuan sebelum merge.

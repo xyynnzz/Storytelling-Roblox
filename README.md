@@ -51,3 +51,5 @@ Phase 2 menyediakan mode animasi opt-in `animasi: v13.1` untuk gait, kontak kaki
 Phase 3 menyediakan mode `interaction_quality: v13.1` untuk grip, dudukan, serah-terima benda, pintu, dan akses kabin. [Preview before–after 19,5 detik](templates/preview-v13.1-phase3/README.md)
 
 Phase 5.1 menyediakan Character Creator dan registry lintas episode. [Undangan Desa](templates/preview-v13.1-phase5.1/README.md) · [Panduan](references/character-creator.md)
+
+V13.1 Phase 7 menyatukan perbaikan visual dalam film pendek *Hadiah Menyusul*. [Film, perbandingan V13, dan QC](templates/showcase-v13.1/README.md)

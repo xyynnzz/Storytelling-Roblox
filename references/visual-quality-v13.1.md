@@ -88,3 +88,7 @@ Proyek dengan `interaction_quality: v13.1` memakai rig ini secara default. Aktif
 Saat berputar, kedua pose diproyeksikan ke layar dari sudut pandang yang sedang dibaurkan. Tulang yang diproyeksikan dapat terlihat lebih pendek dari ukuran lokalnya. Kontak kritis sebaiknya ditempatkan setelah orientasi badan stabil. Gunakan kamera tetap dan periksa gerakan pada interval subframe untuk membedakan tekukan yang salah dari perubahan proyeksi.
 
 [Video diagnostik dan pengukuran](../templates/preview-v13.1-phase3-r2/README.md)
+
+## Phase 7 — Validasi terintegrasi
+
+Gunakan cerita dengan aksi sebab-akibat dan cek kontak kaki, tangan, gestur, ekspresi, simbol, framing, subtitle, dan kontinuitas prop. Bandingkan blocking yang sama dari checkpoint V13. Phase 4 dilewati sesuai keputusan pengguna. Phase 5 memprioritaskan efek komik, sementara karakter tetap dirender dalam gaya Classic 2D. [Film dan laporan](../templates/showcase-v13.1/README.md)

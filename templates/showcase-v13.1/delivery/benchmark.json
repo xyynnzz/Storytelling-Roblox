@@ -1,0 +1,28 @@
+{
+  "metric": "cold visual render wall seconds",
+  "workers": 3,
+  "frames": 1617,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "supersample": 2,
+  "runs": {
+    "before": 224.88,
+    "after": 206.227
+  },
+  "single_process_sample": {
+    "before": {
+      "compile_seconds": 0.1713,
+      "six_frames_wall_seconds": 3.4925,
+      "peak_rss_kib_single_process": 155108
+    },
+    "after": {
+      "compile_seconds": 0.2873,
+      "six_frames_wall_seconds": 2.4586,
+      "peak_rss_kib_single_process": 148468
+    }
+  },
+  "delta_percent": -8.29
+}

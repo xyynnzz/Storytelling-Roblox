@@ -121,6 +121,22 @@ class InteractionPolishTests(unittest.TestCase):
                 self.assertEqual(director.items["prop"].at(.66).owner,name)
                 film.frame(21)
 
+    def test_managed_prop_json_colors_render_before_and_after_pickup(self):
+        for mode in ("v13.1", "legacy"):
+            project = dict(physics_mode="v13", interaction_quality=mode,
+                           tokoh={"saka":"saka"}, adegan=[{
+                "latar":"cafe_game", "durasi":2,
+                "tokoh":[{"id":"saka","x":-400,"y":105,"hadap":"kanan"}],
+                "benda":[{"id":"gift","jenis":"kado","kelola":True,"x":-325,"y":-155,
+                          "warna":[220,80,110],"pita":[245,197,104]}],
+                "actions":[{"id":"take","actor":"saka","target":"gift","action":"pickup",
+                            "start":.25,"override":{"posisi":[-400,105]}}],
+            }])
+            film = load(project,self.path)
+            self.assertEqual(film.scenes[0].director.items["gift"].at(.8).owner,"saka")
+            for frame in (3,24):
+                self.assertEqual(film.frame(frame).size,(480,270))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -24,3 +24,5 @@ output/
 **/.registry.lock
 
 /templates/preview-v13.1-phase6/*/out/
+
+/templates/showcase-v13.1/*/out/
