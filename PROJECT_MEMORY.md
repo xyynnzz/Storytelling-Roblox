@@ -50,6 +50,31 @@ Checkpoint `9299870b884709a0ebb6711b1eeabd8d3693a69a` adalah dasar `main` saat p
 - Buat atau pilih aset sesuai naskah, genre, lokasi, emosi, dan kejadian. Catat sumber dan lisensi aset eksternal. Jika aset belum tersedia, gunakan audio prosedural atau generator yang tersedia dan diizinkan. Susun soundtrack per film dengan variasi yang sesuai cerita.
 - Mixer V12 memakai variasi aransemen deterministik dari cerita, mengikuti cuaca pada adegan, dan mencatat fallback prosedural untuk berkas cue yang hilang atau tanpa lisensi. Jalur VO resmi, preview, dan legacy tetap tersedia.
 
+## V13 Advanced Physics & Interaction Director PRO MAX
+
+- PR #4 V12 merged ke main pada `4b1d43dc41e3aee15a640c0e81cb45f05b5e1776`. Branch `checkpoint/v12-before-v13` menunjuk commit tersebut.
+- Mode V13 opt-in memakai 120 Hz untuk body benda, perencana aksi berdependensi, serta event pada jam audio 48 kHz. Aset dan renderer lama dipakai kembali.
+- Showcase V13 memakai audio demo lokal yang berstatus preview dan fallback energi. VO resmi tetap disediakan pengguna.
+
+## V13.1 Visual & Animation Quality Overhaul
+
+- Phase 1 dari `a8d12338`, checkpoint `checkpoint/v13-before-v13.1`. Draft PR #5 V13 masih terbuka.
+- Preview 12 detik memakai skala opt-in `world_scale: v13.1`, kamera tetap dan pementasan yang sama untuk setiap perbandingan. Standar dimensi, audit 14 frame dan pemeriksaan kabin tersimpan pada dokumentasi V13.1.
+- Phase 1 R2 berangkat dari `4dfed52`. Mode `world_scale: v13.1-r2` memakai dua jalur perspektif NPC, profil pagar/bangku/pohon, serta anchor lantai dan kabin. Perbandingan V13, R1 dan R2 tersedia di `templates/preview-v13.1-r2/`.
+- Phase 1 R2 disetujui pada checkpoint `da0ef2f`. Phase 2 menambahkan mode opt-in `animasi: v13.1` dengan tapak kaki terkunci selama fase tumpu, transisi gait, serta ekspresi pembicara dan pendengar. Preview dan hasil pengukuran ada di `templates/preview-v13.1-phase2/`.
+- Phase 2 disetujui pada checkpoint `5ac881b`. Lima klip demo Phase 2 memakai eSpeak NG dan alignment energi.
+- Phase 3 memakai `interaction_quality: v13.1` untuk pose kontak, duduk, interaksi gelas, penarikan furnitur, engsel dan akses kabin. Preview cafe, pintu dan mobil serta metrik rig ada di `templates/preview-v13.1-phase3/`. Kebijakan VO V12 tetap berlaku. Phase 4 dilewati atas keputusan pengguna.
+
 ## Roadmap
 
 V11 kamera, V12 audio, V13 interaksi, V14 cuaca, V15 map dinamis, V16 AI director, V17 kontinuitas dan QC, V18 pipeline produksi.
+
+- Phase 3 R2 berangkat dari `c60227a`. Perbaikan siku memakai engsel lokal dengan pole sesuai tampak dan batas fleksi 145°. Diagnosis dan preview bersih, skeleton, serta before–after ada di `templates/preview-v13.1-phase3-r2/`.
+
+- Phase 5 dari `8a37e21` mengganti Lighting, Shadow & Depth dengan Comic Visual Effects & Scene Enhancement. Mode `comic_fx` memakai cue visual dan audio pada clock master 48 kHz. Preview, katalog, timeline, skema, dan QC ada di `templates/preview-v13.1-phase5/`. Kebijakan VO resmi V12 berlaku.
+
+- Phase 5 disetujui pada `4af53ff`. Phase 5.1 memakai identitas karakter lintas episode, manifest berversi, outfit, dan integrasi VO V12. [Showcase dan registry](templates/preview-v13.1-phase5.1/README.md).
+
+- Phase 5.1 disetujui pada `20b4805`. Phase 6 memperluas kamera V11 dengan mode `comic`, pemilihan shot berdasarkan dialog, efek dan kontak, serta freeze, split dan panel wipe. Preview `Piala Warung` ada di `templates/preview-v13.1-phase6/`. Phase 6 disetujui pada `b62d3d9`.
+
+- Phase 7 menyatukan skala R2, animasi, interaksi, efek komik, kamera, dan Audio Director dalam `Hadiah Menyusul`. Perbandingan memakai V13 `a8d12338`. Artifact dan QC ada di `templates/showcase-v13.1/`. Suara demo bersifat sementara. Showcase menunggu persetujuan sebelum merge.

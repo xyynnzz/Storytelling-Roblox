@@ -219,3 +219,31 @@ Baca `references/audio-v12.md` dan Voice Bible `assets/audio/voices.json`. AI me
 2. Ekspor Dialogue Production Sheet melalui `audio.py <proyek> --prepare`. Bila take belum lengkap, serahkan CSV/JSON dan status `awaiting_voiceover`. `--production-sheet` mengekspor lembar saja.
 3. Masukkan WAV, MP3, atau M4A dari pengguna sesuai jalur pada lembar. Jalankan `--prepare` kembali setelah menerima atau mengganti take. Durasi rekaman menggerakkan timeline, lip-sync, subtitle, ekspresi, cue animasi terjangkar, dan kamera. Pertahankan karakteristik rekaman dan minta persetujuan sebelum mengaktifkan pemrosesan suara tambahan.
 4. Pada status `voiceover_ready`, periksa overlap, blocking, framing, dan timing. Render ulang setelah perubahan take dan gunakan mixer V12 untuk `out/film.mp4`. Ukur WAV dan AAC, periksa visual kedua rasio, lalu laporkan pemeriksaan otomatis dan dengar secara terpisah.
+
+## V13 Advanced Physics & Interaction Director PRO MAX
+
+Untuk adegan dengan benda bergerak, kontak, kendaraan, atau traversal yang memerlukan V13, baca `references/physics-v13.md`. Terapkan `physics_mode: v13` hanya pada adegan yang memerlukannya. Turunkan rute, desain blocking, target genggam, properti ber-ID, dan dependensi aksi dari maksud naskah. Untuk gerak yang melibatkan aktor lain, periksa lane, arah hadap, jarak dan kepemilikan tangan sebelum menyusun timing. Pastikan kamera memberi waktu agar penonton melihat akibat tindakan. Pakai batas fisika untuk menguji rencana dan sesuaikan staging jika target tidak terjangkau. Pakai peristiwa fisik untuk foley dan pertahankan handoff audio resmi V12.
+
+## Standar visual V13.1
+
+Baca `references/visual-quality-v13.1.md` sebelum mengatur skala aset interaksi. Gunakan tinggi avatar dewasa sebagai unit bersama untuk ukuran prop, ground contact, anchor, collider, dan framing. Bedakan NPC ambien pada layer belakang dari NPC pemeran di bidang interaksi. Uji kamera tetap dan contact sheet sebelum menilai kualitas animasi atau membangun film panjang. Terapkan perbaikan bertahap sesuai persetujuan fase.
+
+Untuk polish gerak, aktifkan `animasi: v13.1`. Susun jalur aksi dengan durasi yang masuk akal untuk jalan dan lari. Periksa kaki tumpu dari frame berurutan pada kamera tetap, lalu periksa awalan, pengereman, perubahan arah, dan pendaratan. Arahkan pandangan dan gestur dari tokoh yang sedang bicara pada timeline V12. Gunakan label suara demo saat VO resmi belum tersedia.
+
+Untuk blocking interaksi, aktifkan `interaction_quality: v13.1` bersama aksi V13. Mulai dari anchor lantai dan permukaan, lalu tentukan pegangan yang bisa dijangkau dan posisi berdampingan. Gunakan dependensi aksi agar genggaman terbentuk sebelum benda bergerak dan agar kedua tangan bertemu saat handoff. Periksa kontak pada cuplikan tetap sebelum mengunci pementasan. VO resmi berasal dari pengguna. Audio Director menyiapkan musik, ambience, dan efek.
+
+## V13.1 Phase 5 — Pengarahan efek komik
+
+Tentukan beat yang perlu aksen visual. Gunakan `comic_fx` untuk menautkan simbol ke kepala, jejak ke gerak, dan cue benturan ke kontak fisik. Beri waktu respons setelah dialog, pilih satu simbol utama per tokoh, lalu atur intensitas berdasarkan adegan dan kepribadian. Periksa wajah, subtitle, dan framing vertikal dari preview sebelum mengunci cue. Pengguna hanya menyediakan VO resmi. Audio Director menangani musik dan seluruh SFX. [Panduan dan skema](references/comic-effects.md)
+
+## V13.1 Phase 5.1 — Character Creator
+
+Sebelum membuat aset, tandai pemeran yang benar-benar tampil dan catat alias yang didukung konteks. Gunakan registry per seri, tinjau validasi, dan simpan outfit sebagai varian. Jaga kode permanen ketika naskah memanggil tokoh melalui nama lain. Gunakan lembar V12 untuk VO pengguna. [Panduan](references/character-creator.md)
+
+## V13.1 Phase 6 — Animated Comic Camera
+
+Gunakan `kamera.mode: comic` untuk menjaga cakupan percakapan dan memilih aksen dari aksi, ekspresi, kontak benda, serta reaksi pendengar. Sisakan ruang untuk simbol dan subtitle. Pakai split, freeze, atau panel wipe hanya ketika ada alasan cerita. Catat alasan setiap override. [Panduan kamera](references/comic-camera.md)
+
+## V13.1 Phase 7 — Uji film terintegrasi
+
+Susun satu cerita dengan blocking dan perpindahan benda yang bisa diikuti lintas adegan. Tinjau tampak karakter, tapak kaki, pegangan tangan, simbol, framing, dan subtitle dari frame hasil encode. Bandingkan pada durasi dan blocking yang sama. Catat perubahan kamera dan skala yang disengaja. Jalankan decode penuh dan cek kecocokan event fisik, cue suara, dan snapshot dunia pada clock 48 kHz. [Showcase dan workflow](templates/showcase-v13.1/README.md)

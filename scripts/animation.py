@@ -92,6 +92,9 @@ def gait_stride(style):
 
 
 def contact_times(move, scale):
+    if "_contacts" in move:
+        yield from move["_contacts"]
+        return
     distance = move["lengths"][-1] if "lengths" in move else abs(move["x1"] - move["x0"])
     step = gait_stride(move["gaya"]) * scale / 2
     if step <= 0:
@@ -154,7 +157,7 @@ class Animation:
                     target = reach[name]
                     self.reach[side].add(t, blend, fixed((*target, 1) if target is not None else None))
 
-    def sample(self, st, t, move, p, actor_scale):
+    def sample(self, st, t, move, p, actor_scale, authored_arms=True):
         body = self.body.sample(t)
         st.update(body)
         st["v10"] = True
@@ -223,9 +226,10 @@ class Animation:
                 st["lean"] += 4 * impact
                 motion += 7 * impact
 
-        for side in "LR":
-            a, e, hand, weight = self.arms[side].sample(t)
-            st["arms"][side] = mix_arm(st["arms"][side], (a, e, hand), weight)
+        if authored_arms:
+            for side in "LR":
+                a, e, hand, weight = self.arms[side].sample(t)
+                st["arms"][side] = mix_arm(st["arms"][side], (a, e, hand), weight)
         st["hair_sway"] = motion + 1.8 * sin(3 * t)
         st["bag_sway"] = motion * .58
         return st

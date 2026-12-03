@@ -1,0 +1,698 @@
+{
+  "judul": "Hadiah Menyusul — Animated Comic",
+  "ukuran": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "physics_mode": "v13",
+  "audio_mode": "v12",
+  "audio_v12": {
+    "voiceover_mode": "preview",
+    "provider": "local",
+    "subtitle": {
+      "size": 40
+    }
+  },
+  "subtitle": true,
+  "musik": "auto",
+  "vol_musik": 0.16,
+  "fade_masuk": 0,
+  "fade_keluar": 0.32,
+  "tokoh": {
+    "dreams": "dreams",
+    "saka": "saka",
+    "vanesa": "vanesa",
+    "vi": "vi",
+    "nuy": "nuy",
+    "mak": "mak",
+    "key": "key"
+  },
+  "adegan": [
+    {
+      "id": "undian",
+      "latar": "lobi",
+      "durasi": 11.6,
+      "genre": "comedy",
+      "tokoh": [
+        {
+          "id": "dreams",
+          "x": 475,
+          "y": 110,
+          "hadap": "kiri",
+          "aksi": [
+            {
+              "t": 0.62,
+              "pose": "tunjuk_kiri",
+              "baur": 0.32
+            },
+            {
+              "t": 5.65,
+              "pose": "bicara_aktif",
+              "baur": 0.32
+            }
+          ]
+        },
+        {
+          "id": "saka",
+          "x": -710,
+          "y": 110,
+          "hadap": "kanan",
+          "aksi": [
+            {
+              "t": 1.7,
+              "ke_x": -100,
+              "durasi": 2.1,
+              "gaya": "lari"
+            },
+            {
+              "t": 5.0,
+              "pose": "garuk",
+              "baur": 0.32
+            }
+          ]
+        },
+        {
+          "id": "mak",
+          "x": -610,
+          "y": 258,
+          "hadap": "kanan",
+          "aksi": [
+            {
+              "t": 7.95,
+              "pose": "pinggang",
+              "baur": 0.32
+            }
+          ]
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "sign",
+          "speaker": "dreams",
+          "start": 0.5,
+          "text": "Hadiah undian ada di meja kafe.",
+          "emotion": "neutral"
+        },
+        {
+          "id": "claim",
+          "speaker": "saka",
+          "start": 4.14,
+          "text": "Kotak merah itu pasti hadiahku!",
+          "emotion": "excited"
+        },
+        {
+          "id": "warning",
+          "speaker": "dreams",
+          "start": 6.45,
+          "text": "Baca kartunya dulu.",
+          "emotion": "neutral"
+        },
+        {
+          "id": "mak",
+          "speaker": "mak",
+          "start": 8.59,
+          "text": "Saka, tunggu yang punya!",
+          "emotion": "angry"
+        }
+      ],
+      "transisi": {
+        "jenis": "potong"
+      },
+      "opsi": {
+        "crowd": false,
+        "traffic": false,
+        "furniture_backdrop": false
+      },
+      "comic_fx": {
+        "style": "standard",
+        "effects": [
+          {
+            "id": "race",
+            "type": "typography",
+            "start": 2.22,
+            "duration": 0.64,
+            "screen": [
+              0.52,
+              0.27
+            ],
+            "text": "WUSSH!",
+            "rotation": -8,
+            "scale": 0.65
+          }
+        ]
+      },
+      "teks": [
+        {
+          "t": 0.1,
+          "sampai": 1.32,
+          "isi": "Hadiah Menyusul",
+          "gaya": "judul",
+          "ukuran": 49,
+          "posisi": [
+            0.5,
+            0.13
+          ]
+        },
+        {
+          "t": 0.18,
+          "sampai": 1.75,
+          "isi": "Suara demo sementara",
+          "gaya": "kapsul",
+          "ukuran": 24,
+          "posisi": [
+            0.81,
+            0.2
+          ]
+        }
+      ],
+      "kamera": {
+        "mode": "comic",
+        "physics_beats": false,
+        "depth": false
+      }
+    },
+    {
+      "id": "kotak",
+      "latar": "cafe_game",
+      "durasi": 15.5,
+      "genre": "comedy",
+      "tokoh": [
+        {
+          "id": "saka",
+          "x": -450,
+          "y": 119,
+          "hadap": "kanan",
+          "aksi": []
+        },
+        {
+          "id": "nuy",
+          "x": -67,
+          "y": 110,
+          "hadap": "kiri",
+          "aksi": [
+            {
+              "t": 1.1,
+              "pose": "mikir",
+              "baur": 0.32
+            },
+            {
+              "t": 8.22,
+              "pose": "bicara_aktif",
+              "baur": 0.32
+            }
+          ]
+        },
+        {
+          "id": "key",
+          "x": 555,
+          "y": 110,
+          "hadap": "kiri",
+          "aksi": [
+            {
+              "t": 7.88,
+              "pose": "kaget",
+              "baur": 0.32
+            },
+            {
+              "t": 10.9,
+              "pose": "mikir",
+              "baur": 0.32
+            }
+          ]
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "sure",
+          "speaker": "saka",
+          "start": 1.22,
+          "text": "Lihat! Pitanya aja mewah.",
+          "emotion": "excited"
+        },
+        {
+          "id": "take",
+          "speaker": "nuy",
+          "start": 6.78,
+          "text": "Sini, aku bacain kartunya.",
+          "emotion": "neutral"
+        },
+        {
+          "id": "key",
+          "speaker": "key",
+          "start": 10.24,
+          "text": "Key boleh lihat juga?",
+          "emotion": "happy"
+        },
+        {
+          "id": "turn",
+          "speaker": "nuy",
+          "start": 12.74,
+          "text": "Lho, ini bukan nama kau.",
+          "emotion": "confused"
+        }
+      ],
+      "transisi": {
+        "jenis": "potong"
+      },
+      "opsi": {
+        "crowd": false,
+        "traffic": false,
+        "furniture_backdrop": false
+      },
+      "benda": [
+        {
+          "id": "table",
+          "jenis": "meja",
+          "x": -42,
+          "y": 122,
+          "skala": 1.72,
+          "world_scale": false,
+          "lapis": "belakang",
+          "tetap": true,
+          "warna": [
+            149,
+            101,
+            79
+          ]
+        },
+        {
+          "id": "gift",
+          "jenis": "kado",
+          "x": -257,
+          "y": -151,
+          "skala": 0.88,
+          "kelola": true,
+          "offset_genggam": [
+            7,
+            -2
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "walk",
+          "actor": "saka",
+          "action": "walk",
+          "start": 2.34,
+          "to": [
+            -340,
+            130
+          ],
+          "duration": 0.83,
+          "override": {
+            "jalur": []
+          }
+        },
+        {
+          "id": "take_gift",
+          "actor": "saka",
+          "action": "pickup",
+          "start": 4.1,
+          "target": "gift",
+          "override": {
+            "posisi": [
+              -340,
+              130
+            ],
+            "jalur": []
+          }
+        },
+        {
+          "id": "transfer",
+          "actor": "saka",
+          "action": "handoff",
+          "start": 7.48,
+          "target": "gift",
+          "to": "nuy",
+          "override": {
+            "posisi": [
+              -278,
+              113
+            ],
+            "kontak": [
+              -171,
+              -148
+            ],
+            "jalur": []
+          }
+        }
+      ],
+      "comic_fx": {
+        "style": "standard",
+        "effects": [
+          {
+            "id": "pickup",
+            "type": "typography",
+            "start": 4.52,
+            "duration": 0.61,
+            "screen": [
+              0.25,
+              0.24
+            ],
+            "text": "TAP!",
+            "scale": 0.58
+          }
+        ]
+      },
+      "kamera": {
+        "mode": "comic",
+        "physics_beats": false,
+        "depth": false,
+        "scene_transition": {
+          "type": "comic_panel",
+          "duration": 0.3
+        }
+      }
+    },
+    {
+      "id": "kartu",
+      "latar": "cafe_game",
+      "durasi": 13.3,
+      "genre": "comedy",
+      "tokoh": [
+        {
+          "id": "vanesa",
+          "x": -655,
+          "y": 120,
+          "hadap": "kanan",
+          "aksi": [
+            {
+              "t": 5.78,
+              "pose": "tunjuk",
+              "baur": 0.32
+            }
+          ]
+        },
+        {
+          "id": "nuy",
+          "x": -67,
+          "y": 110,
+          "hadap": "depan",
+          "aksi": [
+            {
+              "t": 1.8,
+              "pose": "mikir",
+              "baur": 0.32
+            }
+          ]
+        },
+        {
+          "id": "vi",
+          "x": 375,
+          "y": 110,
+          "hadap": "kiri",
+          "aksi": [
+            {
+              "t": 5.8,
+              "pose": "diam",
+              "baur": 0.32
+            },
+            {
+              "t": 9.6,
+              "pose": "angkat_bahu",
+              "baur": 0.32
+            }
+          ]
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "read",
+          "speaker": "nuy",
+          "start": 1.17,
+          "text": "Untuk yang paling sabar menunggu.",
+          "emotion": "neutral"
+        },
+        {
+          "id": "tease",
+          "speaker": "vanesa",
+          "start": 4.86,
+          "text": "Berarti bukan Saka.",
+          "emotion": "sarcastic"
+        },
+        {
+          "id": "silence",
+          "speaker": "vi",
+          "start": 8.03,
+          "text": "Aku dari tadi diam.",
+          "emotion": "neutral"
+        },
+        {
+          "id": "nuy_award",
+          "speaker": "nuy",
+          "start": 10.44,
+          "text": "Ya udah, buat kau.",
+          "emotion": "neutral"
+        }
+      ],
+      "transisi": {
+        "jenis": "potong"
+      },
+      "opsi": {
+        "crowd": false,
+        "traffic": false,
+        "furniture_backdrop": false
+      },
+      "benda": [
+        {
+          "id": "table",
+          "jenis": "meja",
+          "x": -42,
+          "y": 122,
+          "skala": 1.72,
+          "world_scale": false,
+          "lapis": "belakang",
+          "tetap": true,
+          "warna": [
+            149,
+            101,
+            79
+          ]
+        },
+        {
+          "id": "chair",
+          "jenis": "kursi",
+          "x": -655,
+          "y": 120,
+          "tetap": true,
+          "lapis": "belakang",
+          "warna": [
+            183,
+            110,
+            84
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "seat",
+          "actor": "vanesa",
+          "action": "sit",
+          "start": 0.3,
+          "target": "chair",
+          "override": {
+            "hadap": "kanan"
+          }
+        }
+      ],
+      "comic_fx": {
+        "style": "subtle",
+        "effects": [
+          {
+            "id": "deadpan",
+            "type": "ellipsis",
+            "start": 7.47,
+            "duration": 1.08,
+            "actor": "vi",
+            "audio": false
+          }
+        ]
+      },
+      "kamera": {
+        "mode": "comic",
+        "physics_beats": false,
+        "depth": false,
+        "beats": [
+          {
+            "start": 10.02,
+            "kind": "reveal",
+            "targets": [
+              "nuy",
+              "vi"
+            ],
+            "reason": "Kembalikan perhatian pada pemilik hadiah."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hadiah",
+      "latar": "cafe_game",
+      "durasi": 13.5,
+      "genre": "comedy",
+      "tokoh": [
+        {
+          "id": "nuy",
+          "x": -67,
+          "y": 110,
+          "hadap": "kanan",
+          "aksi": []
+        },
+        {
+          "id": "vi",
+          "x": 375,
+          "y": 110,
+          "hadap": "kiri",
+          "aksi": [
+            {
+              "t": 7.16,
+              "pose": "mikir",
+              "baur": 0.32
+            },
+            {
+              "t": 10.3,
+              "pose": "angkat_bahu",
+              "baur": 0.32
+            }
+          ]
+        },
+        {
+          "id": "saka",
+          "x": 645,
+          "y": 110,
+          "hadap": "kiri",
+          "aksi": [
+            {
+              "t": 0.6,
+              "pose": "pinggang",
+              "baur": 0.32
+            },
+            {
+              "t": 8.72,
+              "pose": "kaget",
+              "baur": 0.32
+            }
+          ]
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "hand",
+          "speaker": "nuy",
+          "start": 0.84,
+          "text": "Nih, Vi. Hadiahnya.",
+          "emotion": "neutral"
+        },
+        {
+          "id": "vi",
+          "speaker": "vi",
+          "start": 5.42,
+          "text": "Ada kartu lagi.",
+          "emotion": "neutral"
+        },
+        {
+          "id": "punch",
+          "speaker": "vi",
+          "start": 7.6,
+          "text": "Hadiah menyusul.",
+          "emotion": "neutral"
+        },
+        {
+          "id": "saka",
+          "speaker": "saka",
+          "start": 10.25,
+          "text": "Nah, kalau itu aku juara.",
+          "emotion": "excited"
+        }
+      ],
+      "transisi": {
+        "jenis": "potong"
+      },
+      "opsi": {
+        "crowd": false,
+        "traffic": false,
+        "furniture_backdrop": false
+      },
+      "benda": [
+        {
+          "id": "table",
+          "jenis": "meja",
+          "x": -42,
+          "y": 122,
+          "skala": 1.72,
+          "world_scale": false,
+          "lapis": "belakang",
+          "tetap": true,
+          "warna": [
+            149,
+            101,
+            79
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "winner",
+          "actor": "nuy",
+          "action": "handoff",
+          "start": 2.95,
+          "target": "gift",
+          "to": "vi",
+          "duration": 1.17,
+          "override": {
+            "posisi": [
+              163,
+              110
+            ],
+            "kontak": [
+              269,
+              -126
+            ],
+            "jalur": []
+          }
+        }
+      ],
+      "comic_fx": {
+        "style": "standard",
+        "effects": [
+          {
+            "id": "reveal",
+            "type": "exclamation",
+            "start": 8.38,
+            "duration": 0.62,
+            "actor": "saka",
+            "audio": false
+          },
+          {
+            "id": "tag",
+            "type": "ellipsis",
+            "start": 9.0,
+            "duration": 0.91,
+            "actor": "vi",
+            "audio": false
+          }
+        ]
+      },
+      "kamera": {
+        "mode": "comic",
+        "physics_beats": false,
+        "depth": false,
+        "beats": [
+          {
+            "start": 10.2,
+            "kind": "punchline",
+            "targets": [
+              "saka"
+            ],
+            "reason": "Tahan close-up saat Saka membalik lelucon."
+          }
+        ]
+      }
+    }
+  ],
+  "animasi": "v13.1",
+  "world_scale": "v13.1-r2",
+  "interaction_quality": "v13.1",
+  "arm_rig": "v13.1-r2"
+}

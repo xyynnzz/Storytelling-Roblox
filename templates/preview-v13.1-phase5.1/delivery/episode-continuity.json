@@ -1,0 +1,18 @@
+{
+  "id": "CHR_KALONGAWI_PAK_DARMA_001",
+  "episode_a": "generated",
+  "episode_b": "reused",
+  "identical_render_per_view": {
+    "depan": true,
+    "kiri": true,
+    "kanan": true
+  },
+  "outfit_identity_matches": true,
+  "outfit_pixels_differ": true,
+  "rig_matches": true,
+  "character_count_generated": 4,
+  "compile_wall_seconds": {
+    "episode-a": 0.17323,
+    "episode-b": 0.0679
+  }
+}

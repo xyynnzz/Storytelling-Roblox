@@ -1,0 +1,42 @@
+{
+  "CHR_KALONGAWI_PAK_DARMA_001": {
+    "mode": "generated",
+    "identity_hash": "a76af52b8e89d37803b683fa17b06ebfcf7f52c6dc2b8661f2f4f4e1eb2e87d4",
+    "asset_version": 1,
+    "rig": {
+      "template": "classic_2d",
+      "arm_rig": "v13.1-r2",
+      "scale": 1.07
+    }
+  },
+  "CHR_KALONGAWI_RIAN_001": {
+    "mode": "generated",
+    "identity_hash": "828a71ff84b66a0a054dd242ab7682cb4cfd299130c715322ff58c1cdf7725db",
+    "asset_version": 1,
+    "rig": {
+      "template": "classic_2d",
+      "arm_rig": "v13.1-r2",
+      "scale": 1.0
+    }
+  },
+  "CHR_KALONGAWI_MBAH_SARI_001": {
+    "mode": "generated",
+    "identity_hash": "1442e7cdc5cd4e4f0be2eb207b35642ccc89180b4ce5652987c2ed4f65dc6283",
+    "asset_version": 1,
+    "rig": {
+      "template": "classic_2d",
+      "arm_rig": "v13.1-r2",
+      "scale": 0.8742
+    }
+  },
+  "CHR_KALONGAWI_BU_RINA_001": {
+    "mode": "generated",
+    "identity_hash": "52fc01f57037ac20f46bb5646f9a207518089f6b3f4c838d59513dbc4806d780",
+    "asset_version": 1,
+    "rig": {
+      "template": "classic_2d",
+      "arm_rig": "v13.1-r2",
+      "scale": 1.0
+    }
+  }
+}

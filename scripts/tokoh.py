@@ -111,7 +111,10 @@ def casting(spec):
     """spec = nama preset (str) atau dict {'dasar': 'raka', ...override}. Kembalikan dict lengkap."""
     if isinstance(spec, str):
         spec = {"dasar": spec}
-    base = dict(PRESET.get(spec.get("dasar", "dreams"), PRESET["dreams"]))
+    source = spec.get("dasar","dreams")
+    base = {} if source=="classic_generated" else dict(PRESET.get(source,PRESET["dreams"]))
+    if source=="classic_generated":
+        base["generated_character"] = True
     base.update({k: (tuple(v) if isinstance(v, list) and len(v) == 3 and all(isinstance(i, int) for i in v) else v)
                  for k, v in spec.items() if k != "dasar"})
     base.setdefault("skala", 1.0)
@@ -352,6 +355,10 @@ class Tokoh:
             from sideview import draw_profile
             return draw_profile(c, p, st)
         s = st["s"] * p["skala"]
+        arm_state = st if st.get("arm_r2") else None
+        if st.get("seat_constraint"):
+            from interaction_polish import align_seat
+            st = align_seat(st,HIP_Y-6,s)
         fl = st["flip"]
         sx, sy = st.get("squash", (1.0, 1.0))
         lean = math.radians(st.get("lean", 0))
@@ -388,6 +395,9 @@ class Tokoh:
         skin = kulit_of(p)
         skin_t = gelap(skin, 0.14)
         self._ctx = dict(T=T, TT=TT, s=s, fl=fl, ow=ow, skin=skin, kemeja=kemeja, kemeja2=kemeja2, bawah_c=bawah_c, sepatu=sepatu)
+        self._ctx["contact_accurate"] = st.get("polished_interactions", False)
+        if st.get("polished"):
+            self._ctx["shoulder_sway"] = st["shoulder_sway"]
         c.bayang(st["x"], st["y"] + 3 * s, 92 * s, 14 * s, a=70)
 
         # ---- belakang: ransel + rambut panjang
@@ -435,6 +445,9 @@ class Tokoh:
 
         # ---- kaki
         feet, knees, hip = self._legs(st, T, sit)
+        if "interaction_geometry" in st:
+            st["interaction_geometry"].update(hip_y=sum(v[1] for v in hip)/2,
+                                               foot_y=[v[1]+7*s for v in feet])
         skirt = p.get("bawah") == "rok"
         for i in (0, 1):
             ax, ay = hip[i]
@@ -503,6 +516,9 @@ class Tokoh:
                     y1 = SHOULDER_Y + (HIP_Y - SHOULDER_Y) * (k + 1) / n
                     c.poly(TT([(-TORSO_W / 2 + 2, y0 + (2 if k == 0 else 0)), (TORSO_W / 2 - 2, y0 + (2 if k == 0 else 0)), (TORSO_W / 2 - 2, y1 - (2 if k == n - 2 else 0)), (-TORSO_W / 2 + 2, y1 - (2 if k == n - 2 else 0))]), kemeja2)
             c.poly(TT(_cham(torso, 9)), None, ow * .8, gelap(kemeja2, .30))
+        if p.get("component_uniform"):
+            from character_creator import draw_component
+            draw_component(c,p,T,s,"component_uniform","front")
         if p.get("tank"):            # tank top: pita kulit di atas dada (bahu terbuka)
             c.poly(TT(_cham([(-TORSO_W / 2, SHOULDER_Y), (TORSO_W / 2, SHOULDER_Y), (TORSO_W / 2, SHOULDER_Y + 20), (-TORSO_W / 2, SHOULDER_Y + 20)], 3)), skin, ow, OUT)
         if p.get("hati_dada"):       # hati putih di dada (pengganti logo)
@@ -588,7 +604,8 @@ class Tokoh:
         for side, key in (("L", -1), ("R", 1)):
             a, e, hk = arms[side]
             hands[side] = self._arm(c, T, s, key, a, e, hk, warna(p.get("lengan_warna"), kemeja),
-                                    ow, st.get("reach", {}).get(side), inverse, st.get("v10", False))
+                                    ow, st.get("reach", {}).get(side), inverse, st.get("v10", False),
+                                    arm_state)
 
         # ---- kepala
         self._head(c, st, T, s, fl, ow)
@@ -687,6 +704,9 @@ class Tokoh:
                 f_stand = (st["x"] + dx * st["flip"] * scale * sx, foot_y)
                 f_sit = (st["x"] + (hx + 96) * st["flip"] * scale * sx, foot_y)
             foot = (lerp(f_stand[0], f_sit[0], sit), lerp(f_stand[1], f_sit[1], sit))
+            if "seat_feet" in st:
+                sx, sy = st["seat_feet"][int(sgn > 0)]
+                foot = (sx, sy - 7 * st["s"] * self.p["skala"])
             mid = ((hipw[0] + foot[0]) / 2, (hipw[1] + foot[1]) / 2)
             k_sit = T(hx + 88, HIP_Y + SIT_DROP - 4, True)
             knee = (lerp(mid[0], k_sit[0], sit), lerp(mid[1], k_sit[1], sit))
@@ -696,26 +716,15 @@ class Tokoh:
         return feet, knees, hips
 
     # ------------------------------------------------------------ lengan
-    def _arm(self, c, T, s, sgn, a, e, hk, sleeve, ow, target, inverse, v10):
+    def _arm(self, c, T, s, sgn, a, e, hk, sleeve, ow, target, inverse, v10, arm_state=None):
         ctx = self._ctx
         skin, kemeja2 = ctx["skin"], ctx["kemeja2"]
-        if v10:
-            weight = e_io((max(a, abs(e)) - 14) / 20)
-            a, e = a * lerp(.35, 1, weight), e * lerp(.35, 1, weight)
-        elif 0 <= a <= 24 and abs(e) <= 24:      # lengan balok menggantung hampir lurus (tidak mengembang)
-            a, e = a * 0.35, e * 0.35
-        ar, br = math.radians(a), math.radians(a + e)
-        sh = (sgn * SHOULDER_X, SHOULDER_Y + 20)
-        el = (sh[0] + sgn * math.sin(ar) * UP_ARM, sh[1] + math.cos(ar) * UP_ARM)
-        hd = (el[0] + sgn * math.sin(br) * FORE_ARM, el[1] + math.cos(br) * FORE_ARM)
-        if target and target[2]:
-            from animation import reach_arm
-            grip = (hd[0] - sgn * math.sin(br) * 12, hd[1] - math.cos(br) * 12)
-            el, grip = reach_arm(sh, el, grip, UP_ARM, FORE_ARM - 12, target, inverse, sgn)
-            length = math.dist(el, grip)
-            if length > 1e-6:
-                hd = tuple(g + (g - j) * 12 / length for j, g in zip(el, grip))
-        S, E, H = T(*sh), T(*el), T(*hd)
+        if arm_state is not None:
+            from arm_rig import projected_arm
+            rig = projected_arm(arm_state,s,"L" if sgn < 0 else "R")
+            S,E,H = (rig[key] for key in ("shoulder","elbow","tip"))
+        else:
+            S,E,H,grip = self._legacy_arm_points(T,sgn,a,e,target,inverse,v10)
         w = ARM_W * s
         panjang = self.p.get("lengan", "pendek" if not kemeja2 else "panjang") == "panjang"
         # lengan atas
@@ -744,8 +753,34 @@ class Tokoh:
         if hk == "t":
             c.poly(_cham(_quad((H[0], H[1] - 6 * s), (H[0] + sgn * 2 * s, H[1] - 26 * s), 15 * s), 3 * s), skin, ow * .8, OUT)
         # titik pegang = tengah blok tangan
+        if arm_state is not None:
+            return rig
         hc = (H[0] - math.cos(ang) * 12 * s, H[1] - math.sin(ang) * 12 * s)
+        if ctx["contact_accurate"] and target and target[2]:
+            hc = T(*grip)
         return {"pos": hc, "ang": ang, "elbow": E}
+
+    def _legacy_arm_points(self, T, sgn, a, e, target, inverse, v10):
+        ctx = self._ctx
+        grip = None
+        if v10:
+            weight = e_io((max(a, abs(e)) - 14) / 20)
+            a, e = a * lerp(.35, 1, weight), e * lerp(.35, 1, weight)
+        elif 0 <= a <= 24 and abs(e) <= 24:      # lengan balok menggantung hampir lurus (tidak mengembang)
+            a, e = a * 0.35, e * 0.35
+        ar, br = math.radians(a), math.radians(a + e)
+        shift = 0 if target else ctx.get("shoulder_sway",0)*sgn
+        sh = (sgn * SHOULDER_X, SHOULDER_Y + 20 + shift)
+        el = (sh[0] + sgn * math.sin(ar) * UP_ARM, sh[1] + math.cos(ar) * UP_ARM)
+        hd = (el[0] + sgn * math.sin(br) * FORE_ARM, el[1] + math.cos(br) * FORE_ARM)
+        if target and target[2]:
+            from animation import reach_arm
+            grip = (hd[0] - sgn * math.sin(br) * 12, hd[1] - math.cos(br) * 12)
+            el, grip = reach_arm(sh, el, grip, UP_ARM, FORE_ARM - 12, target, inverse, sgn)
+            length = math.dist(el, grip)
+            if length > 1e-6:
+                hd = tuple(g + (g - j) * 12 / length for j, g in zip(el, grip))
+        return T(*sh), T(*el), T(*hd), grip
 
     def _belang(self, c, p0, p1, w, col, ext0=0.0, ext1=0.0, n=5, hingga=1.0):
         """Belang melintang pada balok lengan (n pita, selang-seling)."""
@@ -847,6 +882,10 @@ class Tokoh:
             sway = st.get("bag_sway", 0)
             c.line(HH([(face_rx + 6, 14), (face_rx + 8 + sway, 66)]), (206, 210, 222), 2.6 * s, False)
             c.poly(HH(_star(face_rx + 8 + sway, 74, 8, 0)), (214, 218, 228), ow * .5, OUT)
+        if p.get("component_hair") or p.get("component_face"):
+            from character_creator import draw_component
+            draw_component(c,p,H,s,"component_hair","front")
+            draw_component(c,p,H,s,"component_face","front")
         # topi/peci
         if p.get("peci"):
             c.poly(HH([(-78, -72), (-70, -118), (0, -130), (70, -118), (78, -72), (0, -58)]), HITAM, ow, OUT)

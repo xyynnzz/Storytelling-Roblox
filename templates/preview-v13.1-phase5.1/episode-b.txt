@@ -1,0 +1,6 @@
+SERIES: KALONGAWI
+EPISODE: episode-b
+SCENE: alias | cafe_game | 3
+CAST: Pak Kades
+SCENE: wardrobe | cafe_game | 3
+CAST: Kepala Desa

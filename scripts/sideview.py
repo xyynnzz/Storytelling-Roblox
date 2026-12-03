@@ -5,6 +5,10 @@ from stik import *
 def draw_profile(c, p, st):
     from tokoh import SIT_DROP, eks, expression, warna, kulit_of, _rr, _quad, _star, _ellpts, _head_shape
     s=st['s']*p['skala']; fl=-1 if st.get('hadap')=='kiri' else 1; x=st['x']; y=st['y']+st.get('hop',0)
+    arm_state = st if st.get("arm_r2") else None
+    if st.get("seat_constraint"):
+        from interaction_polish import align_seat
+        st = align_seat(st,-150,s)
     jump=st.get('jump_pose',0); phase=st.get('phase',0); amp=st.get('amp',0)
     lean=math.radians(st.get('lean',0)); sx,sy=st.get("squash",(1,1))
     v10 = st.get("v10", False)
@@ -36,7 +40,10 @@ def draw_profile(c, p, st):
     def limb(a,b,w,col): poly(_quad(a,b,w,ext0=3,ext1=3),col)
     skin=kulit_of(p); shirt=warna(p.get('kemeja'),PUTIH); stripe=warna(p.get('kemeja_garis')); pants=warna(p.get('bawah_warna'),HITAM); shoe=warna(p.get('sepatu'),PUTIH); hair=warna(p.get('rambut_warna'),HITAM); r=p.get('rambut')
     c.bayang(x,st['y']+3*s,65*s,10*s,a=55)
-    if p.get('ransel'): box(-57,-225,48,100,PUTIH,15); box(-65,-204,30,43,(225,225,230),8)
+    if p.get('ransel'):
+        bag_color = warna(p["ransel"],PUTIH) if p.get("generated_character") and p["ransel"] is not True else PUTIH
+        box(-57,-225,48,100,bag_color,15)
+        box(-65,-204,30,43,terang(bag_color,.12) if p.get("generated_character") else (225,225,230),8)
     if p.get('tas_botol'): box(-65+bag,-235,38,108,PUTIH,12); box(-65+bag*.6,-252,27,24,PINK,5); box(-65+bag,-220,36,32,PINK,5)
     long=r in ('vanesa','nuy','mak','key','vivy')
     def lock(points, width, color):
@@ -75,6 +82,12 @@ def draw_profile(c, p, st):
             f = inverse(x + fl * s * sx * fx, y + (fy - 8.5) * s * sy)
             k = (lerp((h[0] + f[0]) * .5 + 13 * jump, 83 + i * 5, sit),
                  lerp((h[1] + f[1]) * .5, -145, sit))
+        if "seat_feet" in st:
+            foot_x, foot_y = st["seat_feet"][i]
+            f = inverse(foot_x, foot_y - 8.5 * s * sy)
+        if "interaction_geometry" in st:
+            st["interaction_geometry"].setdefault("foot_y", []).append(T(*f)[1] + 8.5*s*sy)
+            st["interaction_geometry"]["hip_y"] = T(*h)[1]
         col=gelap(pants,.17) if i==0 else pants
         limb(h,k,49,col); limb(k,f,46,skin if p.get('celana_pendek') else col)
         if p.get('tambal'): box(k[0],k[1]-15,20,23,(111,164,123),2)
@@ -92,8 +105,14 @@ def draw_profile(c, p, st):
         if v10 or (not amp and not jump):
             a = math.radians(angles[0]) * .85
         elbow = math.radians(-angles[1]) * .75 if v10 or not jump else .65 * jump
-        sh=(0,-265); el=(math.sin(a)*65,-265+math.cos(a)*65); b=a+elbow; h=(el[0]+math.sin(b)*63,el[1]+math.cos(b)*63)
-        if v10:
+        target = st.get("reach",{}).get("R" if i else "L")
+        shift = 0 if target else st.get("shoulder_sway",0)*(2*i-1)
+        sh=(0,-265+shift); el=(math.sin(a)*65,sh[1]+math.cos(a)*65); b=a+elbow; h=(el[0]+math.sin(b)*63,el[1]+math.cos(b)*63)
+        if arm_state is not None:
+            from arm_rig import projected_arm
+            rig = projected_arm(arm_state,s,"R" if i else "L")
+            sh,el,h = (inverse(*rig[key]) for key in ("shoulder","elbow","tip"))
+        elif v10:
             from animation import reach_arm
             el, h = reach_arm(sh, el, h, 65, 63, st["reach"]["R" if i else "L"], inverse, -1)
         col=gelap(shirt,.18) if i==0 else shirt
@@ -101,11 +120,18 @@ def draw_profile(c, p, st):
         if stripe and not p.get('tanpa_lengan'):
             for u in (.25,.65):
                 v=(sh[0]+(el[0]-sh[0])*u,sh[1]+(el[1]-sh[1])*u); box(*v,35,9,stripe,1)
-        ell(*h,18,17,skin,1); hands['R' if i else 'L']={'pos':T(*h),'ang':math.atan2((h[1]-el[1]),fl*(h[0]-el[0])),'elbow':T(*el)}
+        ell(*h,18,17,skin,1)
+        if arm_state is not None:
+            hands["R" if i else "L"] = rig
+            return
+        hands['R' if i else 'L']={'pos':T(*h),'ang':math.atan2((h[1]-el[1]),fl*(h[0]-el[0])),'elbow':T(*el)}
     leg(0); arm(0); leg(1)
     box(0,-221,91,145,shirt,8)
     if stripe:
         for yy in range(-280,-155,23): box(0,yy,86,10,stripe,1)
+    if p.get("component_uniform"):
+        from character_creator import draw_component
+        draw_component(c,p,T,s,"component_uniform","side")
     if p.get('hoodie'): box(-35,-282,54,37,shirt,12)
     if p.get('dasi'): box(40,-238,10,68,warna(p['dasi']),2)
     if p.get('bawah')=='rok': box(0,-143,100,58,pants,5)
@@ -205,6 +231,12 @@ def draw_profile(c, p, st):
         hj=warna(p['hijab']); hd=warna(p.get('hijab_tua'),gelap(hj,.15))
         poly([(-70,-330),(-85,-397),(-65,-445),(-25,-460),(28,-455),(62,-429),(65,-410),(25,-419),(-5,-396),(-12,-348),(35,-312),(43,-280),(-35,-265),(-78,-295)],hj)
         line([(-60,-416),(-65,-355),(-40,-310),(25,-286)],hd,5)
+    if p.get("component_hair") or p.get("component_face"):
+        from character_creator import draw_component
+        for slot in ("component_hair","component_face"):
+            draw_component(c,p,lambda a,b:T(a,b-375),s,slot,"side")
+    if p.get("generated_character") and p.get("peci"):
+        poly([(-73,-431),(-64,-488),(37,-495),(66,-478),(70,-431)],HITAM)
     if p.get('kumis'): ell(56,-346,13,5,hair)
     if p.get('bulu_mata') and st.get('blink',0)<=.5: line([(52,-395),(60,-401)],HITAM,2)
     if p.get('headphone'): ell(-26,-382,25,33,(52,52,60),2); line([(-45,-407),(-40,-449),(3,-464),(36,-447)],HITAM,8)

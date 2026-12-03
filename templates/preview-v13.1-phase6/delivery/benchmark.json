@@ -1,0 +1,15 @@
+{
+  "metric": "cold draft visual render wall seconds",
+  "workers": 3,
+  "frames": 855,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "runs": {
+    "before": 44.46,
+    "after": 55.791
+  },
+  "delta_percent": 25.49
+}

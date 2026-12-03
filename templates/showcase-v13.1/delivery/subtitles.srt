@@ -1,0 +1,63 @@
+1
+00:00:00,500 --> 00:00:02,979
+dreams: Hadiah undian ada di meja kafe.
+
+2
+00:00:04,140 --> 00:00:06,104
+saka: Kotak merah itu pasti hadiahku!
+
+3
+00:00:06,450 --> 00:00:08,174
+dreams: Baca kartunya dulu.
+
+4
+00:00:08,590 --> 00:00:10,232
+mak: Saka, tunggu yang punya!
+
+5
+00:00:12,820 --> 00:00:14,600
+saka: Lihat! Pitanya aja mewah.
+
+6
+00:00:18,380 --> 00:00:20,977
+nuy: Sini, aku bacain kartunya.
+
+7
+00:00:21,840 --> 00:00:23,483
+key: Key boleh lihat juga?
+
+8
+00:00:24,340 --> 00:00:26,789
+nuy: Lho, ini bukan nama kau.
+
+9
+00:00:28,270 --> 00:00:30,822
+nuy: Untuk yang paling sabar menunggu.
+
+10
+00:00:31,960 --> 00:00:33,851
+vanesa: Berarti bukan Saka.
+
+11
+00:00:35,130 --> 00:00:37,134
+vi: Aku dari tadi diam.
+
+12
+00:00:37,540 --> 00:00:39,475
+nuy: Ya udah, buat kau.
+
+13
+00:00:41,240 --> 00:00:43,696
+nuy: Nih, Vi. Hadiahnya.
+
+14
+00:00:45,820 --> 00:00:47,557
+vi: Ada kartu lagi.
+
+15
+00:00:48,000 --> 00:00:49,681
+vi: Hadiah menyusul.
+
+16
+00:00:50,650 --> 00:00:52,324
+saka: Nah, kalau itu aku juara.

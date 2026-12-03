@@ -1,0 +1,254 @@
+{
+  "judul": "Storytelling Roblox V13.1 Phase 2",
+  "ukuran": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "physics_mode": "v13",
+  "world_scale": "v13.1-r2",
+  "audio_mode": "v12",
+  "audio_v12": {
+    "voiceover_mode": "preview",
+    "provider": "local",
+    "subtitle": {
+      "size": 34
+    }
+  },
+  "fade_masuk": 0,
+  "fade_keluar": 0,
+  "subtitle": true,
+  "musik": "auto",
+  "vol_musik": 0.17,
+  "tokoh": {
+    "dreams": "dreams",
+    "saka": "saka",
+    "vanesa": "vanesa",
+    "vi": "vi",
+    "nuy": "nuy",
+    "mak": "mak",
+    "key": "key"
+  },
+  "adegan": [
+    {
+      "id": "pace",
+      "latar": "lobi",
+      "durasi": 6,
+      "tokoh": [
+        {
+          "id": "saka",
+          "x": -620,
+          "y": 130,
+          "hadap": "kanan",
+          "ekspresi": "tenang",
+          "aksi": [
+            {
+              "t": 0.65,
+              "ke_x": -155,
+              "durasi": 2.38,
+              "gaya": "jalan"
+            },
+            {
+              "t": 3.03,
+              "ke_x": 365,
+              "durasi": 1.68,
+              "gaya": "lari"
+            },
+            {
+              "t": 5.07,
+              "hadap": "kiri",
+              "ekspresi": "semangat"
+            }
+          ]
+        },
+        {
+          "id": "dreams",
+          "x": 625,
+          "y": 70,
+          "hadap": "kiri",
+          "ekspresi": "tenang",
+          "aksi": []
+        }
+      ],
+      "dialogue": [],
+      "actions": [],
+      "opsi": {
+        "crowd": false,
+        "traffic": false,
+        "furniture_backdrop": false
+      },
+      "transisi": {
+        "jenis": "potong"
+      },
+      "kamera": {
+        "awal": {
+          "x": 0,
+          "y": -125,
+          "z": 1.18
+        },
+        "hidup": false,
+        "dorong_pelan": 0,
+        "auto_follow": false
+      }
+    },
+    {
+      "id": "voices",
+      "latar": "cafe_game",
+      "durasi": 6,
+      "tokoh": [
+        {
+          "id": "vi",
+          "x": -530,
+          "y": 130,
+          "hadap": "kanan",
+          "ekspresi": "tenang",
+          "aksi": []
+        },
+        {
+          "id": "vanesa",
+          "x": 0,
+          "y": 130,
+          "hadap": "depan",
+          "ekspresi": "tenang",
+          "aksi": [
+            {
+              "t": 4.03,
+              "hadap": "kanan"
+            }
+          ]
+        },
+        {
+          "id": "nuy",
+          "x": 520,
+          "y": 130,
+          "hadap": "kiri",
+          "ekspresi": "tenang",
+          "aksi": []
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "question",
+          "speaker": "vi",
+          "start": 0.7,
+          "text": "Lomba apa, Kak?",
+          "emotion": "confused",
+          "intensity": 0.55
+        },
+        {
+          "id": "tease",
+          "speaker": "vanesa",
+          "start": 2.62,
+          "text": "Pemanasan doang.",
+          "emotion": "sarcastic",
+          "intensity": 0.55
+        },
+        {
+          "id": "reply",
+          "speaker": "nuy",
+          "start": 4.12,
+          "text": "Aku capek.",
+          "emotion": "happy",
+          "intensity": 0.55
+        }
+      ],
+      "actions": [],
+      "opsi": {
+        "crowd": false,
+        "traffic": false,
+        "furniture_backdrop": false
+      },
+      "transisi": {
+        "jenis": "potong"
+      },
+      "kamera": {
+        "awal": {
+          "x": 0,
+          "y": -125,
+          "z": 1.18
+        },
+        "hidup": false,
+        "dorong_pelan": 0,
+        "auto_follow": false
+      }
+    },
+    {
+      "id": "landing",
+      "latar": "rumah_depan",
+      "durasi": 6,
+      "tokoh": [
+        {
+          "id": "key",
+          "x": -490,
+          "y": 120,
+          "hadap": "kanan",
+          "ekspresi": "tenang",
+          "aksi": [
+            {
+              "t": 4.12,
+              "hadap": "depan",
+              "ekspresi": "senang"
+            }
+          ]
+        },
+        {
+          "id": "mak",
+          "x": 410,
+          "y": 135,
+          "hadap": "kiri",
+          "ekspresi": "tenang",
+          "aksi": []
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "made_it",
+          "speaker": "key",
+          "start": 2.8,
+          "text": "Key sampai!",
+          "emotion": "excited",
+          "intensity": 0.55
+        },
+        {
+          "id": "advice",
+          "speaker": "mak",
+          "start": 4.5,
+          "text": "Pelan, Key.",
+          "emotion": "happy",
+          "intensity": 0.55
+        }
+      ],
+      "actions": [
+        {
+          "id": "jump",
+          "actor": "key",
+          "action": "jump",
+          "start": 1.18,
+          "to": [
+            -115,
+            120
+          ]
+        }
+      ],
+      "opsi": {
+        "crowd": false,
+        "traffic": false,
+        "furniture_backdrop": false
+      },
+      "transisi": {
+        "jenis": "potong"
+      },
+      "kamera": {
+        "awal": {
+          "x": 0,
+          "y": -125,
+          "z": 1.18
+        },
+        "hidup": false,
+        "dorong_pelan": 0,
+        "auto_follow": false
+      }
+    }
+  ],
+  "animasi": "v10"
+}

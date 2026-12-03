@@ -1,0 +1,12 @@
+{
+  "CHR_KALONGAWI_PAK_DARMA_001": {
+    "mode": "reused",
+    "identity_hash": "a76af52b8e89d37803b683fa17b06ebfcf7f52c6dc2b8661f2f4f4e1eb2e87d4",
+    "asset_version": 1,
+    "rig": {
+      "template": "classic_2d",
+      "arm_rig": "v13.1-r2",
+      "scale": 1.07
+    }
+  }
+}

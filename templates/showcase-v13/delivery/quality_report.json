@@ -1,0 +1,135 @@
+{
+  "frames": 3780,
+  "scene_count": 7,
+  "compile_wall_seconds": 0.19842816499976834,
+  "simulation_seconds": 0.14143640699967364,
+  "deterministic_replay": true,
+  "actions": {
+    "compiled": 28
+  },
+  "physical_events": {
+    "footstep": 105,
+    "interaction_complete": 28,
+    "chair_movement": 1,
+    "object_pickup": 2,
+    "object_transfer": 1,
+    "sit": 2,
+    "stand": 2,
+    "jump": 5,
+    "landing": 5,
+    "vehicle_start": 1,
+    "vehicle_stop": 1,
+    "object_release": 1,
+    "contact_begin": 4,
+    "object_impact": 2,
+    "contact_end": 2,
+    "door_open": 1,
+    "door_close": 1
+  },
+  "object_overlap_corrections": 0,
+  "maximum_object_overlap_before_correction": 0.0,
+  "planted_foot_support_error": {
+    "count": 28,
+    "maximum": 0.0,
+    "p95": 0.0
+  },
+  "planted_foot_drift_per_frame": {
+    "count": 630,
+    "maximum": 2.2737367544323206e-13,
+    "p95": 1.1368683772161603e-13
+  },
+  "rest_ground_error": {
+    "count": 2,
+    "maximum": 0.0,
+    "p95": 0.0
+  },
+  "ik_grip_error": {
+    "count": 4,
+    "maximum": 4.0194366942304644e-14,
+    "p95": 3.8428468315519546e-14
+  },
+  "move_endpoint_error": {
+    "count": 30,
+    "maximum": 0.0,
+    "p95": 0.0
+  },
+  "thresholds_world_units": {
+    "ik_grip": 8,
+    "move_endpoint": 2,
+    "rest_ground": 0.01
+  },
+  "routes_within_tolerance": 30,
+  "plausible_grips": 4,
+  "regression_tests": {
+    "unit_tests_by_version": {
+      "v13": 8,
+      "v12": 13,
+      "v11": 13,
+      "v10_1": 10,
+      "v10": 9
+    },
+    "motion_pairs": 306,
+    "sideview_renders": 162,
+    "v9_8_exact_frames": 27,
+    "v9_8_identical_event_lists": 2,
+    "maps_rendered": 26,
+    "preset_casts": 16,
+    "map_aspect_ratios": [
+      "16:9",
+      "9:16"
+    ]
+  },
+  "deliverable_decodes": {
+    "showcase": true,
+    "portrait_sample": true,
+    "comparison": true
+  },
+  "schema_validation": true,
+  "physical_audio": {
+    "matched_cue_onsets": 129,
+    "maximum_error_samples": 0
+  },
+  "voice": {
+    "mode": "preview",
+    "provider": "eSpeak NG",
+    "takes": 14,
+    "alignment_counts": {
+      "energy": 14
+    },
+    "phoneme_accuracy": null,
+    "word_accuracy": null
+  },
+  "visual_checks": {
+    "contact_sheet": true,
+    "portrait_sample_frame": true,
+    "listening_performed": false
+  },
+  "delivery_format": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "30/1",
+        "nb_frames": "3780"
+      },
+      {
+        "codec_name": "aac",
+        "sample_rate": "48000",
+        "channels": 2,
+        "r_frame_rate": "0/0",
+        "nb_frames": "5908"
+      }
+    ],
+    "format": {
+      "duration": "126.000000"
+    }
+  },
+  "continuity": {
+    "ball_position_and_spin": true,
+    "house_book_final_owner": "vanesa",
+    "vehicle_final_occupancy": 0
+  }
+}

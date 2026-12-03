@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 13
+    },
+    "sample_rate": {
+      "const": 48000
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sample": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "actor": {
+            "type": "string",
+            "minLength": 1
+          },
+          "object": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "position": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "material": {
+            "type": "string",
+            "minLength": 1
+          },
+          "intensity": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "type",
+          "sample",
+          "actor",
+          "object",
+          "position",
+          "material",
+          "intensity"
+        ]
+      }
+    }
+  },
+  "required": [
+    "version",
+    "sample_rate",
+    "events"
+  ]
+}

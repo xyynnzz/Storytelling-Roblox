@@ -1,0 +1,327 @@
+[
+  {
+    "type": "speed_lines",
+    "category": "motion",
+    "default_audio": "whoosh"
+  },
+  {
+    "type": "motion_streaks",
+    "category": "motion",
+    "default_audio": null
+  },
+  {
+    "type": "radial_speed_lines",
+    "category": "motion",
+    "default_audio": null
+  },
+  {
+    "type": "running_trails",
+    "category": "motion",
+    "default_audio": null
+  },
+  {
+    "type": "dust_clouds",
+    "category": "motion",
+    "default_audio": null
+  },
+  {
+    "type": "footstep_puffs",
+    "category": "motion",
+    "default_audio": null
+  },
+  {
+    "type": "jump_trails",
+    "category": "motion",
+    "default_audio": null
+  },
+  {
+    "type": "landing_bursts",
+    "category": "motion",
+    "default_audio": null
+  },
+  {
+    "type": "sudden_stop",
+    "category": "motion",
+    "default_audio": "whoosh_lembut"
+  },
+  {
+    "type": "direction_change",
+    "category": "motion",
+    "default_audio": null
+  },
+  {
+    "type": "wind_streaks",
+    "category": "motion",
+    "default_audio": null
+  },
+  {
+    "type": "object_trails",
+    "category": "motion",
+    "default_audio": null
+  },
+  {
+    "type": "motion_blur",
+    "category": "motion",
+    "default_audio": null
+  },
+  {
+    "type": "afterimage",
+    "category": "motion",
+    "default_audio": null
+  },
+  {
+    "type": "anger",
+    "category": "symbol",
+    "default_audio": "pop"
+  },
+  {
+    "type": "question",
+    "category": "symbol",
+    "default_audio": "tanya"
+  },
+  {
+    "type": "exclamation",
+    "category": "symbol",
+    "default_audio": "seru"
+  },
+  {
+    "type": "sweat",
+    "category": "symbol",
+    "default_audio": null
+  },
+  {
+    "type": "sweat_multiple",
+    "category": "symbol",
+    "default_audio": null
+  },
+  {
+    "type": "gloom",
+    "category": "symbol",
+    "default_audio": null
+  },
+  {
+    "type": "embarrassment",
+    "category": "symbol",
+    "default_audio": null
+  },
+  {
+    "type": "blush",
+    "category": "symbol",
+    "default_audio": null
+  },
+  {
+    "type": "sparkles",
+    "category": "symbol",
+    "default_audio": "sparkle"
+  },
+  {
+    "type": "stars",
+    "category": "symbol",
+    "default_audio": null
+  },
+  {
+    "type": "light_bulb",
+    "category": "symbol",
+    "default_audio": "sparkle"
+  },
+  {
+    "type": "ellipsis",
+    "category": "symbol",
+    "default_audio": null
+  },
+  {
+    "type": "confusion_spiral",
+    "category": "symbol",
+    "default_audio": null
+  },
+  {
+    "type": "sleep",
+    "category": "symbol",
+    "default_audio": null
+  },
+  {
+    "type": "dizzy",
+    "category": "symbol",
+    "default_audio": null
+  },
+  {
+    "type": "nervous",
+    "category": "symbol",
+    "default_audio": null
+  },
+  {
+    "type": "shock",
+    "category": "symbol",
+    "default_audio": null
+  },
+  {
+    "type": "excitement",
+    "category": "symbol",
+    "default_audio": null
+  },
+  {
+    "type": "awkward",
+    "category": "symbol",
+    "default_audio": null
+  },
+  {
+    "type": "impact",
+    "category": "impact",
+    "default_audio": "thud"
+  },
+  {
+    "type": "starburst",
+    "category": "impact",
+    "default_audio": null
+  },
+  {
+    "type": "shockwave",
+    "category": "impact",
+    "default_audio": null
+  },
+  {
+    "type": "radial_focus",
+    "category": "impact",
+    "default_audio": null
+  },
+  {
+    "type": "surprise",
+    "category": "impact",
+    "default_audio": null
+  },
+  {
+    "type": "vibration",
+    "category": "impact",
+    "default_audio": null
+  },
+  {
+    "type": "bounce",
+    "category": "impact",
+    "default_audio": null
+  },
+  {
+    "type": "reaction_flash",
+    "category": "impact",
+    "default_audio": null
+  },
+  {
+    "type": "object_contact",
+    "category": "impact",
+    "default_audio": null
+  },
+  {
+    "type": "landing_impact",
+    "category": "impact",
+    "default_audio": "thud"
+  },
+  {
+    "type": "door_slam",
+    "category": "impact",
+    "default_audio": "thud"
+  },
+  {
+    "type": "realization",
+    "category": "impact",
+    "default_audio": "sparkle"
+  },
+  {
+    "type": "concentration",
+    "category": "background",
+    "default_audio": null
+  },
+  {
+    "type": "dramatic_speed",
+    "category": "background",
+    "default_audio": null
+  },
+  {
+    "type": "anger_background",
+    "category": "background",
+    "default_audio": null
+  },
+  {
+    "type": "gloom_background",
+    "category": "background",
+    "default_audio": null
+  },
+  {
+    "type": "sparkle_background",
+    "category": "background",
+    "default_audio": null
+  },
+  {
+    "type": "halftone",
+    "category": "background",
+    "default_audio": null
+  },
+  {
+    "type": "screentone",
+    "category": "background",
+    "default_audio": null
+  },
+  {
+    "type": "shock_background",
+    "category": "background",
+    "default_audio": null
+  },
+  {
+    "type": "awkward_background",
+    "category": "background",
+    "default_audio": null
+  },
+  {
+    "type": "comedic_background",
+    "category": "background",
+    "default_audio": null
+  },
+  {
+    "type": "focus_burst",
+    "category": "background",
+    "default_audio": null
+  },
+  {
+    "type": "typography",
+    "category": "text",
+    "default_audio": null
+  },
+  {
+    "type": "speech",
+    "category": "bubble",
+    "default_audio": null
+  },
+  {
+    "type": "thought",
+    "category": "bubble",
+    "default_audio": null
+  },
+  {
+    "type": "whisper",
+    "category": "bubble",
+    "default_audio": null
+  },
+  {
+    "type": "shout",
+    "category": "bubble",
+    "default_audio": null
+  },
+  {
+    "type": "nervous_bubble",
+    "category": "bubble",
+    "default_audio": null
+  },
+  {
+    "type": "angry_bubble",
+    "category": "bubble",
+    "default_audio": null
+  },
+  {
+    "type": "ellipsis_bubble",
+    "category": "bubble",
+    "default_audio": null
+  },
+  {
+    "type": "offscreen",
+    "category": "bubble",
+    "default_audio": null
+  }
+]

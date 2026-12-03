@@ -1,0 +1,29 @@
+{
+  "metric": "wall-clock visual rendering on this environment",
+  "workers": 3,
+  "quality": "draft",
+  "fps": 30,
+  "runs": {
+    "before": {
+      "seconds": 44.849,
+      "resolution": [
+        1920,
+        1080
+      ]
+    },
+    "after": {
+      "seconds": 49.649,
+      "resolution": [
+        1920,
+        1080
+      ]
+    },
+    "portrait": {
+      "seconds": 3.805,
+      "resolution": [
+        720,
+        1280
+      ]
+    }
+  }
+}

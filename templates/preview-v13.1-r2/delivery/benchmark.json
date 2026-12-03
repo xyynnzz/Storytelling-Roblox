@@ -1,0 +1,28 @@
+{
+  "seconds_of_content": 14,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "workers": 3,
+  "quality": "draft",
+  "visual_render_only": true,
+  "runs": {
+    "v13": {
+      "seconds": 14.893,
+      "peak_rss_mib": 1055.59,
+      "exit_code": 0
+    },
+    "r1": {
+      "seconds": 16.143,
+      "peak_rss_mib": 1072.32,
+      "exit_code": 0
+    },
+    "r2": {
+      "seconds": 16.679,
+      "peak_rss_mib": 1058.12,
+      "exit_code": 0
+    }
+  }
+}

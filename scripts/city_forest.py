@@ -23,8 +23,14 @@ def background(name,c,t,o):
         c.rect(x-w/2,y-35,x+w/2,y+35,(67,91,103),3,(100,130,137),r=8); c.text(x,y,label,32,PUTIH,'judul')
     def visible(x,w=700):return a-w<x<b+w
     if city:
-        c.rect(a,30,b,205,(205,211,208)); c.rect(a,205,b,570,(76,85,94)); c.rect(a,570,b,600,(220,217,199))
-        for i in range(math.floor(a/330),math.ceil(b/330)+1):c.rect(i*330,380,i*330+155,392,(237,221,159))
+        from world_scale import REVISION_2, SCALE_MODES
+        calibrated = o.get("world_scale") in SCALE_MODES
+        if calibrated:
+            from world_scale import REFERENCE
+        road_end = 205+REFERENCE["road_width"] if calibrated else 570
+        stripe = (205+road_end)/2 if calibrated else 380
+        c.rect(a,30,b,205,(205,211,208)); c.rect(a,205,b,road_end,(76,85,94)); c.rect(a,road_end,b,road_end+30,(220,217,199))
+        for i in range(math.floor(a/330),math.ceil(b/330)+1):c.rect(i*330,stripe,i*330+155,stripe+12,(237,221,159))
         for x,w,h,col,label in [(-5400,900,420,(206,188,166),'RESIDENTIAL'),(-4000,850,470,(180,200,210),'APARTMENTS'),(-2500,950,430,(210,187,176),'MARKET'),(-1000,850,380,(186,207,192),'BLOCK CAFE'),(1700,1000,560,(177,194,211),'CITY HALL'),(3200,850,420,(214,201,176),'LIBRARY'),(5200,950,490,(187,200,213),'STATION')]:
             if not visible(x,w):continue
             d.blok(c,x,0,w,h,col,studs=False); d.blok(c,x,-h,w+40,42,(100,124,139),studs=False)
@@ -32,18 +38,27 @@ def background(name,c,t,o):
                 c.rect(x+dx-65,-h+85,x+dx+65,-h+205,(167,211,225),4,(91,124,142),r=5)
             c.rect(x-80,-170,x+80,0,(85,111,125),4,(61,82,93)); sign(x,-h-85,label,w*.8)
         if visible(350):
-            c.rect(-200,-10,900,25,(115,157,103)); d.pohon_blok(c,0,1); d.pohon_blok(c,700,1); sign(350,-420,'CITY PARK')
-            d.blok(c,350,0,260,65,(174,137,98),studs=False)
+            c.rect(-200,-10,900,25,(115,157,103))
+            sign(350,-420 if o.get("world_scale") != REVISION_2 else -800,'CITY PARK')
+            if o.get("world_scale") != REVISION_2:
+                d.pohon_blok(c,0,1); d.pohon_blok(c,700,1)
+                d.blok(c,350,0,260,65,(174,137,98),studs=False)
         for x in (-6100,-3300,-1750,1000,4100,6100):
             if visible(x,100):
                 c.rect(x-10,-350,x+10,0,(90,110,120)); c.rect(x-45,-370,x+45,-335,(245,227,176),2,(90,110,120),r=5)
         for x in (-1750,4100):
             if visible(x):
                 for j in range(6):c.rect(x-125,220+j*55,x+125,245+j*55,(224,228,222))
-        for i in range(math.floor((a-t*140)/1000)-1,math.ceil((b-t*140)/1000)+2):
-            x=i*1000+t*140; col=[(115,155,180),(193,132,112),(213,193,135)][i%3]
-            d.blok(c,x,340,235,72,col,studs=False); d.blok(c,x-15,268,125,55,(173,211,225),studs=False)
-            for dx in (-75,75):c.ell(x+dx,340,24,24,(54,63,70),3,(90,100,105))
+        traffic_spacing = 3200 if calibrated else 1000
+        if o.get("traffic",True):
+            for i in range(math.floor((a-t*140)/traffic_spacing)-1,math.ceil((b-t*140)/traffic_spacing)+2):
+                x=i*traffic_spacing+t*140; col=[(115,155,180),(193,132,112),(213,193,135)][i%3]
+                if calibrated:
+                    from benda import gambar
+                    gambar(c,"mobil",x,road_end-45,1,0,t,warna=col,scale_vehicle=True,bergerak=True)
+                else:
+                    d.blok(c,x,340,235,72,col,studs=False); d.blok(c,x-15,268,125,55,(173,211,225),studs=False)
+                    for dx in (-75,75):c.ell(x+dx,340,24,24,(54,63,70),3,(90,100,105))
     else:
         c.rect(a,35,b,170,(188,165,119)); c.rect(a,170,b,185,(152,133,91))
         for i in range(math.floor(a/410),math.ceil(b/410)+1):

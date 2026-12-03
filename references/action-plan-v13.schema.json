@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 13
+    },
+    "sample_rate": {
+      "const": 48000
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "actor": {
+            "type": "string",
+            "minLength": 1
+          },
+          "action": {
+            "enum": [
+              "board",
+              "climb",
+              "close",
+              "drive",
+              "drop",
+              "exit",
+              "face",
+              "follow",
+              "handoff",
+              "handshake",
+              "high_five",
+              "jump",
+              "obby",
+              "open",
+              "pickup",
+              "place",
+              "point",
+              "pose",
+              "pull",
+              "push",
+              "run",
+              "sit",
+              "stand",
+              "use",
+              "wait",
+              "walk"
+            ]
+          },
+          "target": {
+            "type": "string",
+            "minLength": 1
+          },
+          "to": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "number"
+              }
+            ]
+          },
+          "after": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "start": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0
+              },
+              {
+                "type": "object"
+              },
+              {
+                "type": "string",
+                "minLength": 1
+              }
+            ]
+          },
+          "duration": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "override": {
+            "type": "object"
+          },
+          "start_sample": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "end_sample": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "scene": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "status": {
+            "const": "compiled"
+          }
+        },
+        "required": [
+          "id",
+          "actor",
+          "action",
+          "start_sample",
+          "end_sample",
+          "scene",
+          "status"
+        ]
+      }
+    }
+  },
+  "required": [
+    "version",
+    "sample_rate",
+    "actions"
+  ]
+}

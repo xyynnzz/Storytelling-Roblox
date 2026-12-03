@@ -73,10 +73,13 @@ class Film:
         self.scenes = []
         self.interactive_items = {}
         self.interactive_actors = {}
+        self.v13_state = {}
         for i, (sc, (a, b)) in enumerate(zip(sp, self.ts)):
             cls = Komik if sc.get("tipe") == "komik" else Adegan
             scene = cls(dict(sc), self.W, self.H, a, b, self.fps, self, i)
             self.scenes.append(scene)
+            if getattr(scene,"physics",None):
+                self.v13_state[scene.world_name] = scene.physics.state_end
             if cls is Adegan and scene.director:
                 self.interactive_items = scene.director.persistent
                 for actor in scene.actors:
@@ -114,7 +117,8 @@ class Film:
         project["audio_v12"] = {"subtitle":project.get("audio_v12", {}).get("subtitle", {})}
         keys = ("start", "end", "scene", "speaker", "text", "alignment", "important", "direction", "bus")
         clips = [{key:clip[key] for key in keys} for clip in self.audio_v12["clips"]]
-        return object_hash([12, self.ss if ss is None else ss, self.W, self.H, project, self.audio_v12["voiceover_mode"],
+        version = 13.15 if project.get("comic_fx") or any(s.get("comic_fx") for s in project.get("adegan",())) else 12
+        return object_hash([version, self.ss if ss is None else ss, self.W, self.H, project, self.audio_v12["voiceover_mode"],
                             self.audio_v12["scene_windows"], clips])
 
     def level(self, t):

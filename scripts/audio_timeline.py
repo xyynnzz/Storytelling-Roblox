@@ -282,6 +282,7 @@ def prepare(root, project, windows, total, jobs=1):
             assets.setdefault(asset["id"], {**asset, "usage": []})["usage"].append(line["id"])
             clips.append(dict(id=line["id"], scene=idx, scene_id=scene_id, start=start, end=end, offset=offset,
                               speaker=line["speaker"], voice_id=voice["voice_id"], provider=provider,
+                              **({"speaker_label":line["speaker_label"]} if "speaker_label" in line else {}),
                               provenance=provenance, identity_status=identity_status, asset=asset["id"], text=line["text"],
                               direction=directed, important=bool(line.get("important")), bus=line.get("bus", "dialogue"),
                               overlap=overlap, spatial=line.get("spatial", {}),
@@ -337,7 +338,7 @@ def anchor_extent(source, resolved):
 def apply_voices(windows, scenes, camera, timeline):
     for idx, spec in enumerate(scenes):
         options = dict(spec.get("kamera", {}))
-        if options.get("mode", camera) != "v11" or options.get("audio_dialogue") is False:
+        if options.get("mode", camera) not in ("v11","comic") or options.get("audio_dialogue") is False:
             continue
         story_genre = spec.get("genre", "daily_life")
         options.setdefault("genre", {"daily life":"daily_life", "horror":"horror",

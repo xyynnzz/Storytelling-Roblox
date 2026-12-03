@@ -8,6 +8,10 @@ def draw(kind,c,f,s,t,warna=None,on=True,**kw):
     def line(a,b,color=dark,w=5): c.line([f(*a),f(*b)],color,w*s,False)
     def disk(x,y,r,color): c.ell(*f(x,y),r*s,r*s,color,3*s,OUT)
     def poly(pts,color): c.poly([f(*p) for p in pts],color,3*s,OUT)
+    if kw.get("scale_vehicle"):
+        from world_scale import draw_vehicle
+        draw_vehicle(kind,c,f,s,t,warna,kw.get("bergerak",False))
+        return
     if kind in ('mobil','bus','truk','sepeda','motor'):
         if kind in ('sepeda','motor'):
             for x in (-105,105): disk(x,-40,40,dark); disk(x,-40,30,white)
@@ -34,7 +38,9 @@ def draw(kind,c,f,s,t,warna=None,on=True,**kw):
         elif kind in ('meja','kursi'):
             w=260 if kind=='meja' else 100; h=140 if kind=='meja' else 90
             box(-w/2,-h,w,22,wood); box(-w/2+10,-h+22,18,h-22,wood); box(w/2-28,-h+22,18,h-22,wood)
-            if kind=='kursi': box(-50,-205,22,115,wood); box(-50,-205,100,60,col)
+            if kind=='kursi':
+                box(-50,-205,22,115,wood)
+                box(-50,-205,34 if kw.get("seat_profile") else 100,60,col)
         elif kind in ('lemari','kulkas'):
             box(-95,-290,190,290,wood if kind=='lemari' else white); line((0,-290),(0,0)) if kind=='lemari' else line((-95,-195),(95,-195)); box(-15,-165,8,50,dark); box(8,-165,8,50,dark)
         else: box(-130,-180,260,150,dark); box(-118,-168,236,126,glass if on else (38,44,52)); box(-15,-30,30,20,dark); box(-60,-10,120,10,dark)

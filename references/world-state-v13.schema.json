@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 13
+    },
+    "sample_rate": {
+      "const": 48000
+    },
+    "scenes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "scene": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "origin": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "initial": {
+            "type": "object",
+            "properties": {
+              "world": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sample": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "actors": {
+                "type": "object"
+              },
+              "body_state": {
+                "type": "object"
+              },
+              "bodies": {
+                "type": "object"
+              },
+              "ownership": {
+                "type": "object"
+              },
+              "vehicles": {
+                "type": "object"
+              },
+              "doors": {
+                "type": "object"
+              },
+              "furniture": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "world",
+              "sample",
+              "actors",
+              "body_state",
+              "bodies",
+              "ownership",
+              "vehicles",
+              "doors",
+              "furniture"
+            ]
+          },
+          "final": {
+            "type": "object",
+            "properties": {
+              "world": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sample": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "actors": {
+                "type": "object"
+              },
+              "body_state": {
+                "type": "object"
+              },
+              "bodies": {
+                "type": "object"
+              },
+              "ownership": {
+                "type": "object"
+              },
+              "vehicles": {
+                "type": "object"
+              },
+              "doors": {
+                "type": "object"
+              },
+              "furniture": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "world",
+              "sample",
+              "actors",
+              "body_state",
+              "bodies",
+              "ownership",
+              "vehicles",
+              "doors",
+              "furniture"
+            ]
+          }
+        },
+        "required": [
+          "scene",
+          "origin",
+          "initial",
+          "final"
+        ]
+      }
+    }
+  },
+  "required": [
+    "version",
+    "sample_rate",
+    "scenes"
+  ]
+}

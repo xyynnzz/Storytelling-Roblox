@@ -59,6 +59,14 @@ class Navigation:
         self.lanes = config.get("jalur_y", [self.floor, self.floor + 160])
         self.landmarks = {**(STAIRS if self.stairs else LANDMARKS), **config.get("titik", {})}
         self.obstacles = []
+        if config.get("world_scale") == "v13.1":
+            if map_name == "rumah_depan":
+                from world_scale import REFERENCE
+                wall, door = REFERENCE["house_width"]/2,REFERENCE["door_width"]/2
+                self.obstacles.extend((Obstacle("fasad-kiri",-wall,-90,-door,-8),
+                                       Obstacle("fasad-kanan",door,-90,wall,-8)))
+            elif map_name == "kota" and "jalur_y" not in config:
+                self.lanes = [self.floor,205]
         if map_name == "lobi" and living:
             self.obstacles.append(Obstacle("air_mancur", -50, -60, 50, 32))
         for i, prop in enumerate(props):

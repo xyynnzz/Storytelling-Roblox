@@ -1,0 +1,1149 @@
+{
+  "schema": "storytelling-roblox/camera-v11",
+  "fps": 30,
+  "size": [
+    1920,
+    1080
+  ],
+  "scenes": [
+    {
+      "scene": 1,
+      "map": "lobi",
+      "genre": "comedy",
+      "shots": [
+        {
+          "id": "S01-01",
+          "start": 0.0,
+          "end": 1.76,
+          "type": "establishing",
+          "targets": [
+            "dreams",
+            "saka",
+            "mak"
+          ],
+          "position": [
+            -124.809,
+            44.738
+          ],
+          "zoom": 0.75556,
+          "movement": {
+            "type": "hold",
+            "duration": 1.76,
+            "speed": 1.0,
+            "intensity": 1.0
+          },
+          "easing": "smooth",
+          "focus": {
+            "targets": [
+              "dreams",
+              "saka",
+              "mak"
+            ],
+            "blur": 0.0
+          },
+          "transition": {
+            "type": "hard_cut",
+            "duration": 0.0
+          },
+          "reason": "Kenalkan ruang dan pasangan adegan.",
+          "foreground": null,
+          "keyframes": [],
+          "samples": [
+            {
+              "time": 0.0,
+              "x": -124.809,
+              "y": 44.738,
+              "zoom": 0.75556,
+              "roll": 0,
+              "blur": 0
+            },
+            {
+              "time": 0.88,
+              "x": -124.809,
+              "y": 44.738,
+              "zoom": 0.75556,
+              "roll": 0,
+              "blur": 0
+            },
+            {
+              "time": 1.76,
+              "x": -124.809,
+              "y": 44.738,
+              "zoom": 0.75556,
+              "roll": 0,
+              "blur": 0
+            }
+          ],
+          "start_sample": 0,
+          "end_sample": 84480,
+          "trigger": "establish"
+        },
+        {
+          "id": "S01-02",
+          "start": 1.76,
+          "end": 4.23,
+          "type": "full_body",
+          "targets": [
+            "saka"
+          ],
+          "position": [
+            -623.492,
+            -91.011
+          ],
+          "zoom": 1.37076,
+          "movement": {
+            "type": "tracking",
+            "duration": 2.4700000000000006,
+            "speed": 1.0,
+            "intensity": 1.0
+          },
+          "easing": "smooth",
+          "focus": {
+            "targets": [
+              "saka"
+            ],
+            "blur": 0.0
+          },
+          "transition": {
+            "type": "hard_cut",
+            "duration": 0.0
+          },
+          "reason": "Ikuti gerak dan sisakan ruang di depan tokoh.",
+          "foreground": null,
+          "keyframes": [],
+          "samples": [
+            {
+              "time": 1.76,
+              "x": -623.492,
+              "y": -91.011,
+              "zoom": 1.37076,
+              "roll": 0.0,
+              "blur": 0
+            },
+            {
+              "time": 2.995,
+              "x": -143.594,
+              "y": -93.461,
+              "zoom": 1.35586,
+              "roll": 0.0,
+              "blur": 0
+            },
+            {
+              "time": 4.23,
+              "x": 82.49,
+              "y": -91.502,
+              "zoom": 1.36774,
+              "roll": 0.0,
+              "blur": 0
+            }
+          ],
+          "start_sample": 84480,
+          "end_sample": 203040,
+          "trigger": "motion"
+        },
+        {
+          "id": "S01-03",
+          "start": 4.23,
+          "end": 8.68,
+          "type": "medium_close_up",
+          "targets": [
+            "saka"
+          ],
+          "position": [
+            75.116,
+            -277.44
+          ],
+          "zoom": 1.60891,
+          "movement": {
+            "type": "hold",
+            "duration": 4.449999999999999,
+            "speed": 1.0,
+            "intensity": 1.0
+          },
+          "easing": "smooth",
+          "focus": {
+            "targets": [
+              "saka"
+            ],
+            "blur": 0.0
+          },
+          "transition": {
+            "type": "cross_dissolve",
+            "duration": 0.31
+          },
+          "reason": "Bingkai ekspresi bersama simbol komik. Larutkan perubahan framing untuk menjaga kontinuitas.",
+          "foreground": null,
+          "keyframes": [],
+          "samples": [
+            {
+              "time": 4.23,
+              "x": 75.116,
+              "y": -277.44,
+              "zoom": 1.60891,
+              "roll": 0,
+              "blur": 0
+            },
+            {
+              "time": 6.455,
+              "x": 75.116,
+              "y": -276.854,
+              "zoom": 1.601,
+              "roll": 0,
+              "blur": 0
+            },
+            {
+              "time": 8.68,
+              "x": 75.116,
+              "y": -275.935,
+              "zoom": 1.60224,
+              "roll": 0,
+              "blur": 0
+            }
+          ],
+          "start_sample": 203040,
+          "end_sample": 416640,
+          "trigger": "comic:line-claim"
+        },
+        {
+          "id": "S01-04",
+          "start": 8.68,
+          "end": 11.6,
+          "type": "medium_close_up",
+          "targets": [
+            "mak"
+          ],
+          "position": [
+            -432.077,
+            -130.737
+          ],
+          "zoom": 1.61103,
+          "movement": {
+            "type": "hold",
+            "duration": 2.92,
+            "speed": 1.0,
+            "intensity": 1.0
+          },
+          "easing": "smooth",
+          "focus": {
+            "targets": [
+              "mak"
+            ],
+            "blur": 0.0
+          },
+          "transition": {
+            "type": "hard_cut",
+            "duration": 0.0
+          },
+          "reason": "Bingkai ekspresi bersama simbol komik.",
+          "foreground": null,
+          "keyframes": [],
+          "samples": [
+            {
+              "time": 8.68,
+              "x": -432.077,
+              "y": -130.737,
+              "zoom": 1.61103,
+              "roll": 0,
+              "blur": 0
+            },
+            {
+              "time": 10.14,
+              "x": -432.077,
+              "y": -124.926,
+              "zoom": 1.60923,
+              "roll": 0,
+              "blur": 0
+            },
+            {
+              "time": 11.6,
+              "x": -432.077,
+              "y": -131.391,
+              "zoom": 1.60894,
+              "roll": 0,
+              "blur": 0
+            }
+          ],
+          "start_sample": 416640,
+          "end_sample": 556800,
+          "trigger": "comic:line-mak"
+        }
+      ],
+      "warnings": [],
+      "dialogue": [
+        {
+          "start": 0.5,
+          "end": 2.9791,
+          "speaker": "dreams",
+          "emotion": "neutral",
+          "important": false
+        },
+        {
+          "start": 4.14,
+          "end": 6.1041,
+          "speaker": "saka",
+          "emotion": "excited",
+          "important": false
+        },
+        {
+          "start": 6.45,
+          "end": 8.1739,
+          "speaker": "dreams",
+          "emotion": "neutral",
+          "important": false
+        },
+        {
+          "start": 8.59,
+          "end": 10.2318,
+          "speaker": "mak",
+          "emotion": "marah",
+          "important": false
+        }
+      ],
+      "director": "comic"
+    },
+    {
+      "scene": 2,
+      "map": "cafe_game",
+      "genre": "comedy",
+      "shots": [
+        {
+          "id": "S02-01",
+          "start": 11.6,
+          "end": 15.82,
+          "type": "establishing",
+          "targets": [
+            "saka",
+            "nuy",
+            "key"
+          ],
+          "position": [
+            36.453,
+            -96.69
+          ],
+          "zoom": 0.76878,
+          "movement": {
+            "type": "hold",
+            "duration": 4.22,
+            "speed": 1.0,
+            "intensity": 1.0
+          },
+          "easing": "smooth",
+          "focus": {
+            "targets": [
+              "saka",
+              "nuy",
+              "key"
+            ],
+            "blur": 0.0
+          },
+          "transition": {
+            "type": "hard_cut",
+            "duration": 0.0
+          },
+          "reason": "Kenalkan ruang dan pasangan adegan.",
+          "foreground": null,
+          "keyframes": [],
+          "samples": [
+            {
+              "time": 11.6,
+              "x": 36.453,
+              "y": -96.69,
+              "zoom": 0.76878,
+              "roll": 0,
+              "blur": 0
+            },
+            {
+              "time": 13.71,
+              "x": 36.453,
+              "y": -96.69,
+              "zoom": 0.76878,
+              "roll": 0,
+              "blur": 0
+            },
+            {
+              "time": 15.82,
+              "x": 36.453,
+              "y": -96.69,
+              "zoom": 0.76878,
+              "roll": 0,
+              "blur": 0
+            }
+          ],
+          "start_sample": 556800,
+          "end_sample": 759360,
+          "trigger": "establish"
+        },
+        {
+          "id": "S02-02",
+          "start": 15.82,
+          "end": 17.37,
+          "type": "insert",
+          "targets": [
+            "gift"
+          ],
+          "position": [
+            -257.0,
+            -124.186
+          ],
+          "zoom": 2.14038,
+          "movement": {
+            "type": "object_focus",
+            "duration": 1.5499999999999998,
+            "speed": 1.0,
+            "intensity": 1.0
+          },
+          "easing": "smooth",
+          "focus": {
+            "targets": [
+              "gift"
+            ],
+            "blur": 2.3
+          },
+          "transition": {
+            "type": "hard_cut",
+            "duration": 0.0
+          },
+          "reason": "Perlihatkan benda saat tangan menyentuh atau memindahkannya.",
+          "foreground": null,
+          "keyframes": [],
+          "samples": [
+            {
+              "time": 15.82,
+              "x": -257.0,
+              "y": -124.186,
+              "zoom": 2.14038,
+              "roll": 0.0,
+              "blur": 0
+            },
+            {
+              "time": 16.595,
+              "x": -268.436,
+              "y": 3.271,
+              "zoom": 2.14038,
+              "roll": 0.0,
+              "blur": 0
+            },
+            {
+              "time": 17.37,
+              "x": -293.234,
+              "y": 12.64,
+              "zoom": 2.14038,
+              "roll": 0.0,
+              "blur": 0
+            }
+          ],
+          "start_sample": 759360,
+          "end_sample": 833760,
+          "trigger": "object_pickup"
+        },
+        {
+          "id": "S02-03",
+          "start": 17.37,
+          "end": 24.43,
+          "type": "group_shot",
+          "targets": [
+            "saka",
+            "nuy",
+            "key"
+          ],
+          "position": [
+            113.287,
+            -131.474
+          ],
+          "zoom": 0.87979,
+          "movement": {
+            "type": "dynamic_reframing",
+            "duration": 7.0600000000000005,
+            "speed": 1.0,
+            "intensity": 1.0
+          },
+          "easing": "smooth",
+          "focus": {
+            "targets": [
+              "saka",
+              "nuy",
+              "key"
+            ],
+            "blur": 0.0
+          },
+          "transition": {
+            "type": "hard_cut",
+            "duration": 0.0
+          },
+          "reason": "Kembalikan perhatian ke percakapan.",
+          "foreground": null,
+          "keyframes": [],
+          "samples": [
+            {
+              "time": 17.37,
+              "x": 113.287,
+              "y": -131.474,
+              "zoom": 0.87979,
+              "roll": 0.0,
+              "blur": 0
+            },
+            {
+              "time": 20.9,
+              "x": 190.075,
+              "y": -141.991,
+              "zoom": 0.90039,
+              "roll": 0.0,
+              "blur": 0
+            },
+            {
+              "time": 24.43,
+              "x": 181.109,
+              "y": -142.234,
+              "zoom": 0.8996,
+              "roll": 0.0,
+              "blur": 0
+            }
+          ],
+          "start_sample": 833760,
+          "end_sample": 1172640,
+          "trigger": "return_to_cast"
+        },
+        {
+          "id": "S02-04",
+          "start": 24.43,
+          "end": 27.1,
+          "type": "medium_close_up",
+          "targets": [
+            "nuy"
+          ],
+          "position": [
+            -259.306,
+            -277.203
+          ],
+          "zoom": 1.60743,
+          "movement": {
+            "type": "hold",
+            "duration": 2.6700000000000017,
+            "speed": 1.0,
+            "intensity": 1.0
+          },
+          "easing": "smooth",
+          "focus": {
+            "targets": [
+              "nuy"
+            ],
+            "blur": 0.0
+          },
+          "transition": {
+            "type": "hard_cut",
+            "duration": 0.0
+          },
+          "reason": "Bingkai ekspresi bersama simbol komik.",
+          "foreground": null,
+          "keyframes": [],
+          "samples": [
+            {
+              "time": 24.43,
+              "x": -259.306,
+              "y": -277.203,
+              "zoom": 1.60743,
+              "roll": 0,
+              "blur": 0
+            },
+            {
+              "time": 25.765,
+              "x": -259.306,
+              "y": -276.924,
+              "zoom": 1.60488,
+              "roll": 0,
+              "blur": 0
+            },
+            {
+              "time": 27.1,
+              "x": -259.306,
+              "y": -275.432,
+              "zoom": 1.60729,
+              "roll": 0,
+              "blur": 0
+            }
+          ],
+          "start_sample": 1172640,
+          "end_sample": 1300800,
+          "trigger": "comic:line-turn"
+        }
+      ],
+      "warnings": [],
+      "dialogue": [
+        {
+          "start": 12.82,
+          "end": 14.6005,
+          "speaker": "saka",
+          "emotion": "excited",
+          "important": false
+        },
+        {
+          "start": 18.38,
+          "end": 20.9774,
+          "speaker": "nuy",
+          "emotion": "neutral",
+          "important": false
+        },
+        {
+          "start": 21.84,
+          "end": 23.4826,
+          "speaker": "key",
+          "emotion": "happy",
+          "important": false
+        },
+        {
+          "start": 24.34,
+          "end": 26.7889,
+          "speaker": "nuy",
+          "emotion": "confused",
+          "important": false
+        }
+      ],
+      "director": "comic",
+      "scene_transition": {
+        "type": "comic_panel",
+        "duration": 0.3
+      }
+    },
+    {
+      "scene": 3,
+      "map": "cafe_game",
+      "genre": "comedy",
+      "shots": [
+        {
+          "id": "S03-01",
+          "start": 27.1,
+          "end": 33.881,
+          "type": "establishing",
+          "targets": [
+            "vanesa",
+            "nuy",
+            "vi"
+          ],
+          "position": [
+            -149.798,
+            -96.019
+          ],
+          "zoom": 0.76772,
+          "movement": {
+            "type": "hold",
+            "duration": 6.780979166666667,
+            "speed": 1.0,
+            "intensity": 1.0
+          },
+          "easing": "smooth",
+          "focus": {
+            "targets": [
+              "vanesa",
+              "nuy",
+              "vi"
+            ],
+            "blur": 0.0
+          },
+          "transition": {
+            "type": "hard_cut",
+            "duration": 0.0
+          },
+          "reason": "Kenalkan ruang dan pasangan adegan.",
+          "foreground": null,
+          "keyframes": [],
+          "samples": [
+            {
+              "time": 27.1,
+              "x": -149.798,
+              "y": -96.019,
+              "zoom": 0.76772,
+              "roll": 0,
+              "blur": 0
+            },
+            {
+              "time": 30.4905,
+              "x": -149.798,
+              "y": -96.019,
+              "zoom": 0.76772,
+              "roll": 0,
+              "blur": 0
+            },
+            {
+              "time": 33.881,
+              "x": -149.798,
+              "y": -96.019,
+              "zoom": 0.76772,
+              "roll": 0,
+              "blur": 0
+            }
+          ],
+          "start_sample": 1300800,
+          "end_sample": 1626287,
+          "trigger": "establish"
+        },
+        {
+          "id": "S03-02",
+          "start": 33.881,
+          "end": 37.12,
+          "type": "reaction",
+          "targets": [
+            "vi"
+          ],
+          "position": [
+            218.724,
+            -291.658
+          ],
+          "zoom": 1.70586,
+          "movement": {
+            "type": "hold",
+            "duration": 3.239020833333333,
+            "speed": 1.0,
+            "intensity": 1.0
+          },
+          "easing": "smooth",
+          "focus": {
+            "targets": [
+              "vi"
+            ],
+            "blur": 2.3
+          },
+          "transition": {
+            "type": "hard_cut",
+            "duration": 0.0
+          },
+          "reason": "Tahan reaksi pendengar dan beri ruang untuk simbol.",
+          "foreground": null,
+          "keyframes": [],
+          "samples": [
+            {
+              "time": 33.881,
+              "x": 218.724,
+              "y": -291.658,
+              "zoom": 1.70586,
+              "roll": 0,
+              "blur": 0
+            },
+            {
+              "time": 35.5005,
+              "x": 218.724,
+              "y": -291.658,
+              "zoom": 1.70586,
+              "roll": 0,
+              "blur": 0
+            },
+            {
+              "time": 37.12,
+              "x": 218.724,
+              "y": -293.859,
+              "zoom": 1.70586,
+              "roll": 0,
+              "blur": 0
+            }
+          ],
+          "start_sample": 1626287,
+          "end_sample": 1781760,
+          "trigger": "comic:reaction-1"
+        },
+        {
+          "id": "S03-03",
+          "start": 37.12,
+          "end": 40.4,
+          "type": "two_shot",
+          "targets": [
+            "nuy",
+            "vi"
+          ],
+          "position": [
+            152.843,
+            -165.994
+          ],
+          "zoom": 1.51949,
+          "movement": {
+            "type": "pull_back",
+            "duration": 3.2799999999999976,
+            "speed": 1.0,
+            "intensity": 1.0
+          },
+          "easing": "smooth",
+          "focus": {
+            "targets": [
+              "nuy",
+              "vi"
+            ],
+            "blur": 0.0
+          },
+          "transition": {
+            "type": "hard_cut",
+            "duration": 0.0
+          },
+          "reason": "Kembalikan perhatian pada pemilik hadiah.",
+          "foreground": null,
+          "keyframes": [],
+          "samples": [
+            {
+              "time": 37.12,
+              "x": 152.843,
+              "y": -165.994,
+              "zoom": 1.51949,
+              "roll": 0.0,
+              "blur": 0
+            },
+            {
+              "time": 38.76,
+              "x": 152.613,
+              "y": -165.932,
+              "zoom": 1.22976,
+              "roll": 0.0,
+              "blur": 0
+            },
+            {
+              "time": 40.4,
+              "x": 152.383,
+              "y": -165.871,
+              "zoom": 1.03267,
+              "roll": 0.0,
+              "blur": 0
+            }
+          ],
+          "start_sample": 1781760,
+          "end_sample": 1939200,
+          "trigger": "authored"
+        }
+      ],
+      "warnings": [],
+      "dialogue": [
+        {
+          "start": 28.27,
+          "end": 30.8223,
+          "speaker": "nuy",
+          "emotion": "neutral",
+          "important": false
+        },
+        {
+          "start": 31.96,
+          "end": 33.851,
+          "speaker": "vanesa",
+          "emotion": "sarcastic",
+          "important": false
+        },
+        {
+          "start": 35.13,
+          "end": 37.1336,
+          "speaker": "vi",
+          "emotion": "neutral",
+          "important": false
+        },
+        {
+          "start": 37.54,
+          "end": 39.4746,
+          "speaker": "nuy",
+          "emotion": "neutral",
+          "important": false
+        }
+      ],
+      "director": "comic",
+      "scene_transition": {
+        "jenis": "potong",
+        "dur": 0.0
+      }
+    },
+    {
+      "scene": 4,
+      "map": "cafe_game",
+      "genre": "comedy",
+      "shots": [
+        {
+          "id": "S04-01",
+          "start": 40.4,
+          "end": 44.64,
+          "type": "establishing",
+          "targets": [
+            "nuy",
+            "vi",
+            "saka"
+          ],
+          "position": [
+            292.009,
+            -54.263
+          ],
+          "zoom": 0.98104,
+          "movement": {
+            "type": "hold",
+            "duration": 4.24,
+            "speed": 1.0,
+            "intensity": 1.0
+          },
+          "easing": "smooth",
+          "focus": {
+            "targets": [
+              "nuy",
+              "vi",
+              "saka"
+            ],
+            "blur": 0.0
+          },
+          "transition": {
+            "type": "hard_cut",
+            "duration": 0.0
+          },
+          "reason": "Kenalkan ruang dan pasangan adegan.",
+          "foreground": null,
+          "keyframes": [],
+          "samples": [
+            {
+              "time": 40.4,
+              "x": 292.009,
+              "y": -54.263,
+              "zoom": 0.98104,
+              "roll": 0,
+              "blur": 0
+            },
+            {
+              "time": 42.52,
+              "x": 292.009,
+              "y": -54.263,
+              "zoom": 0.98104,
+              "roll": 0,
+              "blur": 0
+            },
+            {
+              "time": 44.64,
+              "x": 292.009,
+              "y": -54.263,
+              "zoom": 0.98104,
+              "roll": 0,
+              "blur": 0
+            }
+          ],
+          "start_sample": 1939200,
+          "end_sample": 2142720,
+          "trigger": "establish"
+        },
+        {
+          "id": "S04-02",
+          "start": 44.64,
+          "end": 46.19,
+          "type": "insert",
+          "targets": [
+            "gift"
+          ],
+          "position": [
+            211.207,
+            -6.301
+          ],
+          "zoom": 2.14038,
+          "movement": {
+            "type": "object_focus",
+            "duration": 1.5499999999999998,
+            "speed": 1.0,
+            "intensity": 1.0
+          },
+          "easing": "smooth",
+          "focus": {
+            "targets": [
+              "gift"
+            ],
+            "blur": 2.3
+          },
+          "transition": {
+            "type": "hard_cut",
+            "duration": 0.0
+          },
+          "reason": "Perlihatkan benda saat tangan menyentuh atau memindahkannya.",
+          "foreground": null,
+          "keyframes": [],
+          "samples": [
+            {
+              "time": 44.64,
+              "x": 211.207,
+              "y": -6.301,
+              "zoom": 2.14038,
+              "roll": 0.0,
+              "blur": 0
+            },
+            {
+              "time": 45.415,
+              "x": 332.232,
+              "y": -13.425,
+              "zoom": 2.14038,
+              "roll": 0.0,
+              "blur": 0
+            },
+            {
+              "time": 46.19,
+              "x": 329.833,
+              "y": -8.129,
+              "zoom": 2.14038,
+              "roll": 0.0,
+              "blur": 0
+            }
+          ],
+          "start_sample": 2142720,
+          "end_sample": 2217120,
+          "trigger": "object_transfer"
+        },
+        {
+          "id": "S04-03",
+          "start": 46.19,
+          "end": 48.69,
+          "type": "group_shot",
+          "targets": [
+            "nuy",
+            "vi",
+            "saka"
+          ],
+          "position": [
+            438.864,
+            -82.591
+          ],
+          "zoom": 1.1622,
+          "movement": {
+            "type": "dynamic_reframing",
+            "duration": 2.500000000000001,
+            "speed": 1.0,
+            "intensity": 1.0
+          },
+          "easing": "smooth",
+          "focus": {
+            "targets": [
+              "nuy",
+              "vi",
+              "saka"
+            ],
+            "blur": 0.0
+          },
+          "transition": {
+            "type": "hard_cut",
+            "duration": 0.0
+          },
+          "reason": "Kembalikan perhatian ke percakapan.",
+          "foreground": null,
+          "keyframes": [],
+          "samples": [
+            {
+              "time": 46.19,
+              "x": 438.864,
+              "y": -82.591,
+              "zoom": 1.1622,
+              "roll": 0.0,
+              "blur": 0
+            },
+            {
+              "time": 47.44,
+              "x": 437.384,
+              "y": -83.256,
+              "zoom": 1.15861,
+              "roll": 0.0,
+              "blur": 0
+            },
+            {
+              "time": 48.69,
+              "x": 433.871,
+              "y": -83.337,
+              "zoom": 1.15818,
+              "roll": 0.0,
+              "blur": 0
+            }
+          ],
+          "start_sample": 2217120,
+          "end_sample": 2337120,
+          "trigger": "return_to_cast"
+        },
+        {
+          "id": "S04-04",
+          "start": 48.69,
+          "end": 53.9,
+          "type": "reaction",
+          "targets": [
+            "saka"
+          ],
+          "position": [
+            485.756,
+            -290.702
+          ],
+          "zoom": 1.70576,
+          "movement": {
+            "type": "punchline_zoom",
+            "duration": 5.209999999999999,
+            "speed": 1.0,
+            "intensity": 1.0
+          },
+          "easing": "smooth",
+          "focus": {
+            "targets": [
+              "saka"
+            ],
+            "blur": 2.3
+          },
+          "transition": {
+            "type": "hard_cut",
+            "duration": 0.0
+          },
+          "reason": "Bingkai ekspresi bersama simbol komik.",
+          "foreground": null,
+          "keyframes": [],
+          "samples": [
+            {
+              "time": 48.69,
+              "x": 485.756,
+              "y": -290.702,
+              "zoom": 1.70576,
+              "roll": 0,
+              "blur": 0
+            },
+            {
+              "time": 51.295,
+              "x": 485.756,
+              "y": -298.982,
+              "zoom": 1.75694,
+              "roll": 0,
+              "blur": 0
+            },
+            {
+              "time": 53.9,
+              "x": 485.756,
+              "y": -298.996,
+              "zoom": 1.75821,
+              "roll": 0,
+              "blur": 0
+            }
+          ],
+          "start_sample": 2337120,
+          "end_sample": 2587200,
+          "trigger": "comic:reveal"
+        }
+      ],
+      "warnings": [],
+      "dialogue": [
+        {
+          "start": 41.24,
+          "end": 43.6962,
+          "speaker": "nuy",
+          "emotion": "neutral",
+          "important": false
+        },
+        {
+          "start": 45.82,
+          "end": 47.5569,
+          "speaker": "vi",
+          "emotion": "neutral",
+          "important": false
+        },
+        {
+          "start": 48.0,
+          "end": 49.6807,
+          "speaker": "vi",
+          "emotion": "neutral",
+          "important": false
+        },
+        {
+          "start": 50.65,
+          "end": 52.3236,
+          "speaker": "saka",
+          "emotion": "excited",
+          "important": false
+        }
+      ],
+      "director": "comic",
+      "scene_transition": {
+        "jenis": "potong",
+        "dur": 0.0
+      }
+    }
+  ]
+}

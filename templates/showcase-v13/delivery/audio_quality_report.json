@@ -1,0 +1,59 @@
+{
+  "voiceover_mode": "preview",
+  "voiceover_status": "preview",
+  "stem_peak_corrections": {
+    "dialogue": 0.9616879815262378
+  },
+  "sample_rate": 48000,
+  "channels": 2,
+  "target_lufs": -14.0,
+  "target_true_peak_dbtp": -1.0,
+  "raw_sample_peak": 1.0176666975021362,
+  "master_wav": {
+    "integrated_lufs": -15.72,
+    "true_peak_dbtp": -1.19,
+    "lra_lu": 7.5,
+    "clipping_detected": false
+  },
+  "aac": {
+    "integrated_lufs": -15.73,
+    "true_peak_dbtp": -1.16,
+    "lra_lu": 7.5,
+    "clipping_detected": false
+  },
+  "speech_source_rms": {
+    "saka": [
+      0.07619912177324295,
+      0.06466902047395706,
+      0.07319759577512741
+    ],
+    "nuy": [
+      0.07442229986190796,
+      0.07712368667125702
+    ],
+    "dreams": [
+      0.05459274351596832,
+      0.05896012857556343
+    ],
+    "key": [
+      0.06354586780071259,
+      0.07877441495656967,
+      0.08319708704948425
+    ],
+    "vanesa": [
+      0.07487501204013824,
+      0.07353711128234863
+    ],
+    "vi": [
+      0.07440803945064545
+    ],
+    "mak": [
+      0.07717478275299072
+    ]
+  },
+  "warnings": [
+    "S02-02 hold singkat (1.00s)",
+    "S03-01 hold singkat (0.90s)",
+    "S06-01 hold singkat (0.90s)"
+  ]
+}

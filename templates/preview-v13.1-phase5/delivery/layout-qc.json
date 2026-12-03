@@ -1,0 +1,14 @@
+{
+  "after": {
+    "frames_checked": 172,
+    "symbol_or_text_placements": 65,
+    "head_overlaps": 0,
+    "caption_overlaps": 0
+  },
+  "portrait": {
+    "frames_checked": 27,
+    "symbol_or_text_placements": 10,
+    "head_overlaps": 0,
+    "caption_overlaps": 0
+  }
+}

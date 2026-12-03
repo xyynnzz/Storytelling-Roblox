@@ -252,8 +252,30 @@ def cues_for(film, args):
             for moment, actor in getattr(scene, "foot_contacts", lambda: ())():
                 contacts[samples(moment)].append(actor)
             director = getattr(scene, "director", None)
+            physics = getattr(scene, "physics", None)
+            if physics:
+                from director_v13 import FOOT_MATERIAL
+                kinds = {"footstep":"langkah", "landing":"landing", "jump":"jump",
+                         "object_pickup":"pickup", "object_place":"putdown", "object_transfer":"handoff",
+                         "object_impact":"impact", "object_move":"furniture", "hand_contact":"pop",
+                         "door_open":"door_open", "door_close":"door_close", "chair_movement":"furniture",
+                         "vehicle_start":"vehicle_engine", "vehicle_stop":"thud", "sit":"sit", "stand":"stand"}
+                for event in physics.events:
+                    kind = kinds.get(event["type"])
+                    at = samples(scene.start) + event["sample"]
+                    end = min(samples(film.total), samples(scene.start) + event.get("until_sample",event["sample"]+samples(.6)))
+                    if kind and 0 <= at < end:
+                        cues.append(dict(scene=i,start=at,end=end,bus="foley",kind=kind,source="procedural",
+                                         speaker=event["actor"],gain=event["intensity"],
+                                         surface=FOOT_MATERIAL.get(event["material"],"concrete"),
+                                         material=event["material"], physical_event=event["type"],
+                                         position=event["position"]))
             if director:
+                physical_foley = {(event["sample"], event["actor"]) for event in physics.events
+                                  if event["type"] in ("object_pickup","object_place","object_transfer","sit","stand")} if physics else set()
                 for moment, kind, actor in director.foley:
+                    if (samples(moment), actor) in physical_foley:
+                        continue
                     start = samples(scene.start) + samples(moment)
                     if start < samples(film.total):
                         cues.append(dict(scene=i, start=start, end=min(samples(film.total), start + samples(.45)),
@@ -266,6 +288,11 @@ def cues_for(film, args):
                                  bus="foley" if kind in ("langkah", "thud", "boing") else "sfx",
                                  kind=kind, gain=gain, source="procedural",
                                  speaker=contacts[start].popleft() if kind == "langkah" and contacts[start] else None))
+    if not args.tanpa_sfx and film.proj.get("sfx", True):
+        for scene in film.scenes:
+            director = getattr(scene,"comic",None)
+            if director:
+                cues.extend(director.audio())
     return sorted(cues, key=lambda row: row["start"])
 
 
@@ -286,6 +313,20 @@ def render_cue(cue, film, seed):
         mono = resample(legacy.mood_audio(kind, count / RATE, seed, cue.get("arrangement")))[:count]
     elif bus == "ambience":
         mono = ambience(kind, count, seed)
+    elif kind == "vehicle_engine":
+        time = np.arange(count) / RATE
+        envelope = np.maximum(0.,np.sin(np.pi * time / max(time[-1],1 / RATE)))**.65
+        phase = 2 * np.pi * np.cumsum(44 + 41 * envelope) / RATE
+        mono = (.105*np.sin(phase) + .039*np.sin(2*phase) + .022*np.sin(3*phase)) * envelope
+    elif kind == "impact":
+        durations = {"metal":(.29,2200), "glass":(.22,2900), "wood":(.14,760),
+                     "stone":(.19,560), "rubber":(.20,180), "cloth":(.12,350), "plastic":(.18,1200)}
+        duration, pitch = durations.get(cue.get("material"), (.17,700))
+        n = min(count,samples(duration))
+        time = np.arange(n)/RATE
+        hit = np.sin(2*np.pi*pitch*time) * np.exp(-time/(duration*.17))
+        thump = np.sin(2*np.pi*92*time) * np.exp(-time/(duration*.34))
+        mono = (.23*thump+.14*hit)*np.minimum(time/.003,1)
     elif kind == "langkah":
         surface = cue.get("surface", scene.s.get("environment_audio", {}).get("surface",
                           "stone" if getattr(scene, "world_name", None) == "obby" else "wood" if getattr(scene, "world_name", None) == "cafe_game" else "concrete"))
@@ -295,6 +336,10 @@ def render_cue(cue, film, seed):
     pan, distance = source_position(film, scene, cue.get("speaker"), cue["start"], len(mono), cue.get("listener"))
     if not len(mono):
         raise ValueError(f"Cue audio kosong: {kind}")
+    if cue.get("position") and cue.get("speaker") not in getattr(scene,"by_id",{}):
+        camera = scene.cam_at(cue["start"] / RATE - scene.start)
+        pan = (cue["position"][0] - camera.x) / 1000
+        distance = ((cue["position"][0]-camera.x)**2 + (cue["position"][1]-camera.y)**2)**.5 / 1600
     return spatial(mono, cue.get("pan", pan), cue.get("distance", distance), cue.get("occlusion", 0),
                    cue.get("reverb") == "indoor") * float(cue.get("gain", 1))
 
@@ -472,6 +517,10 @@ def run(root, project, args):
     enriched = {**timeline, "sound_cues":events, "camera":film.camera_timeline(),
                 "subtitles":list(subtitle_cues(timeline)),
                 "scenes":scene_metadata(film)}
+    if any(getattr(scene,"physics",None) for scene in film.scenes):
+        from director_v13 import absolute_events
+        enriched["physical_events"] = [
+            event for scene in film.scenes if getattr(scene,"physics",None) for event in absolute_events(scene)]
     write_json(out / "audio_master_timeline.json", enriched)
     write_json(out / "audio_quality_report.json", report)
     print(json.dumps(report, ensure_ascii=False))

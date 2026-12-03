@@ -1,0 +1,61 @@
+{
+  "fps": 30,
+  "sample_rate": 48000,
+  "frames": 1617,
+  "duration": 53.9,
+  "shared_staging": true,
+  "matched_dialogue_assets": 16,
+  "subtitle_cues": 16,
+  "lip_sync_alignment": {
+    "energy": 16
+  },
+  "timeline_contiguous": true,
+  "deterministic_camera_plan": true,
+  "framing": {
+    "target_boxes_tested": 559,
+    "boxes_outside_frame": 0
+  },
+  "hand_contact_checks": 5,
+  "max_hand_error_world_units": 0.0,
+  "foley_cues_on_matching_physical_samples": 23,
+  "comic_sfx_cues_on_matching_samples": 6,
+  "ownership_by_scene_boundary": [
+    null,
+    null,
+    null,
+    "nuy",
+    "nuy",
+    "nuy",
+    "nuy",
+    "vi"
+  ],
+  "maps_smoke_rendered": [
+    "arena",
+    "atap",
+    "avatar_shop",
+    "cafe_game",
+    "dance",
+    "hutan",
+    "jalan",
+    "kamar",
+    "kantin",
+    "kelas",
+    "kota",
+    "lapangan",
+    "lobi",
+    "lorong",
+    "meja_makan",
+    "obby",
+    "padang",
+    "perpustakaan",
+    "polos",
+    "ruang_belajar",
+    "ruang_tamu",
+    "rumah_depan",
+    "sekolah",
+    "sekolah_luar",
+    "taman",
+    "tycoon"
+  ],
+  "warnings": []
+}

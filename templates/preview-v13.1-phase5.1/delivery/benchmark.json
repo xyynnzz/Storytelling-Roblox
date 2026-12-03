@@ -1,0 +1,14 @@
+{
+  "compile_wall_seconds": {
+    "episode-a": 0.22508,
+    "episode-b": 0.0971
+  },
+  "episode_a_render_wall_seconds": 30.472,
+  "draft_workers": 3,
+  "video_frames": 717,
+  "video_resolution": [
+    1920,
+    1080
+  ],
+  "notes": "Wall time on current workspace; episode A creates four entries and episode B reuses one with two outfits."
+}

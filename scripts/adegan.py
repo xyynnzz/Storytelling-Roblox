@@ -10,7 +10,11 @@ import math, re
 from PIL import Image, ImageDraw, ImageFilter, ImageChops
 from stik import *
 import tokoh as TK
+from animation_polish import MODE as POLISH_MODE, PolishedAnimation, progress as polished_progress
 from animation import Animation, contact_times, facing_track, travel
+from arm_rig import MODE as ARM_MODE, draw_debug as arm_debug
+from interaction_polish import apply as apply_interactions, cabin_panel
+from world_scale import REVISION_2, SCALE_MODES
 from cinematic import CinematicCamera
 from camera_geometry import Box, actor_box, project, project_box
 from interactions import InteractionDirector
@@ -83,7 +87,15 @@ class Aktor:
         self.seed = (hash(self.id) % 97) / 10.0
         self.layer = spec.get("lapis", 0)
         state_keys = ("pose", "ekspresi", "hadap", "bawa", "ransel", "bicara", "lihat", "skala", "tali_ransel")
-        use_v10 = spec.get("animasi", getattr(getattr(sc, "film", None), "proj", {}).get("animasi")) == "v10"
+        project = getattr(getattr(sc,"film",None),"proj",{})
+        mode = spec.get("animasi",getattr(sc,"s",{}).get("animasi",project.get("animasi")))
+        quality = getattr(sc,"s",{}).get("interaction_quality",project.get("interaction_quality"))
+        arm_mode = spec.get("arm_rig",getattr(sc,"s",{}).get("arm_rig",project.get("arm_rig")))
+        self.arm_r2 = arm_mode == ARM_MODE or (arm_mode is None and quality == POLISH_MODE)
+        if self.arm_r2:
+            mode = POLISH_MODE
+        self.polished = mode == POLISH_MODE
+        use_v10 = mode in ("v10",POLISH_MODE)
         if use_v10:
             state_keys += ("kepala", "tangan", "jangkau", "baur")
         base_state = {k: spec[k] for k in state_keys if k in spec and k != "skala"}
@@ -130,12 +142,14 @@ class Aktor:
                 self.keys.append(st)
             if "ke_x" in a or "ke_y" in a or "ke_x_rel" in a:
                 # posisi awal gerak = posisi terakhir (hasil gerak sebelumnya)
-                px, py = self._pos_end(cur)
+                px, py = a.get("_origin", self._pos_end(cur))
                 tx = a["ke_x"] if "ke_x" in a else (px + a["ke_x_rel"] if "ke_x_rel" in a else px)
                 ty = a.get("ke_y", py)
                 dur = float(a.get("durasi", max(0.4, abs(tx - px) / 300.0)))
                 gaya = a.get("gaya", "jalan" if abs(tx - px) > 20 else "geser")
                 move = dict(t0=t, t1=t + dur, x0=px, y0=py, x1=tx, y1=ty, gaya=gaya)
+                if "_gravity" in a:
+                    move["gravity"] = a["_gravity"]
                 if "_rute" in a:
                     move["route"] = a["_rute"]
                     move["lengths"] = path_lengths(move["route"])
@@ -151,8 +165,12 @@ class Aktor:
         if use_v10 and any(m["t1"] <= m["t0"] or (i and m["t0"] < self.moves[i - 1]["t1"] - 1e-9)
                           for i, m in enumerate(self.moves)):
             raise ValueError(f"{self.id}: gerakan V10 harus berdurasi positif dan tidak bertumpuk")
-        self.animation = Animation(base_state, self.keys, self.moves, self.id) if use_v10 else None
-        self.views = facing_track(self.keys, base_state.get("hadap", "depan")) if director else None
+        if self.polished:
+            self.animation = PolishedAnimation(base_state,self.keys,self.moves,self.id,base.get("dasar",dasar),
+                                               self.s*self.tk.p["skala"])
+        else:
+            self.animation = Animation(base_state,self.keys,self.moves,self.id) if use_v10 else None
+        self.views = facing_track(self.keys,base_state.get("hadap","depan")) if director or self.polished else None
         # bicara: daftar jendela waktu
         self.talk_win = []
         bc = spec.get("bicara")
@@ -186,16 +204,25 @@ class Aktor:
         return d
 
     def pos(self, t):
+        if getattr(self.sc, "v13", False) and self.sc.director:
+            director = self.sc.director
+            for name, start, end, offset, base in director.riders.get(self.id, ()):
+                if start <= t < end:
+                    x,y = director.position(name,t) or base
+                    return x+offset[0],y+offset[1],None,0.,None
         x, y = self.x0, self.y0
         gaya, p, mv = None, 0.0, None
         for m in self.moves:
             if t >= m["t1"]:
                 x, y = m["x1"], m["y1"]
-            elif t > m["t0"]:
+            elif t > m["t0"] or (self.polished and t == m["t0"] and m["gaya"] in ("jalan","lari")):
                 p = (t - m["t0"]) / (m["t1"] - m["t0"])
                 e = e_io(p)
                 if m["gaya"] in ("jalan", "lari"):
-                    e = travel(p) if self.animation else 0.65 * p + 0.35 * e
+                    if self.polished:
+                        e = polished_progress(m,p)
+                    else:
+                        e = travel(p) if self.animation else 0.65 * p + 0.35 * e
                 if "route" in m:
                     x, y = path_position(m["route"], m["lengths"], e * m["lengths"][-1])
                 else:
@@ -232,7 +259,25 @@ class Aktor:
             st = dict(x=x, y=y, s=scale, hadap=hadap, flip=-1 if hadap == "kiri" else 1,
                       talk=talk, squash=(1.0, 1.0), ransel=d.get("ransel"),
                       tali_ransel=d.get("tali_ransel", d.get("ransel")), bawa=d.get("bawa"))
+            st["arm_r2"] = self.arm_r2
             self.animation.sample(st, t, mv, p, scale * self.tk.p["skala"])
+            if self.polished:
+                self._perform_dialogue(st,t,d.get("lihat") is not None)
+            if mv and "gravity" in mv:
+                elapsed = t - mv["t0"]
+                duration = mv["t1"] - mv["t0"]
+                st["hop"] = lerp(mv["y0"], mv["y1"], p) - y - .5 * mv["gravity"] * elapsed * (duration - elapsed)
+            if getattr(self.sc,"scale_mode",None) in SCALE_MODES and st["sit"] > 0 and self.sc.director:
+                for a,b,ground in self.sc.director.seat_floors.get(self.id, ()):
+                    if a <= t < b:
+                        actor_scale = scale * self.tk.p["skala"]
+                        amount = 1. if self.sc.scale_mode == REVISION_2 else st["sit"]
+                        offset = (ground - y) / actor_scale * amount
+                        st["feet"] = [(fx,fy+offset) for fx,fy in st["feet"]]
+                        break
+            if getattr(self.sc, "director", None) and self.sc.director.polished_interactions:
+                st["polished_interactions"] = True
+                apply_interactions(self.sc.director,self,st,t)
             self._entrance(st, t)
             return st
         pose_name = d.get("pose", "diam")
@@ -325,6 +370,29 @@ class Aktor:
                 st["hop"] = -4 * 160 * z * (1 - z)
 
     # --- gambar
+    def _perform_dialogue(self, state, t, eye_lock):
+        from audio_timeline import RATE, samples
+        clips = getattr(self.sc,"performance_clips",())
+        if not clips:
+            return
+        now = samples(self.sc.start+t)
+        active = [clip for clip in clips if clip["start"] <= now < clip["end"]]
+        if not active:
+            return
+        cue = next((cue for cue in active if cue["speaker"]==self.id),active[0])
+        speaking = cue["speaker"]==self.id
+        speaker = getattr(self.sc,"by_id",{}).get(cue["speaker"])
+        direction = dict(cue["direction"])
+        if not speaking:
+            if speaker is None or not speaker.visible(t):
+                return
+            distance = speaker.pos(t)[0]-state["x"]
+            direction["look_x"] = clamp(distance/170,-.8,.8)
+            if state["walking"]:
+                return
+        self.animation.perform(state,t,(cue["start"]/RATE-self.sc.start,cue["end"]/RATE-self.sc.start),
+                               speaking,direction,eye_lock)
+
     def draw(self, c, t, level, grips=None):
         if not self.visible(t):
             return None
@@ -333,7 +401,7 @@ class Aktor:
             shape, opening = self.sc.film.actor_mouth(self.sc.idx, self.id, t)
             st.update(viseme=shape, talk=opening)
             expression = self.sc.film.actor_expression(self.sc.idx, self.id, t)
-            if expression:
+            if expression and not self.polished:
                 st.update(expr=expression, face={expression:1.0})
         hands = self.draw_rig(c, t, st) if self.views else self.tk.draw(c, st)
         if grips is not None:
@@ -347,8 +415,20 @@ class Aktor:
 
     def draw_rig(self, c, t, st):
         weights = [(facing, weight) for facing, weight in self.views.sample(t).items() if weight > 1e-4]
-        if len(weights) == 1:
-            return self.tk.draw(c, self.view_state(st, weights[0][0]))
+        if len(weights) == 1 or st.get("polished"):
+            facing,weight = max(weights,key=lambda row:row[1])
+            if st.get("polished") and len(weights)>1:
+                sx,sy = st["squash"]
+                # Weight spread is continuous even if a third view is present.
+                squeeze = .85+.15*max(0.,2*weight-1) if self.arm_r2 else .85+.15*abs(2*weight-1)
+                st = dict(st,squash=(sx*squeeze,sy))
+                if self.arm_r2:
+                    total = sum(amount for _,amount in weights)
+                    st["arm_views"] = [(view,amount/total) for view,amount in weights]
+            hands = self.tk.draw(c,self.view_state(st,facing))
+            for side, angle in st.get("held_angles", {}).items():
+                hands[side]["object_angle"] = angle
+            return hands
         background = c.im.copy()
         rendered, grip, total = None, {}, 0.
         for facing, weight in weights:
@@ -366,7 +446,20 @@ class Aktor:
     def view_state(self, st, facing):
         flip = -1 if facing == "kiri" else 1
         feet = [(x * st["flip"] * flip, y) for x, y in st["feet"]]
-        if self.grounded and self.navigation.stairs and not st["hop"] and not st["sit"]:
+        if st.get("world_feet") and not st["hop"] and not st["sit"]:
+            scale = st["s"] * self.tk.p["skala"]
+            sx,sy = st["squash"]
+            feet = []
+            for i,(x,y) in enumerate(st["world_feet"]):
+                if self.grounded and self.navigation and self.navigation.stairs:
+                    support = self.navigation.surface(x,y)
+                    if support is not None and abs(support-y)<85:
+                        y=support
+                lateral = (2*i-1)*(33*(1+st["width"]) if facing=="depan" else 9*st["width"])
+                feet.append(((x-st["x"])/(flip*scale*sx)-lateral,
+                             (y-st["y"])/(scale*sy)+st["foot_lift"][i]))
+            return dict(st,hadap=facing,flip=flip,feet=feet)
+        if self.grounded and self.navigation and self.navigation.stairs and not st["hop"] and not st["sit"]:
             scale = st["s"] * self.tk.p["skala"]
             for i, (fx, fy) in enumerate(feet):
                 foot_x = st["x"] + (fx + ((2*i - 1) * 33 if facing == "depan" else 10)) * flip * scale
@@ -436,6 +529,16 @@ class Aktor:
 # =================================================================== ADEGAN
 class Adegan:
     def __init__(self, spec, W, H, start, end, fps, film, idx=0):
+        self.scale_mode = spec.get("world_scale", getattr(film, "proj", {}).get("world_scale"))
+        if self.scale_mode in SCALE_MODES:
+            from world_scale import map_props, scale_prop
+            props = [scale_prop(prop,self.scale_mode) for prop in spec.get("benda", [])]
+            if self.scale_mode == REVISION_2:
+                map_name = spec.get("latar", DN.DEFAULT_SET)
+                map_name = DN.ALIAS.get(map_name,map_name)
+                if map_name=="rumah_depan" or spec.get("opsi",{}).get("living_world",True):
+                    props.extend(map_props(map_name))
+            spec = {**spec, "benda":props}
         self.s = spec
         self.W, self.H = W, H
         self.start, self.end = start, end
@@ -443,9 +546,15 @@ class Adegan:
         self.fps = fps
         self.film = film
         self.idx = idx
+        self.performance_clips = [
+            clip for clip in (getattr(film,"audio_v12",None) or {}).get("clips",[])
+            if clip["scene"]==idx and clip["bus"]=="dialogue"
+        ]
         self.u = H / 1080.0 if W >= H else W / 1080.0 * 1.25
         self.ss = film.ss
         self.opts = dict(spec.get("opsi", {}))
+        if self.scale_mode in SCALE_MODES:
+            self.opts["world_scale"] = self.scale_mode
         for k in ("waktu", "jam", "papan", "warna", "alarm", "papan_tulis", "selimut", "lampu_nyala", "meja_depan"):
             if k in spec:
                 self.opts[k] = spec[k]
@@ -455,15 +564,25 @@ class Adegan:
         self.world_name = DN.ALIAS.get(spec.get("latar", DN.DEFAULT_SET), spec.get("latar", DN.DEFAULT_SET))
         self.living = self.world_name in LW.MAPS and self.opts.get("living_world", True)
         self.director = None
-        enabled = spec.get("interaksi") is not None or getattr(film, "proj", {}).get("interaksi") == "v10.1"
+        self.physics = None
+        self.v13 = spec.get("physics_mode", getattr(film, "proj", {}).get("physics_mode")) == "v13"
+        enabled = self.v13 or spec.get("interaksi") is not None or getattr(film, "proj", {}).get("interaksi") == "v10.1"
         if enabled and spec.get("sutradara") is not False:
-            self.director = InteractionDirector(self, spec, getattr(film, "interactive_items", {}))
+            if self.v13:
+                from director_v13 import ActionDirector
+                self.director = ActionDirector(self, spec, getattr(film, "interactive_items", {}))
+            else:
+                self.director = InteractionDirector(self, spec, getattr(film, "interactive_items", {}))
         cast = self.director.actors.values() if self.director else spec.get("tokoh", [])
         self.actors = [Aktor(self, a, film.cast) for a in cast]
         self.by_id = {a.id: a for a in self.actors}
         self.props = [p for p in spec.get("benda", []) if not (self.director and p.get("kelola"))]
         if self.director:
             self.director.validate(self.by_id)
+        if self.v13 and self.director:
+            from director_v13 import PhysicsScene
+            prior = getattr(film, "v13_state", {})
+            self.physics = PhysicsScene(self, prior.get(self.world_name, {}))
         self.balon = spec.get("balon", []) + (self.director.dialogues if self.director else [])
         if getattr(film, "audio_v12", None) is not None:
             self.balon = []
@@ -479,14 +598,45 @@ class Adegan:
         self.efek = spec.get("efek", [])
         self.media = self._muat_media(spec.get("media", []))
         kam = spec.get("kamera", {})
+        if self.physics and kam.get("physics_beats", True) and "shots" not in kam:
+            kam = dict(kam)
+            beats = list(kam.get("beats", []))
+            last = -5.
+            for action in self.director.actions:
+                if action["action"] not in ("drive","obby","jump","open","handoff","high_five"):
+                    continue
+                time = action["start_sample"] / 48000
+                if time < .8 or time-last < 3. or time > self.dur-.9:
+                    continue
+                target = action.get("target")
+                if target in self.director.props or target in self.director.items:
+                    targets, kind = [target], "object"
+                else:
+                    targets, kind = [action["actor"]], "action"
+                beats.append(dict(start=time,kind=kind,targets=targets))
+                last = time
+            kam["beats"] = beats
         self.auto_follow = self.living and kam.get("auto_follow", not bool(kam.get("gerak")))
         self.follow_id = kam.get("follow_id", self.actors[0].id if self.actors else None)
         self._build_camera(kam)
         mode = kam.get("mode", getattr(film, "proj", {}).get("kamera"))
+        # Comic cues are compiled before the comic camera reads their timestamps.
+        self.cinematic = None
+        self.comic = None
+        config = spec.get("comic_fx",film.proj.get("comic_fx"))
+        if config is not None and not isinstance(config,dict):
+            raise ValueError("comic_fx must be an object")
+        if config is not None and config.get("enabled",True):
+            from comic_fx import ComicDirector
+            self.comic = ComicDirector(self,config)
         try:
-            self.cinematic = CinematicCamera(self, kam) if mode == "v11" else None
+            if mode == "comic":
+                from comic_camera import ComicCamera
+                self.cinematic = ComicCamera(self,kam)
+            elif mode == "v11":
+                self.cinematic = CinematicCamera(self,kam)
         except (KeyError, TypeError, ValueError) as error:
-            raise ValueError(f"adegan {idx + 1}, kamera V11: {error}") from error
+            raise ValueError(f"adegan {idx + 1}, kamera {mode}: {error}") from error
         if self.cinematic:
             self.warn.extend(self.cinematic.flags)
         self.vign = None
@@ -873,6 +1023,8 @@ class Adegan:
             c.im = Image.blend(c.im,fog,self.cinematic.atmosphere)
             c.d = ImageDraw.Draw(c.im,"RGBA")
         c.set_depth(1.0)
+        if self.comic:
+            self.comic.draw(c,tt,"background",omit=view.shot.foreground if view else None)
         if self.living:
             wildlife.ambient(c, self.world_name, tt, o)
             crowd.draw(c, self.world_name, tt, o, [a.pos(tt)[:2] for a in self.actors])
@@ -881,23 +1033,62 @@ class Adegan:
         for name in blocked:
             self._draw_prop(c,tt,self.cinematic.props[name])
         self._props(c, tt, "belakang")
+        if self.scale_mode == REVISION_2 and self.director and self.director.polished_interactions:
+            self._vehicle_open_doors(c,tt,exterior=True)
         if self.director:
             self.director.props_to_draw(c, tt, {}, "belakang")
         if cam.blur > 0.4:
             c.im = c.im.filter(ImageFilter.GaussianBlur(cam.blur * self.ss * 0.9))
             c.d = ImageDraw.Draw(c.im, "RGBA")
+        if self.comic:
+            self.comic.draw(c,tt,"behind",omit=view.shot.foreground if view else None)
         lv = self.film.level(self.start + tt)
-        order = sorted(self.actors, key=lambda a: (a.layer, a.pos(tt)[1]))
+        polished = self.director and self.director.polished_interactions
+        def depth(actor):
+            y = actor.pos(tt)[1]
+            if polished:
+                for span in self.director.seat_constraints.get(actor.id, ()):
+                    if span.prepare <= tt < span.end:
+                        y = span.floor
+                        break
+            return actor.layer, y
+        order = sorted(self.actors, key=depth)
         states = {}
-        grips = {} if self.director else None
+        debug_arms = self.s.get("arm_debug",self.film.proj.get("arm_debug",False))
+        grips = {} if self.director or debug_arms else None
+        furniture = []
+        if polished:
+            furniture = sorted(
+                (p for p in self.props if p.get("lapis")=="interaksi"
+                 and (not self.cinematic or p.get("id") not in self.cinematic.foreground)),
+                key=lambda p: (p.get("depth_layer",0),p.get("y",0)))
+        pending_props = iter(furniture)
+        prop = next(pending_props,None)
         for a in order:
+            while prop is not None and (prop.get("depth_layer",0),prop.get("y",0)) <= depth(a):
+                self._draw_prop(c,tt,prop)
+                prop = next(pending_props,None)
             if view and a.id == view.shot.foreground and view.shot.type in ("over_the_shoulder","point_of_view"):
                 continue
+            aperture = self._cabin_aperture(c,a,tt) if self.scale_mode in SCALE_MODES else None
+            previous = c.im.copy() if aperture else None
             st = a.draw(c, tt, lv, grips)
+            if polished and st:
+                self.director.props_to_draw(c, tt, grips, "depan", owner=a.id)
+            if previous is not None:
+                mask = Image.new("L",c.im.size)
+                ImageDraw.Draw(mask).polygon(aperture,fill=255)
+                c.im = Image.composite(c.im,previous,mask)
+                c.d = ImageDraw.Draw(c.im,"RGBA")
             if st:
                 states[a.id] = st
-                if view and view.focus and cam.blur > .8 and view.focus.get(a.id,0.) < .999:
+                if not aperture and view and view.focus and cam.blur > .8 and view.focus.get(a.id,0.) < .999:
                     self._peripheral_softness(c,a,st,tt,view,min(1.25,cam.blur*.32)*(1-view.focus.get(a.id,0.)))
+        while prop is not None:
+            self._draw_prop(c,tt,prop)
+            prop = next(pending_props,None)
+        if self.scale_mode == REVISION_2:
+            self._vehicle_open_doors(c,tt)
         self._props(c, tt, "depan")
         if self.director:
             self.director.props_to_draw(c, tt, grips, "depan")
@@ -910,6 +1101,11 @@ class Adegan:
             c.set_depth(1.0)
             if view.shot.type == "over_the_shoulder" and view.shot.foreground:
                 self._shoulder(c,tt,view)
+        if self.comic:
+            self.comic.draw(c,tt,"front",omit=view.shot.foreground if view else None)
+        if debug_arms:
+            for hands in grips.values():
+                arm_debug(c,hands)
         img = c.finish()
         wa = self.whip_amount(tt)
         if wa > 0.02:
@@ -923,6 +1119,78 @@ class Adegan:
             img = img.convert("RGB")
         img = self._fx(img, tt)
         return img
+
+    def _vehicle_open_doors(self, canvas, time, exterior=False):
+        if not self.v13 or not self.director:
+            return
+        from world_scale import draw_open_door
+        for spans in self.director.cabin_moves.values():
+            for name,start,end,enter in spans:
+                if not start <= time < end:
+                    continue
+                if self.director.polished_interactions:
+                    a,b = self.director.cabin_crossings.get((start,end),(start,end))
+                    outside = (enter and time < a) or (not enter and time >= b)
+                    if exterior != outside:
+                        continue
+                prop = self.director.props[name]
+                pos = self.prop_position(prop,time)
+                if pos is None:
+                    continue
+                phase = prog(time,start,end)
+                openness = self.director.cabin_door_amount(time,start,end) if self.director.polished_interactions else (
+                    e_io(min(1., phase/.18, (1-phase)/.22)))
+                transform = BD._T(pos[0],pos[1],pos[2],prop.get("rot",0))
+                if self.director.polished_interactions:
+                    if openness > .015:
+                        points,handle = cabin_panel(prop["jenis"],openness)
+                        paint = tuple(prop.get("warna",(90,137,157)))
+                        canvas.poly([transform(*p) for p in points],gelap(paint,.24),3*pos[2],OUT)
+                        x,y = handle
+                        canvas.line([transform(x-13,y),transform(x+13,y)],(220,226,226),4*pos[2],False)
+                else:
+                    draw_open_door(prop["jenis"],canvas,transform,pos[2],openness,prop.get("warna"))
+
+    def _cabin_aperture(self, canvas, actor, t):
+        if not self.v13 or not self.director:
+            return None
+        occupants = [(name, a, b, 0.) for name,a,b,*_ in self.director.riders.get(actor.id, ()) if a <= t < b]
+        for name,a,b,enter in self.director.cabin_moves.get(actor.id, ()):
+            if a <= t < b:
+                if self.director.polished_interactions:
+                    crossing = self.director.cabin_crossings.get((a,b),(a,b))
+                    if not crossing[0] <= t < crossing[1]:
+                        continue
+                    door = self.director.cabin_door_amount(t,a,b)
+                else:
+                    amount = e_io((t-a)/(b-a))
+                    door = 1-amount if enter else amount
+                # The transfer aperture takes precedence over the closed cabin.
+                if self.director.polished_interactions:
+                    occupants.insert(0,(name,a,b,door))
+                else:
+                    occupants.append((name,a,b,door))
+        for name,_,_,door in occupants:
+            prop = self.director.props[name]
+            if not prop.get("scale_vehicle") or prop["jenis"] in ("sepeda","motor"):
+                return None
+            pos = self.prop_position(prop,t)
+            if pos is None:
+                return None
+            from world_scale import H, vehicle_window
+            transform = BD._T(pos[0],pos[1],pos[2],prop.get("rot",0))
+            opening = []
+            for i,(x,y) in enumerate(vehicle_window(prop["jenis"])):
+                x += door * H * (-.62 if i<2 else .62)
+                if i in (0,3):
+                    # Keep the feet visible at the threshold until the door
+                    # is almost closed and the actor has reached the seat.
+                    y += min(1.,door / .30) * H * .88
+                else:
+                    y -= door * H * .39
+                opening.append(canvas.P(*transform(x,y)))
+            return opening
+        return None
 
     def _peripheral_softness(self,c,actor,st,t,view,radius):
         # Keep the face, hair, and neckline sharp even for peripheral actors.
@@ -981,6 +1249,10 @@ class Adegan:
         t1 = self.when_end(p, "sampai", 1e9)
         if t < t0 or t > t1 or (t == t1 and p.get("akhir_eksklusif")):
             return None
+        if self.physics and (point := self.physics.position(p.get("id"), t)) is not None:
+            return point[0],point[1],p.get("skala",1.0),t-t0
+        if self.physics and (point := self.director.position(p.get("id"), t)) is not None:
+            return point[0],point[1],p.get("skala",1.0),t-t0
         x, y = p.get("x", 0), p.get("y", 0)
         anch = p.get("ikut")
         if anch and anch in self.by_id:
@@ -1004,12 +1276,34 @@ class Adegan:
         pos = self.prop_position(p,t)
         if pos is not None:
             x,y,s,elapsed = pos
-            BD.gambar(c,p["jenis"],x,y,s,p.get("rot",0),elapsed,
-                      **{k:v for k,v in p.items() if k in ("jam","warna","isi","buka","layar","on","alarm","pita","bergerak","aset")})
+            style = {k:v for k,v in p.items() if k in ("jam","warna","isi","buka","layar","on","alarm","pita","bergerak","aset")}
+            for field in ("stretch_x","scale_vehicle","environment_profile"):
+                if field in p:
+                    style[field] = p[field]
+            angle = p.get("rot",0)
+            if self.director and self.director.polished_interactions and p["jenis"]=="kursi":
+                style["seat_profile"] = True
+            if self.physics:
+                name = p.get("id")
+                if (point := self.physics.position(name,t)) is not None:
+                    angle += point[2]
+                if name in self.director.doors and (self.scale_mode in SCALE_MODES or p["jenis"].startswith("custom_")):
+                    style["stretch_x"] = style.get("stretch_x",1) * (1 - .9 * self.director.openness(name,t))
+                if name in self.director.motion:
+                    style["bergerak"] = any(start <= t < end for start,end,_,_ in self.director.motion[name])
+            BD.gambar(c,p["jenis"],x,y,s,angle,elapsed,**style)
 
     def _props(self, c, t, lapis):
         for p in self.props:
-            if p.get("lapis","depan") == lapis and not (self.cinematic and p.get("id") in self.cinematic.foreground):
+            layer = p.get("lapis","depan")
+            if self.scale_mode in SCALE_MODES and self.v13 and self.director and p.get("scale_vehicle"):
+                active = any(name==p.get("id") and a<=t<b for records in self.director.riders.values()
+                             for name,a,b,*_ in records)
+                transferring = any(name==p.get("id") and a<=t<b for rows in self.director.cabin_moves.values()
+                                   for name,a,b,_ in rows)
+                if active or transferring:
+                    layer = "belakang"
+            if layer == lapis and not (self.cinematic and p.get("id") in self.cinematic.foreground):
                 self._draw_prop(c,t,p)
 
     def _icons(self, c, t, states):
@@ -1226,7 +1520,7 @@ class Adegan:
             if a.t_in is not None and a.in_style:
                 g = a.in_style[0]
                 ev.append((self.start + a.t_in, "pop" if g == "pop" else ("boing" if g in ("jatuh", "lompat") else "step_a"), 0.8))
-            for m in a.moves:
+            for m in (() if self.physics else a.moves):
                 if a.animation and m["gaya"] in ("jalan", "lari"):
                     scale = a.s * a.tk.p["skala"] * a.disc(m["t0"]).get("skala", 1)
                     ev.extend((self.start + tt, "langkah", 0.5) for tt in contact_times(m, scale))

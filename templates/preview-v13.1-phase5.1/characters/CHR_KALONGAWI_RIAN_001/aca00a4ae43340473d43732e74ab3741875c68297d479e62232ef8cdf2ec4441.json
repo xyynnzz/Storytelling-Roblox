@@ -1,0 +1,155 @@
+{
+  "appearance": {
+    "dasar": "classic_generated",
+    "nama": "Rian",
+    "jk": "l",
+    "kulit": [
+      244,
+      210,
+      190
+    ],
+    "rambut": "jambul",
+    "rambut_warna": [
+      49,
+      40,
+      54
+    ],
+    "mata_warna": [
+      52,
+      41,
+      49
+    ],
+    "bulu_mata": false,
+    "skala": 1.0,
+    "kemeja": [
+      191,
+      108,
+      54
+    ],
+    "lengan": "panjang",
+    "bawah": "celana",
+    "bawah_warna": [
+      40,
+      69,
+      85
+    ],
+    "sepatu": [
+      56,
+      50,
+      63
+    ],
+    "krah": false,
+    "kancing": false,
+    "ransel": [
+      66,
+      118,
+      149
+    ]
+  },
+  "outfits": {
+    "default": {}
+  },
+  "identity_hash": "828a71ff84b66a0a054dd242ab7682cb4cfd299130c715322ff58c1cdf7725db",
+  "voice": {
+    "voice_id": "CHR_KALONGAWI_RIAN_001-voice",
+    "identity_status": "temporary",
+    "gender": "male",
+    "language": "id-ID",
+    "accent": "Indonesia natural",
+    "texture": "Suara natural yang jelas",
+    "personality": "Ceria dan sigap",
+    "style": "Percakapan sehari-hari",
+    "intonation": "Ikuti tujuan dialog",
+    "pitch": 45,
+    "tempo": 154,
+    "address": {},
+    "word_choice": "Bahasa Indonesia natural",
+    "pronunciation": {},
+    "emotional_range": [
+      "neutral",
+      "happy",
+      "sad",
+      "angry",
+      "surprised",
+      "confused",
+      "sarcastic"
+    ],
+    "provider": {
+      "local": {
+        "voice": "id"
+      }
+    }
+  },
+  "seed": 5875310338204719521,
+  "validation": {
+    "views": [
+      "depan",
+      "kiri",
+      "kanan"
+    ],
+    "ik_max_world_units": 2,
+    "style": "classic_2d",
+    "preset_max_similarity": 2,
+    "preset_traits_compared": 8
+  },
+  "rig": {
+    "template": "classic_2d",
+    "arm_rig": "v13.1-r2",
+    "scale": 1.0
+  },
+  "expressions": {
+    "template": "classic_2d",
+    "lip_sync": "v12"
+  },
+  "animation": {
+    "template": "v13.1",
+    "interaction_quality": "v13.1"
+  },
+  "decisions": {
+    "method": "derivation",
+    "derived_from": "saka",
+    "inferred": [
+      "bawah",
+      "bulu_mata",
+      "jk",
+      "kancing",
+      "krah",
+      "kulit",
+      "lengan",
+      "mata_warna",
+      "rambut_warna",
+      "sepatu",
+      "skala"
+    ],
+    "components": []
+  },
+  "profile": {
+    "name": "Rian",
+    "category": "guest",
+    "age_group": "adult",
+    "gender": "male",
+    "job": "Mahasiswa",
+    "role": "Kurir undangan",
+    "personality": "Ceria dan sigap",
+    "method": "derivation",
+    "derive_from": "saka"
+  },
+  "id": "CHR_KALONGAWI_RIAN_001",
+  "series_id": "KALONGAWI",
+  "status": "validated",
+  "category": "guest",
+  "asset_version": 1,
+  "created": "2026-11-30",
+  "first_appearance": "episode-a",
+  "last_appearance": "episode-a",
+  "history": {
+    "episode-a": [
+      {
+        "scene": "delivery",
+        "outfit": "default",
+        "render_id": "CHR_KALONGAWI_RIAN_001"
+      }
+    ]
+  },
+  "relationships": {}
+}

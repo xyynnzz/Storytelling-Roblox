@@ -1,0 +1,21 @@
+{
+  "before": {
+    "held_foot_pairs": 108,
+    "max_world_units": 12.994171420173998,
+    "p95_world_units": 7.560779305887868
+  },
+  "after": {
+    "held_foot_pairs": 105,
+    "max_world_units": 0.0,
+    "p95_world_units": 0.0
+  },
+  "method": "Distances between rig foot control positions on adjacent 30 FPS frames where both samples report stance, Saka walk and run scene, 0.70\u20134.67 seconds.",
+  "phase_2": {
+    "footstep_cues_verified": 13,
+    "contact_sample_difference_max": 0,
+    "voice_clip_count": 5,
+    "voice_alignment": {
+      "energy": 5
+    }
+  }
+}

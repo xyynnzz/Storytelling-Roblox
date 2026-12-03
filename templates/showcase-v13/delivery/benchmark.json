@@ -1,0 +1,74 @@
+{
+  "matched_sample": {
+    "seconds": 12,
+    "size": [
+      1920,
+      1080
+    ],
+    "fps": 30,
+    "workers": 3,
+    "quality": "draft",
+    "staging": "identical project except physics_mode; compare static and simulated prop",
+    "v12": {
+      "compile": {
+        "compile_seconds": 0.0016960570001174347,
+        "physics_ticks": 0
+      },
+      "render": {
+        "seconds": 17.286,
+        "peak_rss_mib": 1064.11,
+        "exit_code": 0
+      },
+      "mix": {
+        "seconds": 3.402,
+        "peak_rss_mib": 164.98,
+        "exit_code": 0
+      }
+    },
+    "v13": {
+      "compile": {
+        "compile_seconds": 0.014228279000235489,
+        "physics_ticks": 1440
+      },
+      "render": {
+        "seconds": 19.379,
+        "peak_rss_mib": 1058.23,
+        "exit_code": 0
+      },
+      "mix": {
+        "seconds": 3.036,
+        "peak_rss_mib": 173.23,
+        "exit_code": 0
+      },
+      "fixed_step_simulation_seconds": 0.012626897000245663
+    }
+  },
+  "showcase_v13": {
+    "seconds": 126,
+    "compile_wall_seconds": 0.19842816499976834,
+    "fixed_step_simulation_seconds": 0.14143640699967364,
+    "render_segments": [
+      {
+        "seconds": 101.983,
+        "peak_rss_mib": 1163.86,
+        "exit_code": -15
+      },
+      {
+        "seconds": 109.236,
+        "peak_rss_mib": 1087.54,
+        "exit_code": 0
+      },
+      {
+        "seconds": 54.664,
+        "peak_rss_mib": 1151.56,
+        "exit_code": 0
+      }
+    ],
+    "mix": {
+      "seconds": 26.964,
+      "peak_rss_mib": 501.49,
+      "exit_code": 0
+    }
+  },
+  "notes": "One observation per configuration. Render RSS is the peak aggregate of process-tree samples."
+}

@@ -1,0 +1,35 @@
+1
+00:00:03,120 --> 00:00:04,169
+saka: Nyaris telat!
+
+2
+00:00:04,720 --> 00:00:06,575
+mak: Itu bel microwave, Saka!
+
+3
+00:00:07,260 --> 00:00:08,386
+saka: Lho, serius?
+
+4
+00:00:09,450 --> 00:00:11,764
+nuy: Jadi kita lari buat apa?
+
+5
+00:00:11,850 --> 00:00:13,163
+key: Key juga bingung.
+
+6
+00:00:13,840 --> 00:00:17,025
+vanesa: Pro player. Kalah sama microwave.
+
+7
+00:00:18,560 --> 00:00:21,383
+dreams: Aha! Itu tanda popcornnya siap.
+
+8
+00:00:25,610 --> 00:00:27,120
+saka: Aku pro makan popcorn!
+
+9
+00:00:27,210 --> 00:00:28,034
+vi: Nah.
